@@ -13,8 +13,9 @@ import '../fakes/fake_track_audio_source.dart';
 void main() {
   Future<({ValueNotifier<double> progress, FakeAudioPlayerService audio})> pump(
     WidgetTester tester,
-    double scale,
-  ) async {
+    double scale, {
+    TextDirection direction = TextDirection.ltr,
+  }) async {
     SharedPreferences.setMockInitialValues({});
     final audio = FakeAudioPlayerService();
     final playback = PlaybackProvider(
@@ -42,8 +43,10 @@ void main() {
                   width: 288,
                   child: ValueListenableBuilder<double>(
                     valueListenable: progress,
-                    builder: (context, value, _) =>
-                        PlaybackScrubber(compactProgress: value),
+                    builder: (context, value, _) => Directionality(
+                      textDirection: direction,
+                      child: PlaybackScrubber(compactProgress: value),
+                    ),
                   ),
                 ),
               ),
@@ -55,6 +58,24 @@ void main() {
     await tester.pump();
     return (progress: progress, audio: audio);
   }
+
+  testWidgets(
+    'a Persian layout keeps elapsed time at the start of the slider',
+    (tester) async {
+      final fixture = await pump(tester, 1, direction: TextDirection.rtl);
+      for (final value in [0.0, 0.5, 1.0]) {
+        fixture.progress.value = value;
+        await tester.pump();
+        final slider = find.byType(Slider);
+        expect(Directionality.of(tester.element(slider)), TextDirection.ltr);
+        expect(
+          tester.getCenter(find.text('0:30')).dx,
+          lessThan(tester.getCenter(slider).dx),
+        );
+      }
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 
   for (final scale in [1.0, 1.8, 2.6]) {
     testWidgets('one slider and continuous time labels at text scale $scale', (

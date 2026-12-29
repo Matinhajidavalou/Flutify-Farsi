@@ -40,9 +40,13 @@ class DesktopOAuthScreen extends StatefulWidget {
     );
     AppToast.show(
       context,
-      Localizations.localeOf(context).languageCode == 'zh'
-          ? 'Desktop 授权未完成，已保留 Web 登录。可在播放设置中重新开启。'
-          : 'Desktop authorization was not completed. Web sign-in is still active. Retry in Playback settings.',
+      switch (Localizations.localeOf(context).languageCode) {
+        'zh' => 'Desktop 授权未完成，已保留 Web 登录。可在播放设置中重新开启。',
+        'fa' =>
+          'مجوز دسکتاپ تکمیل نشد. ورود وب همچنان فعال است. در تنظیمات پخش دوباره امتحان کنید.',
+        _ =>
+          'Desktop authorization was not completed. Web sign-in is still active. Retry in Playback settings.',
+      },
       tone: ToastTone.error,
       maxLines: 3,
     );

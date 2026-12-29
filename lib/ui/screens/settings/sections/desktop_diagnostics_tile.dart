@@ -40,7 +40,12 @@ class _DesktopDiagnosticsTileState extends State<DesktopDiagnosticsTile> {
     if (auth == null || api == null || store == null) {
       return const SizedBox.shrink();
     }
-    final zh = Localizations.localeOf(context).languageCode == 'zh';
+    final language = Localizations.localeOf(context).languageCode;
+    String localized(String zh, String en, String fa) => switch (language) {
+      'zh' => zh,
+      'fa' => fa,
+      _ => en,
+    };
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final trace = api.diagnostics;
@@ -49,9 +54,9 @@ class _DesktopDiagnosticsTileState extends State<DesktopDiagnosticsTile> {
       builder: (context, _) {
         final now = DateTime.now().millisecondsSinceEpoch;
         String expiry(String value, int until) {
-          if (value.isEmpty) return zh ? '未获取' : 'Missing';
-          if (until <= now) return zh ? '待刷新' : 'Expired';
-          return zh ? '有效期内' : 'Unexpired';
+          if (value.isEmpty) return localized('未获取', 'Missing', 'دریافت نشده');
+          if (until <= now) return localized('待刷新', 'Expired', 'منقضی شده');
+          return localized('有效期内', 'Unexpired', 'معتبر');
         }
 
         Widget row(
@@ -82,10 +87,14 @@ class _DesktopDiagnosticsTileState extends State<DesktopDiagnosticsTile> {
           final channel = switch (last.identity) {
             CatalogIdentity.desktop => 'Desktop',
             CatalogIdentity.web => 'Web',
-            CatalogIdentity.unverified => zh ? '未核实' : 'Unverified',
+            CatalogIdentity.unverified => localized(
+              '未核实',
+              'Unverified',
+              'تأییدنشده',
+            ),
           };
           final code = last.status == null
-              ? (zh ? '请求失败' : 'Failed')
+              ? localized('请求失败', 'Failed', 'ناموفق')
               : 'HTTP ${last.status}';
           final time = last.time.toIso8601String().substring(11, 19);
           return row(
@@ -102,35 +111,51 @@ class _DesktopDiagnosticsTileState extends State<DesktopDiagnosticsTile> {
             if (expanded) setState(() {});
           },
           leading: const Icon(Icons.fact_check_outlined),
-          title: Text(zh ? 'Desktop API 诊断' : 'Desktop API diagnostics'),
+          title: Text(
+            localized(
+              'Desktop API 诊断',
+              'Desktop API diagnostics',
+              'عیب‌یابی رابط دسکتاپ',
+            ),
+          ),
           subtitle: Text(
             auth.useForApi
-                ? (zh ? 'Desktop · 已核对当前账号' : 'Desktop · Account verified')
-                : (auth.hasWebSession ? 'Web' : (zh ? '未登录' : 'Signed out')),
+                ? localized(
+                    'Desktop · 已核对当前账号',
+                    'Desktop · Account verified',
+                    'دسکتاپ · حساب تأیید شد',
+                  )
+                : (auth.hasWebSession
+                      ? 'Web'
+                      : localized('未登录', 'Signed out', 'خارج از حساب')),
           ),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
           expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             row(
-              zh ? 'Web 登录' : 'Web session',
+              localized('Web 登录', 'Web session', 'نشست وب'),
               auth.hasWebSession
-                  ? (zh ? '已登录' : 'Signed in')
-                  : (zh ? '未登录' : 'Signed out'),
+                  ? localized('已登录', 'Signed in', 'وارد شده‌اید')
+                  : localized('未登录', 'Signed out', 'خارج از حساب'),
             ),
             row(
               'Desktop OAuth',
               grant
-                  ? (zh ? '已授权 · 账号一致' : 'Authorized · Account matched')
-                  : (zh ? '未验证' : 'Not verified'),
+                  ? localized(
+                      '已授权 · 账号一致',
+                      'Authorized · Account matched',
+                      'مجاز · حساب مطابقت دارد',
+                    )
+                  : localized('未验证', 'Not verified', 'تأیید نشده'),
               highlight: grant,
             ),
             if (grant) ...[
               row(
-                'Access token',
+                language == 'fa' ? 'توکن دسترسی' : 'Access token',
                 expiry(store.playPlayAccessToken, store.playPlayAccessExpiry),
               ),
               row(
-                'Client token',
+                language == 'fa' ? 'توکن برنامه' : 'Client token',
                 expiry(
                   store.playPlayClientToken,
                   store.playPlayClientTokenExpiry,
@@ -138,14 +163,25 @@ class _DesktopDiagnosticsTileState extends State<DesktopDiagnosticsTile> {
               ),
             ],
             const Divider(height: 20),
-            result(zh ? '最近歌单请求' : 'Last playlist', CatalogRequest.playlist),
-            result(zh ? '最近搜索请求' : 'Last search', CatalogRequest.search),
-            result(zh ? '最近歌词请求' : 'Last lyrics', CatalogRequest.lyrics),
+            result(
+              localized('最近歌单请求', 'Last playlist', 'آخرین فهرست پخش'),
+              CatalogRequest.playlist,
+            ),
+            result(
+              localized('最近搜索请求', 'Last search', 'آخرین جست‌وجو'),
+              CatalogRequest.search,
+            ),
+            result(
+              localized('最近歌词请求', 'Last lyrics', 'آخرین متن آهنگ'),
+              CatalogRequest.lyrics,
+            ),
             const SizedBox(height: 10),
             Text(
-              zh
-                  ? '仅显示本次会话中可核实的 HTTP 请求。缓存命中和 Rust 直连查询不更新记录。'
-                  : 'Only observed HTTP requests in this session are shown. Cache hits and direct Rust queries leave the record unchanged.',
+              localized(
+                '仅显示本次会话中可核实的 HTTP 请求。缓存命中和 Rust 直连查询不更新记录。',
+                'Only observed HTTP requests in this session are shown. Cache hits and direct Rust queries leave the record unchanged.',
+                'فقط درخواست‌های HTTP مشاهده‌شده در این نشست نمایش داده می‌شوند. استفاده از حافظهٔ موقت و درخواست‌های مستقیم Rust این گزارش را تغییر نمی‌دهند.',
+              ),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: colors.onSurfaceVariant,
               ),
@@ -159,15 +195,21 @@ class _DesktopDiagnosticsTileState extends State<DesktopDiagnosticsTile> {
               icon: const Icon(Icons.sync_rounded, size: 18),
               label: Text(
                 _pending
-                    ? (zh ? '检查中…' : 'Checking…')
-                    : (zh ? '检查歌单接口（只读）' : 'Check playlist access (read only)'),
+                    ? localized('检查中…', 'Checking…', 'در حال بررسی…')
+                    : localized(
+                        '检查歌单接口（只读）',
+                        'Check playlist access (read only)',
+                        'بررسی دسترسی به فهرست پخش (فقط خواندن)',
+                      ),
               ),
             ),
             if (_failed)
               Text(
-                zh
-                    ? '此次检查未完成，请核对上方时间和登录状态。'
-                    : 'Check failed. Verify the timestamp and sign-in status.',
+                localized(
+                  '此次检查未完成，请核对上方时间和登录状态。',
+                  'Check failed. Verify the timestamp and sign-in status.',
+                  'بررسی ناموفق بود. زمان و وضعیت ورود را بررسی کنید.',
+                ),
                 style: theme.textTheme.bodySmall?.copyWith(color: colors.error),
               ),
           ],

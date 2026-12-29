@@ -37,6 +37,7 @@ class PlaybackSection extends StatelessWidget {
     final useDesktopPlayPlayApi = context.select<PreferencesProvider, bool>(
       (p) => p.prefs.useDesktopPlayPlayApi,
     );
+    final isFa = l10n.localeName.startsWith('fa');
     final isZh = Localizations.localeOf(context).languageCode == 'zh';
     final (
       autoplay,
@@ -63,10 +64,14 @@ class PlaybackSection extends StatelessWidget {
       title: l10n.settingsPlaybackSection,
       children: [
         SettingsSwitchTile(
-          title: isZh
+          title: isFa
+              ? 'پخش با رابط دسکتاپ (PlayPlay v5)'
+              : isZh
               ? '使用 Desktop API (PlayPlay v5) 播放'
               : 'Use Desktop API (PlayPlay v5) playback',
-          subtitle: isZh
+          subtitle: isFa
+              ? 'حالت پیش‌فرض WebView (EME) است. در حالت دسکتاپ، فایل Ogg به‌صورت محلی با Rust پخش می‌شود و خطر مسدود شدن حساب وجود دارد. از نشست وب شما برای درخواست مجوز دسکتاپ و دسترسی به فهرست آهنگ‌ها و فهرست‌های پخش استفاده می‌شود.'
+              : isZh
               ? '默认使用 WebView (EME) 播放。开启后绕过 WebView2/Widevine，使用本机纯 Rust 解密 Ogg 原生播放（存在封号风险）。开启后会沿用当前 Web 登录请求 Desktop 授权，用于曲库和歌单等接口。'
               : 'Defaults to WebView (EME). When enabled, bypasses WebView2/Widevine with native Rust PlayPlay v5 Ogg decryption (account ban risk). Uses your Web session to request Desktop access for the catalog and playlists.',
           value: useDesktopPlayPlayApi,
@@ -250,10 +255,15 @@ class _DesktopApiRiskDialogState extends State<_DesktopApiRiskDialog> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final isFa = l10n.localeName.startsWith('fa');
     final isZh = widget.isZh;
 
     return FlutifyDialog(
-      title: isZh ? '切换到 Desktop API 风险提示' : 'Desktop API Risk Warning',
+      title: isFa
+          ? 'هشدار استفاده از رابط دسکتاپ'
+          : isZh
+          ? '切换到 Desktop API 风险提示'
+          : 'Desktop API Risk Warning',
       content: Material(
         type: MaterialType.transparency,
         child: SizedBox(
@@ -283,7 +293,9 @@ class _DesktopApiRiskDialogState extends State<_DesktopApiRiskDialog> {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          isZh
+                          isFa
+                              ? 'رابط دسکتاپ (PlayPlay v5) از روش غیررسمی استفاده می‌کند که ممکن است خلاف شرایط استفادهٔ اسپاتیفای باشد و به محدودیت، تعلیق یا مسدود شدن دائمی حساب منجر شود.\n\nتوصیه می‌شود از حالت پیش‌فرض WebView (EME) یا یک حساب فرعی استفاده کنید.'
+                              : isZh
                               ? 'Desktop API (PlayPlay v5) 属于非官方协议调用方式，可能违反 Spotify 服务条款，存在账号受限、冻结或永久封禁（封号）的风险。\n\n建议优先使用默认 WebView (EME) 模式，或仅在备用小号上启用此功能。'
                               : 'Desktop API (PlayPlay v5) uses unofficial protocol calls that may violate Spotify Terms of Service and carries a risk of account restriction, suspension, or permanent ban.\n\nUsing the default WebView (EME) mode or a secondary account is strongly recommended.',
                           style: theme.textTheme.bodyMedium?.copyWith(
@@ -315,7 +327,9 @@ class _DesktopApiRiskDialogState extends State<_DesktopApiRiskDialog> {
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
-                            isZh
+                            isFa
+                                ? 'خطر تعلیق یا مسدود شدن حساب را می‌دانم و می‌پذیرم'
+                                : isZh
                                 ? '我已知晓并自愿承担使用 Desktop API 可能带来的封号风险'
                                 : 'I understand and accept the risk of account suspension or ban',
                             style: theme.textTheme.bodyMedium?.copyWith(
@@ -340,7 +354,13 @@ class _DesktopApiRiskDialogState extends State<_DesktopApiRiskDialog> {
         AppButton.filled(
           enabled: _accepted,
           onPressed: _accepted ? () => Navigator.pop(context, true) : null,
-          child: Text(isZh ? '确认切换' : 'Confirm Switch'),
+          child: Text(
+            isFa
+                ? 'تأیید تغییر'
+                : isZh
+                ? '确认切换'
+                : 'Confirm Switch',
+          ),
         ),
       ],
     );

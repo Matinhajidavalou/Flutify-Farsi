@@ -19,8 +19,8 @@ export 'lyrics_source.dart';
 export 'ohos_feature_settings.dart';
 export 'platform_features.dart';
 
-/// UI language: follow system / always Chinese / always English.
-enum AppLanguage { system, zh, zhHant, en, ja }
+/// UI language: follow the system or use a fixed language.
+enum AppLanguage { system, zh, zhHant, en, ja, fa }
 
 /// Page opened at startup; [last] is the tab that was open when the app was
 /// last closed.

@@ -2174,6 +2174,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsLanguageJa => '日本語';
 
   @override
+  String get settingsLanguageFa => 'فارسی';
+
+  @override
   String get homeRefresh => 'ホームを更新';
 
   @override

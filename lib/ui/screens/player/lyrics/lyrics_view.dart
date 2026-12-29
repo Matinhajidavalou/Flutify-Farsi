@@ -1978,6 +1978,7 @@ class _LyricsViewState extends State<LyricsView>
     return switch (lang) {
       'zh' => '词曲：',
       'ja' => '作詞・作曲：',
+      'fa' => 'ترانه‌سرا و آهنگساز: ',
       _ => 'Written by ',
     };
   }

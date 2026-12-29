@@ -54,6 +54,12 @@ class LyricsTranslationScope extends StatelessWidget {
       pronunciation: trad ? '發音' : '发音',
       menuTooltip: trad ? '譯文與發音' : '译文与发音',
     );
+  } else if (lang == 'fa') {
+    fallback = (
+      translation: 'ترجمه',
+      pronunciation: 'تلفظ',
+      menuTooltip: 'ترجمه و تلفظ',
+    );
   } else if (lang == 'ja') {
     fallback = (translation: '翻訳', pronunciation: '発音', menuTooltip: '翻訳と発音');
   } else {

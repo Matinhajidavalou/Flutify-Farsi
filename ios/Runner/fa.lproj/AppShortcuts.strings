@@ -1,0 +1,7 @@
+"Play ${applicationName}" = "پخش با ${applicationName}";
+"Resume ${applicationName}" = "ادامهٔ پخش با ${applicationName}";
+"Pause ${applicationName}" = "مکث در ${applicationName}";
+"Next track in ${applicationName}" = "آهنگ بعدی در ${applicationName}";
+"Previous track in ${applicationName}" = "آهنگ قبلی در ${applicationName}";
+"Open liked songs in ${applicationName}" = "باز کردن آهنگ‌های پسندیده در ${applicationName}";
+"Search in ${applicationName}" = "جست‌وجو در ${applicationName}";

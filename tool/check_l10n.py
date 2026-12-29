@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ARB = Path(__file__).resolve().parent.parent / 'lib' / 'l10n'
-LANGS = ['zh', 'zh_Hant', 'en', 'ja']
+LANGS = ['zh', 'zh_Hant', 'en', 'ja', 'fa']
 CJK = re.compile(r'[一-鿿]')
 # Language self-names (Chinese / Japanese by nature)
 SELF_NAMES = {'settingsLanguageZh', 'settingsLanguageZhHant', 'settingsLanguageJa'}

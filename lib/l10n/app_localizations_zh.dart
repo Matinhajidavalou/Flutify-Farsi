@@ -2153,6 +2153,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsLanguageJa => '日本語';
 
   @override
+  String get settingsLanguageFa => 'فارسی';
+
+  @override
   String get homeRefresh => '刷新首页';
 
   @override
@@ -5678,6 +5681,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsLanguageJa => '日本語';
+
+  @override
+  String get settingsLanguageFa => 'فارسی';
 
   @override
   String get homeRefresh => '重新整理首頁';

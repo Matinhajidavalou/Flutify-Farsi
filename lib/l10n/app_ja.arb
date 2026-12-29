@@ -361,6 +361,7 @@
   "settingsLanguageEn": "English",
   "settingsLanguageZhHant": "繁體中文",
   "settingsLanguageJa": "日本語",
+  "settingsLanguageFa": "فارسی",
   "settingsStorageSection": "ストレージ",
   "settingsAudioCache": "音声キャッシュ",
   "settingsAudioCacheUsage": "{limit} 中 {used} 使用中",

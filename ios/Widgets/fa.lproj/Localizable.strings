@@ -1,0 +1,14 @@
+"Resume" = "ادامهٔ پخش";
+"Opens Flutify and continues playing." = "Flutify را باز می‌کند و پخش را ادامه می‌دهد.";
+"Play or Pause" = "پخش یا مکث";
+"Pauses or continues while Flutify is running." = "وقتی Flutify در حال اجراست، پخش را متوقف می‌کند یا ادامه می‌دهد.";
+"Next Track" = "آهنگ بعدی";
+"Skips to the next track while Flutify is running." = "وقتی Flutify در حال اجراست، به آهنگ بعدی می‌رود.";
+"Previous Track" = "آهنگ قبلی";
+"Goes back a track while Flutify is running." = "وقتی Flutify در حال اجراست، به آهنگ قبلی برمی‌گردد.";
+"Now Playing" = "در حال پخش";
+"The current track, with playback controls." = "آهنگ فعلی و دکمه‌های پخش.";
+"Not playing" = "چیزی پخش نمی‌شود";
+"Tap to open Flutify" = "برای باز کردن Flutify ضربه بزنید";
+"Pause" = "مکث";
+"Play" = "پخش";

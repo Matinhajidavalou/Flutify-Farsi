@@ -189,12 +189,19 @@ void main() {
     expect(find.text('アプリの言語'), findsOneWidget);
     expect(savedPrefs().language, AppLanguage.ja);
 
+    await selectLanguage(tester, 'فارسی');
+    expect(Localizations.localeOf(context).languageCode, 'fa');
+    expect(Directionality.of(context), TextDirection.rtl);
+    expect(find.text('زبان برنامه'), findsOneWidget);
+    expect(savedPrefs().language, AppLanguage.fa);
+
     await selectLanguage(tester, '简体中文');
+    expect(Directionality.of(context), TextDirection.ltr);
     expect(find.text('语言'), findsWidgets);
     expect(savedPrefs().language, AppLanguage.zh);
   });
 
-  testWidgets('Japanese is selectable on a narrow screen with large text', (
+  testWidgets('Japanese and Persian fit a narrow screen with large text', (
     tester,
   ) async {
     await pumpApp(
@@ -207,20 +214,29 @@ void main() {
       ),
     );
     await openSettings(tester, SettingsCategory.appearance);
-    await tester.scrollUntilVisible(
-      find.byType(LanguageSection),
-      500,
-      scrollable: find
-          .descendant(
-            of: find.byType(SettingsScreen),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    await settle(tester);
+    Future<void> revealLanguage() async {
+      await tester.scrollUntilVisible(
+        find.byType(LanguageSection),
+        500,
+        scrollable: find
+            .descendant(
+              of: find.byType(SettingsScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await settle(tester);
+    }
+
+    await revealLanguage();
     await selectLanguage(tester, '日本語');
     expect(savedPrefs().language, AppLanguage.ja);
     expect(find.text('アプリの言語'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await selectLanguage(tester, 'فارسی');
+    expect(savedPrefs().language, AppLanguage.fa);
+    await revealLanguage();
+    expect(find.text('زبان برنامه'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await selectLanguage(tester, '简体中文');
     expect(savedPrefs().language, AppLanguage.zh);

@@ -7,7 +7,7 @@ import 'app_localizations.dart';
 /// App language configuration (used by MaterialApp).
 ///
 /// Rules:
-/// * Simplified Chinese by default; Traditional Chinese, English, Japanese or
+/// * Simplified Chinese by default; Traditional Chinese, English, Japanese, Persian or
 ///   follow system are available ([localeFor]).
 ///   Following the system recognizes Chinese scripts and regions; unsupported
 ///   languages fall back to Simplified Chinese.
@@ -32,12 +32,13 @@ class AppLocale {
     ),
     AppLanguage.en => const Locale('en'),
     AppLanguage.ja => const Locale('ja'),
+    AppLanguage.fa => const Locale('fa'),
   };
 
   static String _spotifyLanguage = 'zh-CN';
 
   /// Accept-Language for Spotify requests: zh-CN Simplified, zh-TW
-  /// Traditional, en English, ja Japanese.
+  /// Traditional, en English, ja Japanese, fa Persian.
   /// The server uses it to localize home greetings, section titles, filter
   /// chips and other copy.
   static String get spotifyLanguage => _spotifyLanguage;
@@ -48,11 +49,11 @@ class AppLocale {
     final traditional =
         locale.scriptCode == 'Hant' ||
         const ['TW', 'HK', 'MO'].contains(locale.countryCode);
-    final next = locale.languageCode == 'zh'
-        ? (traditional ? 'zh-TW' : 'zh-CN')
-        : locale.languageCode == 'ja'
-        ? 'ja'
-        : 'en';
+    final next = switch (locale.languageCode) {
+      'zh' => traditional ? 'zh-TW' : 'zh-CN',
+      'ja' || 'fa' => locale.languageCode,
+      _ => 'en',
+    };
     if (next == _spotifyLanguage) return false;
     _spotifyLanguage = next;
     return true;
@@ -81,6 +82,7 @@ class AppLocale {
     ),
     Locale('en'),
     Locale('ja'),
+    Locale('fa'),
   ];
 
   /// App strings + Material / Cupertino / Widgets system strings.

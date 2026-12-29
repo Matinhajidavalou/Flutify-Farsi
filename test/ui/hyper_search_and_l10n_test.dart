@@ -53,6 +53,18 @@ void main() {
       expect(ja.homeChipLabel('Downloaded'), 'ダウンロード済み');
     });
 
+    test(
+      'Persian localizes known server labels and preserves custom names',
+      () {
+        final fa = lookupAppLocalizations(const Locale('fa'));
+        expect(fa.homeChipLabel('Music'), 'موسیقی');
+        expect(fa.homeChipLabel('Audiobooks'), 'کتاب‌های صوتی');
+        expect(fa.categoryName('Hip Hop', 'hiphop'), 'هیپ‌هاپ');
+        expect(fa.homeSectionTitle('Made For You'), 'ساخته‌شده برای شما');
+        expect(fa.homeSectionTitle('Custom'), 'Custom');
+      },
+    );
+
     test('categoryName intercepts slugs into localized names', () {
       final l10n = lookupAppLocalizations(const Locale('zh'));
       expect(l10n.categoryName('toplists', 'toplists'), '排行榜');

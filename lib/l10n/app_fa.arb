@@ -1,0 +1,1573 @@
+{
+  "playbackRetryWaiting": "اتصال برقرار نیست. تلاش {attempt} از {total} تا {seconds} ثانیهٔ دیگر",
+  "@playbackRetryWaiting": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "playbackRetryRunning": "در حال اتصال مجدد… تلاش {attempt} از {total}",
+  "@playbackRetryRunning": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "playbackRetryThrottled": "اسپاتیفای تعداد درخواست‌ها را محدود کرده است. تلاش {attempt} از {total} تا {seconds} ثانیهٔ دیگر",
+  "@playbackRetryThrottled": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@@locale": "fa",
+  "appTitle": "Flutify",
+  "shellBack": "بازگشت",
+  "shellForward": "رفتن به جلو",
+  "shellHome": "خانه",
+  "shellSearchShortcut": "Ctrl K",
+  "shellAccountMenu": "حساب کاربری",
+  "shellCollapseLibrary": "جمع کردن کتابخانه",
+  "shellExpandLibrary": "باز کردن کتابخانه",
+  "shellPlaybackStatus": "وضعیت پخش",
+  "shellHidePanel": "پنهان کردن",
+  "shellAboutArtist": "دربارهٔ هنرمند",
+  "shellMonthlyFollowers": "{count} دنبال‌کننده",
+  "shellSignInTitle": "برای دیدن کتابخانه‌تان وارد شوید",
+  "shellSignInMessage": "فهرست‌های پخش، آلبوم‌ها و هنرمندان ذخیره‌شده اینجا نمایش داده می‌شوند.",
+  "shellSignIn": "ورود",
+  "windowMinimize": "کوچک کردن پنجره",
+  "windowMaximize": "بزرگ کردن پنجره",
+  "windowRestore": "بازگرداندن اندازهٔ پنجره",
+  "windowClose": "بستن",
+  "menuPlayback": "پخش",
+  "menuNavigate": "پیمایش",
+  "menuEdit": "ویرایش",
+  "menuUndo": "واگرد",
+  "menuRedo": "انجام دوباره",
+  "menuCut": "برش",
+  "menuCopy": "کپی",
+  "menuPaste": "چسباندن",
+  "menuSelectAll": "انتخاب همه",
+  "menuWindow": "پنجره",
+  "menuSettings": "تنظیمات…",
+  "commonCancel": "لغو",
+  "commonCreate": "ایجاد",
+  "commonDone": "انجام شد",
+  "commonClose": "بستن",
+  "commonClear": "پاک کردن",
+  "commonRemove": "حذف",
+  "commonRetry": "تلاش دوباره",
+  "commonLoadMore": "بارگذاری بیشتر",
+  "commonMoreOptions": "گزینه‌های بیشتر",
+  "commonShowAll": "نمایش همه",
+  "commonSeeMore": "مشاهدهٔ بیشتر",
+  "commonShowLess": "نمایش کمتر",
+  "commonSettings": "تنظیمات",
+  "commonShare": "اشتراک‌گذاری",
+  "subtitleJoin": "{first} • {second}",
+  "navHome": "خانه",
+  "navSearch": "جست‌وجو",
+  "navLibrary": "کتابخانهٔ شما",
+  "typeTrack": "آهنگ",
+  "typeArtist": "هنرمند",
+  "typePlaylist": "فهرست پخش",
+  "typePodcast": "پادکست",
+  "podcastEpisodeCount": "{count} قسمت",
+  "@podcastEpisodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "podcastPlayed": "پخش‌شده",
+  "podcastResumeFrom": "در {position}",
+  "@podcastResumeFrom": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "podcastEmpty": "هنوز قسمتی منتشر نشده است",
+  "podcastLoadFailed": "پادکست بارگیری نشد. اتصال اینترنت را بررسی و دوباره امتحان کنید",
+  "typeAlbum": "آلبوم",
+  "typeSingle": "تک‌آهنگ",
+  "typeCompilation": "مجموعه",
+  "filterAll": "همه",
+  "filterMusic": "موسیقی",
+  "filterPodcasts": "پادکست‌ها",
+  "filterSongs": "آهنگ‌ها",
+  "filterArtists": "هنرمندان",
+  "filterPlaylists": "فهرست‌های پخش",
+  "filterAlbums": "آلبوم‌ها",
+  "songCount": "{count} آهنگ",
+  "songCountLoaded": "{count} مورد بارگیری شد",
+  "followerCount": "{count} دنبال‌کننده",
+  "durationHoursMinutes": "{hours} ساعت و {minutes} دقیقه",
+  "durationMinutesSeconds": "{minutes} دقیقه و {seconds} ثانیه",
+  "countAndDuration": "{count}، {duration}",
+  "greetingMorning": "صبح بخیر",
+  "greetingAfternoon": "بعدازظهر بخیر",
+  "greetingEvening": "عصر بخیر",
+  "likedSongs": "آهنگ‌های پسندیده",
+  "likedSongsDescription": "همهٔ آهنگ‌های محبوبتان در یک جا.",
+  "playlistPlayingCachedCopy": "فهرست پخش به‌روز نشد. نسخهٔ ذخیره‌شده پخش می‌شود.",
+  "likeAdd": "افزودن به آهنگ‌های پسندیده",
+  "likeRemove": "حذف از آهنگ‌های پسندیده",
+  "libraryAdd": "ذخیره در کتابخانه",
+  "libraryRemove": "حذف از کتابخانه",
+  "homeLoadFailedTitle": "پیشنهادها بارگیری نشدند",
+  "homeLoadFailedMessage": "اتصال اینترنت را بررسی و دوباره امتحان کنید.",
+  "authSessionExpiredTitle": "نشست شما منقضی شده است",
+  "authSessionExpiredMessage": "اسپاتیفای این نشست را پایان داده است. ممکن است از همهٔ دستگاه‌ها خارج شده یا رمزتان را تغییر داده باشید. دوباره وارد شوید.",
+  "authSignInAgain": "ورود دوباره",
+  "homeEmptyTitle": "هنوز چیزی اینجا نیست",
+  "homeEmptyMessage": "فیلتر دیگری را امتحان کنید یا بعداً سر بزنید.",
+  "homeClearFilter": "پاک کردن فیلتر",
+  "homePodcastUnsupported": "پادکست‌ها هنوز پشتیبانی نمی‌شوند",
+  "homeTypePodcast": "پادکست",
+  "homeTypeEpisode": "قسمت",
+  "searchHint": "دوست دارید چه چیزی گوش کنید؟",
+  "searchRecent": "جست‌وجوهای اخیر",
+  "searchClearAll": "پاک کردن همه",
+  "searchBrowseAll": "مرور همه",
+  "watchFeedDiscoverTitle": "چیز تازه‌ای کشف کنید",
+  "watchFeedBadge": "کشف موسیقی",
+  "watchFeedPaused": "پخش متوقف شده است. برای ادامه ضربه بزنید",
+  "watchFeedMute": "قطع صدا",
+  "watchFeedUnmute": "وصل صدا",
+  "watchFeedMonthlyListeners": "{count} شنونده در ماه",
+  "@watchFeedMonthlyListeners": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "watchFeedEntityTooltip": "با ویدیوهای کوتاه با {name} آشنا شوید",
+  "@watchFeedEntityTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchCategoriesFailedTitle": "دسته‌ها بارگیری نشدند",
+  "searchCategoriesFailedMessage": "اتصال اینترنت را بررسی و دوباره امتحان کنید.",
+  "searchFailedTitle": "نتایج جست‌وجو بارگیری نشدند",
+  "searchFailedMessage": "اتصال اینترنت را بررسی و دوباره امتحان کنید. نتایج قبلی همین‌جا می‌مانند.",
+  "searchNoResultsTitle": "نتیجه‌ای برای «{query}» پیدا نشد",
+  "searchNoResultsMessage": "املای عبارت را بررسی کنید یا عبارت دیگری را جست‌وجو کنید.",
+  "searchFilterEmptyTitle": "این دسته خالی است",
+  "searchFilterEmptyMessage": "برای دیدن نتایج بیشتر فیلتر دیگری را امتحان کنید.",
+  "searchCategoryMix": "میکس {name}",
+  "searchCategoryMixDescription": "گلچینی تازه از بهترین آثار {name}.",
+  "librarySearchHint": "جست‌وجو در کتابخانه",
+  "libraryCloseSearch": "بستن جست‌وجو",
+  "libraryCreatePlaylist": "ساخت فهرست پخش",
+  "libraryClearFilter": "پاک کردن فیلتر",
+  "librarySortRecent": "تازه اضافه‌شده",
+  "librarySortAlphabetical": "به‌ترتیب الفبا",
+  "libraryListView": "نمای فهرستی",
+  "libraryGridView": "نمای شبکه‌ای",
+  "libraryEmptyTitle": "هنوز چیزی اینجا نیست",
+  "libraryEmptyMessage": "فهرست‌های پخش، هنرمندان و آلبوم‌های ذخیره‌شده اینجا نمایش داده می‌شوند.",
+  "libraryNewPlaylistName": "فهرست پخش من شمارهٔ {number}",
+  "playlistDelete": "حذف فهرست پخش",
+  "playlistLikedEmpty": "آهنگ‌هایی که می‌پسندید اینجا نمایش داده می‌شوند.\nبرای ذخیرهٔ آهنگ روی قلب بزنید.",
+  "playlistOwnEmpty": "برای فهرست پخشتان آهنگ پیدا کنید.\nاز منوی هر آهنگ «افزودن به فهرست پخش» را انتخاب کنید.",
+  "playlistEmpty": "این فهرست پخش خالی است.",
+  "albumNoTracks": "آهنگی از این آلبوم در دسترس نیست.",
+  "albumMoreBy": "آثار بیشتر از {name}",
+  "artistPopular": "پرطرفدار",
+  "artistNoPopular": "هنوز آهنگ پرطرفداری نیست.",
+  "artistNoAlbums": "هنوز آلبومی در دسترس نیست.",
+  "artistNoSongs": "هنوز آهنگی در دسترس نیست.",
+  "artistDiscography": "آثار منتشرشده",
+  "artistFollow": "دنبال کردن",
+  "artistFollowing": "دنبال می‌کنید",
+  "artistLatestRelease": "تازه‌ترین اثر",
+  "artistAlbums": "آلبوم‌ها",
+  "artistSingles": "تک‌آهنگ‌ها و آلبوم‌های کوتاه",
+  "artistRelated": "محبوب دیگر طرفداران",
+  "artistAbout": "درباره",
+  "artistGoToRadio": "رفتن به رادیوی هنرمند",
+  "artistFeaturing": "با حضور {name}",
+  "artistDiscoveredOn": "محل کشف این هنرمند",
+  "artistRadioUnavailable": "رادیوی این هنرمند در دسترس نیست",
+  "artistRadioFailed": "رادیوی هنرمند پخش نشد. بعداً دوباره امتحان کنید.",
+  "artistMonthlyListeners": "{count} شنونده در ماه",
+  "playingFromPlaylist": "در حال پخش از فهرست پخش",
+  "playingFromAlbum": "در حال پخش از آلبوم",
+  "playingFromArtist": "در حال پخش از آثار هنرمند",
+  "playingFromSearch": "در حال پخش از نتایج جست‌وجو",
+  "playingFromLibrary": "در حال پخش از کتابخانه",
+  "playingSong": "در حال پخش آهنگ",
+  "playingFromPodcast": "در حال پخش از پادکست",
+  "playingFromRadio": "در حال پخش از رادیو",
+  "playingFromQueue": "در حال پخش از صف",
+  "playingFromFeed": "در حال پخش از کشف موسیقی",
+  "playingAutoplay": "پیشنهاد برای شما",
+  "nowPlaying": "در حال پخش",
+  "openNowPlaying": "باز کردن صفحهٔ پخش",
+  "playerNothingPlayingTitle": "چیزی پخش نمی‌شود",
+  "playerNothingPlayingMessage": "برای شروع یک آهنگ، آلبوم یا فهرست پخش انتخاب کنید.",
+  "playerIdleHint": "چیزی پخش نمی‌شود. چیزی برای شنیدن انتخاب کنید",
+  "playerThisDevice": "در حال گوش دادن با این دستگاه",
+  "playerShuffleOn": "فعال کردن پخش تصادفی",
+  "playerShuffleOff": "غیرفعال کردن پخش تصادفی",
+  "playerRepeatOn": "فعال کردن تکرار",
+  "playerRepeatOneOn": "تکرار همین آهنگ",
+  "playerRepeatOff": "غیرفعال کردن تکرار",
+  "playerNext": "بعدی",
+  "playerPrevious": "قبلی",
+  "playerMute": "قطع صدا",
+  "playerUnmute": "وصل صدا",
+  "playerLyricsFullscreen": "متن آهنگ در نمای تمام‌صفحه",
+  "playerSwipeHint": "برای عوض کردن آهنگ روی تصویر جلد بکشید",
+  "playbackErrorSignIn": "برای پخش موسیقی وارد شوید",
+  "playbackErrorWebSignIn": "برای پخش کامل آهنگ‌ها ابتدا از طریق وب وارد شوید",
+  "webLoginAction": "ورود از طریق وب",
+  "webLoginSuccess": "ورود از طریق وب انجام شد. پخش کامل آهنگ‌ها آماده است",
+  "playbackErrorUnavailable": "«{track}» فعلاً در دسترس نیست",
+  "playbackErrorSkipped": "«{track}» فعلاً در دسترس نیست و از آن گذشتیم",
+  "playbackErrorNetwork": "«{track}» بارگیری نشد. اتصال اینترنت را بررسی کنید.",
+  "playbackErrorThrottled": "به دلیل محدودیت درخواست‌ها در اسپاتیفای، «{track}» پخش نشد. چند دقیقهٔ دیگر دوباره امتحان کنید.",
+  "playbackErrorRegionBlocked": "اتصال شما از سرزمین اصلی چین است و اسپاتیفای در این منطقه کار نمی‌کند. به سروری خارج از چین وصل شوید و دوباره امتحان کنید",
+  "regionCheckSectionTitle": "بررسی منطقهٔ شبکه",
+  "regionCheckSectionSubtitle": "پیش از ورود یا پخش، منطقهٔ اتصال را بررسی می‌کند. اگر اتصال از سرزمین اصلی چین باشد، پخش فهرست متوقف می‌شود",
+  "regionCheckEnabled": "فعال کردن بررسی منطقه",
+  "regionCheckEnabledHint": "با خاموش کردن این گزینه، بررسی انجام نمی‌شود و مانعی برای ورود یا پخش ایجاد نمی‌کند",
+  "regionCheckOnNetworkChange": "بررسی دوباره پس از تغییر شبکه",
+  "regionCheckOnNetworkChangeHint": "پس از تغییر وای‌فای یا پراکسی دوباره بررسی می‌شود. در صورت غیرفعال بودن، نتیجهٔ قبلی تا اجرای بعدی معتبر می‌ماند",
+  "regionCheckSkipThisRun": "رد کردن بررسی تا اجرای بعدی",
+  "regionCheckSkipThisRunHint": "فقط برای این نوبت است. در اجرای بعدی بررسی از سر گرفته می‌شود",
+  "playbackErrorRegionSkipAction": "رد کردن این بار",
+  "playbackErrorWidevine": "رمزگشایی «{track}» ممکن نیست. این دستگاه از Widevine DRM پشتیبانی نمی‌کند",
+  "playbackErrorFairPlay": "رمزگشایی «{track}» ممکن نیست. دستگاه نتوانست نشست FairPlay ایجاد کند",
+  "playbackErrorAutoPaused": "پخش {count} آهنگ پیاپی ممکن نبود و پخش متوقف شد",
+  "detailSignInRequired": "برای دیدن این بخش وارد شوید",
+  "detailLoadFailed": "بارگیری انجام نشد. اتصال اینترنت را بررسی و دوباره امتحان کنید.",
+  "queueTitle": "صف پخش",
+  "queueNextInQueue": "بعدی در صف",
+  "queueClear": "پاک کردن صف",
+  "queueNextUp": "در ادامه",
+  "queueNextFrom": "در ادامه از {name}",
+  "queueEmpty": "چیزی در صف پخش نیست",
+  "lyricsTitle": "متن آهنگ",
+  "lyricsNotPlaying": "در حال پخش نیست",
+  "lyricsNothingPlayingMessage": "آهنگی پخش کنید تا متن آن را اینجا ببینید.",
+  "lyricsUnavailableTitle": "متن آهنگ در دسترس نیست",
+  "lyricsUnavailableMessage": "هنوز متن این آهنگ را نداریم.\nاز موسیقی لذت ببرید!",
+  "lyricsUnsynced": "متن هنوز با آهنگ هماهنگ نشده است.",
+  "lyricsFromLrclib": "متن از LRCLIB",
+  "lyricsFromQqMusic": "متن از QQ Music",
+  "lyricsFromNetease": "متن از NetEase Music",
+  "lyricsFromAmllTtml": "متن از AMLL TTML",
+  "lyricsFromSpotify": "متن از اسپاتیفای",
+  "lyricsImmersive": "نمای فراگیر متن آهنگ",
+  "lyricsExpand": "گسترش متن آهنگ",
+  "lyricsCollapse": "جمع کردن متن آهنگ",
+  "lyricsExitImmersive": "خروج از متن آهنگ (Esc)",
+  "lyricsFillScreen": "نمای تمام‌صفحه (F11)",
+  "lyricsFillWindow": "اندازهٔ پنجره (F11)",
+  "lyricsPinControls": "ثابت نگه داشتن کنترل‌ها",
+  "lyricsUnpinControls": "برداشتن سنجاق کنترل‌ها",
+  "deviceConnectTitle": "اتصال به دستگاه",
+  "deviceConnectShort": "اتصال",
+  "deviceConnectDescription": "با Spotify Connect می‌توانید موسیقی را روی رایانه، گوشی یا بلندگوی هوشمند خود پخش کنید.",
+  "deviceCurrent": "دستگاه پخش فعلی",
+  "deviceSpotifyConnect": "Spotify Connect",
+  "connectThisDevice": "این دستگاه",
+  "connectTakeOver": "ادامهٔ پخش در اینجا",
+  "connectPlayingOn": "در حال پخش روی {device}",
+  "connectOtherDevices": "انتخاب دستگاه دیگر",
+  "connectNoDevices": "دستگاه دیگری پیدا نشد",
+  "connectNoDevicesHint": "اسپاتیفای را با همین حساب روی گوشی، رایانه یا بلندگو باز کنید",
+  "connectUnavailable": "برای کنترل اسپاتیفای روی دستگاه‌های دیگر، با روش دسکتاپ وارد شوید",
+  "connectConnecting": "در حال اتصال به Spotify Connect…",
+  "connectOffline": "اتصال قطع شد. تلاش مجدد…",
+  "connectSameNetwork": "در همین شبکه",
+  "connectCommandFailed": "انجام نشد. ممکن است حساب رایگان از این فرمان از راه دور پشتیبانی نکند",
+  "connectVolumeUnsupported": "{device} از تنظیم صدا از راه دور پشتیبانی نمی‌کند",
+  "@connectVolumeUnsupported": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "connectVolume": "بلندی صدای دستگاه",
+  "trackAddToPlaylist": "افزودن به فهرست پخش",
+  "trackAddToQueue": "افزودن به صف",
+  "trackGoToAlbum": "رفتن به آلبوم",
+  "trackGoToRadio": "رفتن به رادیوی آهنگ",
+  "trackViewCredits": "دیدن عوامل اثر",
+  "creditsTitle": "عوامل اثر",
+  "creditsSources": "منابع",
+  "creditsEmpty": "اطلاعات عوامل این آهنگ در دسترس نیست",
+  "radioUnavailable": "رادیوی این آهنگ در دسترس نیست",
+  "trackGoToArtist": "{count, plural, =1{رفتن به صفحهٔ هنرمند} other{رفتن به صفحهٔ هنرمندان}}",
+  "trackNewPlaylist": "فهرست پخش جدید",
+  "trackQuickAdd": "افزودن",
+  "trackQuickLike": "پسندیدن",
+  "trackQuickLiked": "پسندیده‌اید",
+  "toastLikeAdded": "به آهنگ‌های پسندیده اضافه شد",
+  "toastLikeRemoved": "از آهنگ‌های پسندیده حذف شد",
+  "toastAddedToQueue": "به صف اضافه شد",
+  "shareCopyLink": "کپی پیوند",
+  "shareCopyUri": "کپی URI",
+  "shareOpenWeb": "باز کردن در وب",
+  "shareCopied": "کپی شد",
+  "shareEmbedTitle": "جاسازی",
+  "shareEmbedSubtitle": "برای نمایش پخش‌کنندهٔ اسپاتیفای، کد را در HTML صفحهٔ خود بچسبانید",
+  "shareEmbedStandard": "استاندارد",
+  "shareEmbedCompact": "فشرده",
+  "shareEmbedDark": "تیره",
+  "shareEmbedCopy": "کپی کد",
+  "shareEmbedUnavailable": "WebView سیستم در دسترس نیست. همچنان می‌توانید کد جاسازی زیر را کپی کنید.",
+  "shareEmbedFailed": "پخش‌کنندهٔ جاسازی‌شدهٔ اسپاتیفای بارگیری نشد. اتصال اینترنت را بررسی و دوباره امتحان کنید.",
+  "toastAddedTo": "به {name} اضافه شد",
+  "toastAddToPlaylistFailed": "افزودن به {name} انجام نشد. بعداً دوباره امتحان کنید.",
+  "toastAlreadyIn": "از قبل در {name} است",
+  "createPlaylistTitle": "برای فهرست پخش نامی انتخاب کنید",
+  "createPlaylistHint": "نام فهرست پخش",
+  "createPlaylistDefaultName": "فهرست پخش من",
+  "settingsAppearanceSection": "ظاهر",
+  "settingsThemeMode": "پوسته",
+  "settingsThemeSystem": "مطابق سیستم",
+  "settingsThemeLight": "روشن",
+  "settingsThemeDark": "تیره",
+  "settingsPureBlack": "مشکی خالص",
+  "settingsPureBlackSubtitle": "در حالت تیره از مشکی خالص استفاده می‌کند تا مصرف باتری نمایشگرهای OLED کمتر شود",
+  "settingsAccentSection": "رنگ تأکیدی",
+  "settingsAccentCustom": "رنگ دلخواه",
+  "settingsDynamicAccent": "هماهنگ با جلد آلبوم",
+  "settingsDynamicAccentSubtitle": "رنگ تأکیدی با تصویر جلد آهنگ در حال پخش تغییر می‌کند",
+  "settingsGlassSection": "جنس عناصر",
+  "settingsGlassPreview": "پیش‌نمایش شیشه",
+  "settingsGlassBlur": "میزان تاری",
+  "settingsGlassOpacity": "میزان کدری",
+  "settingsGlassMaterial": "جنس عناصر",
+  "settingsGlassMaterialLiquid": "MD3E",
+  "settingsGlassMaterialNative": "شیشهٔ مایع بومی",
+  "settingsNativeGlassNote": "در iOS 26 و بالاتر از شیشهٔ مایع و در نسخه‌های قدیمی‌تر از جلوهٔ تاری سیستم استفاده می‌شود. حالت ذخیرهٔ انرژی شیشهٔ بومی را خاموش می‌کند.",
+  "settingsGlassMaterialImmersive": "نور فراگیر HarmonyOS",
+  "settingsImmersiveGlassNote": "در HarmonyOS نوار پایین، منوها، پنجره‌های تأیید و پیام‌های کوتاه با جلوهٔ نور فراگیر نمایش داده می‌شوند. سایر بخش‌ها ظاهر MD3E دارند. حالت ذخیرهٔ انرژی این جلوه را خاموش می‌کند.",
+  "settingsImmersiveGlassUnsupported": "این دستگاه جلوهٔ نور فراگیر ندارد. این قابلیت به HarmonyOS 7.0 یا بالاتر نیاز دارد و فعلاً از ظاهر MD3E استفاده می‌شود.",
+  "settingsGlassMaterialHyper": "شیشه با نور ملایم (آزمایشی)",
+  "settingsHyperGlassPreview": "شیشه با نور ملایم",
+  "settingsHyperBlurPreview": "تاری",
+  "settingsHyperGlassNote": "شیشه با نور ملایم (آزمایشی) در منوها، پنجره‌ها، پنل‌های پایین، پیام‌های کوتاه، نوار پایین و پخش‌کننده از جلوه‌های HyperOS استفاده می‌کند. سایه‌زن‌ها پس از اجرا در پس‌زمینه کامپایل می‌شوند.",
+  "settingsTextShapeSection": "متن و شکل",
+  "settingsFontScale": "اندازهٔ متن",
+  "settingsFontPreview": "درخشان‌ترین ستارهٔ آسمان شب",
+  "settingsCornerStyle": "گوشه‌ها",
+  "settingsCornerRounded": "گرد",
+  "settingsCornerStandard": "استاندارد",
+  "settingsCornerSquare": "مربعی",
+  "settingsPlaybackSection": "پخش",
+  "settingsAutoplay": "پخش خودکار",
+  "settingsAutoplaySubtitle": "پس از پایان موسیقی، آهنگ‌های مشابه پخش شوند",
+  "settingsGestureSection": "حرکت‌های کشیدنی",
+  "settingsCategoryAccount": "حساب کاربری و اتصال",
+  "settingsCategoryPlayback": "پخش و متن آهنگ",
+  "settingsCategoryAppearance": "ظاهر و زبان",
+  "settingsCategoryStorage": "فضای ذخیره‌سازی و پشتیبان‌گیری",
+  "settingsCategoryStartup": "راه‌اندازی و میان‌برها",
+  "settingsCategoryAbout": "اطلاعات برنامه",
+  "settingsSmartPrevious": "دکمهٔ هوشمند آهنگ قبلی",
+  "settingsSmartPreviousSubtitle": "در ۳٫۵ ثانیهٔ اول، دکمهٔ قبلی به آهنگ قبل می‌رود و پس از آن آهنگ فعلی را از ابتدا پخش می‌کند",
+  "settingsSwipePlayNext": "کشیدن به راست برای پخش بعدی",
+  "settingsSwipePlayNextSubtitle": "در فهرست‌های پخش و آلبوم‌ها آهنگی را به راست بکشید تا بلافاصله بعد از آهنگ فعلی پخش شود",
+  "settingsSwipeLibrary": "کشیدن به چپ برای افزودن به کتابخانه",
+  "settingsSwipeLibrarySubtitle": "در فهرست‌های پخش و آلبوم‌ها آهنگی را به چپ بکشید تا آن را به آهنگ‌های پسندیدهٔ اسپاتیفای اضافه یا از آن‌ها حذف کنید",
+  "settingsLyricsKeepAwake": "روشن ماندن صفحه هنگام نمایش متن آهنگ",
+  "settingsLyricsKeepAwakeSubtitle": "هنگام نمایش متن آهنگ، صفحه خاموش نمی‌شود. نمایش طولانی یک تصویر ثابت ممکن است رد دائمی روی نمایشگر OLED به جا بگذارد",
+  "settingsLyricsKeepAwakeWarningTitle": "هنگام نمایش متن آهنگ، صفحه روشن بماند؟",
+  "settingsLyricsKeepAwakeWarningMessage": "تا وقتی متن آهنگ باز است، صفحه خودکار خاموش نمی‌شود و باتری بیشتری مصرف می‌کند.\n\nدر نمایشگرهای OLED و AMOLED، نمایش طولانی یک تصویر ثابت مانند پس‌زمینهٔ متن یا دکمه‌ها ممکن است باعث ماندگاری دائمی رد تصویر شود. وقتی از گوشی استفاده نمی‌کنید، متن آهنگ را ببندید یا گوشی را قفل کنید.",
+  "settingsLyricsKeepAwakeEnable": "در هر صورت روشن شود",
+  "settingsLyricsRhythm": "هماهنگی پس‌زمینهٔ متن با ضرب‌آهنگ",
+  "settingsLyricsRhythmSubtitle": "با هر ضرب، نقطه‌ای تازه از پس‌زمینه به رنگ‌های جلد روشن می‌شود و می‌چرخد. هنگام مکث، پس‌زمینه مانند قبل آزادانه حرکت می‌کند",
+  "toastPlayNext": "پخش در نوبت بعد",
+  "settingsPauseAfterFailures": "توقف پس از چند خطای پیاپی پخش",
+  "settingsPauseAfterFailuresSubtitle": "پس از {count} آهنگ پیاپی که پخش نمی‌شوند، رد کردن خودکار متوقف شود",
+  "settingsMotionSection": "حرکت",
+  "settingsCollapseMiniPlayer": "جمع شدن پخش‌کنندهٔ کوچک هنگام پیمایش",
+  "settingsCollapseMiniPlayerSubtitle": "صفحه را به بالا بکشید تا نوار پایین جمع شود. برای باز کردن آن به ابتدای صفحه بروید یا دکمهٔ سمت چپ را بزنید.",
+  "settingsReduceMotion": "کاهش حرکت",
+  "settingsReduceMotionSubtitle": "حرکت پس‌زمینه، پویانمایی جابه‌جایی بین صفحه‌ها و جلوه‌های حرکت نشانگر را خاموش می‌کند",
+  "settingsIncreaseContrast": "افزایش کنتراست",
+  "settingsIncreaseContrastSubtitle": "تفاوت رنگ پیش‌زمینه و پس‌زمینه را بیشتر می‌کند. صفحه‌های آلبوم از پس‌زمینهٔ عادی استفاده می‌کنند.",
+  "settingsPowerSaving": "ذخیرهٔ انرژی",
+  "settingsPowerSavingSubtitle": "شیشه مات می‌شود و حرکت پس‌زمینهٔ متن متوقف می‌شود. پیمایش و جلوه‌های متن باقی می‌مانند",
+  "settingsFrameRate": "محدودیت نرخ فریم",
+  "settingsFrameRateSubtitle": "مقادیر کمتر مصرف پردازندهٔ گرافیکی را به‌طور محسوسی کاهش می‌دهند. سرعت پویانمایی تغییری نمی‌کند",
+  "settingsFrameRateFollow": "نمایشگر",
+  "settingsFrameRateCustom": "دلخواه",
+  "settingsFrameRateValue": "{fps} فریم‌برثانیه",
+  "settingsResetAppearance": "بازنشانی ظاهر",
+  "settingsCustomColorTitle": "رنگ تأکیدی دلخواه",
+  "settingsHue": "فام",
+  "settingsSaturation": "اشباع",
+  "settingsBrightness": "روشنایی",
+  "settingsLanguageSection": "زبان",
+  "settingsLanguage": "زبان برنامه",
+  "settingsLanguageSubtitle": "روی زبان متن‌های دریافتی از اسپاتیفای، مثل عنوان‌های صفحهٔ خانه، هم اثر می‌گذارد",
+  "settingsLanguageSystem": "مطابق سیستم",
+  "settingsLanguageZh": "简体中文",
+  "settingsLanguageEn": "English",
+  "settingsStorageSection": "فضای ذخیره‌سازی",
+  "settingsAudioCache": "حافظهٔ موقت صدا",
+  "settingsAudioCacheUsage": "{used} از {limit} استفاده شده است",
+  "settingsAudioCacheCalculating": "در حال محاسبه…",
+  "settingsAudioCacheLimit": "سقف حافظهٔ موقت",
+  "settingsAudioCacheLimitSubtitle": "آهنگ‌هایی که مدت بیشتری از آخرین پخششان گذشته، زودتر پاک می‌شوند",
+  "settingsClearAudioCache": "پاک کردن حافظهٔ موقت صدا",
+  "settingsClearAudioCacheTitle": "حافظهٔ موقت صدا پاک شود؟",
+  "settingsClearAudioCacheMessage": "آهنگ‌های دانلودشده پاک می‌شوند و هنگام پخش دوباره دانلود خواهند شد. آهنگ در حال پخش حفظ می‌شود.",
+  "settingsAudioCacheCleared": "{size} فضا آزاد شد",
+  "settingsLyricsSection": "متن آهنگ",
+  "settingsLyricsFocusPosition": "موقعیت خط فعلی",
+  "settingsLyricsFocusPositionSubtitle": "جای خط فعلی را در محدودهٔ نمایش متن تنظیم کنید. مقدار بیشتر، خط را پایین‌تر می‌برد.",
+  "lyricsTranslationFromNetease": "ترجمه‌های کاربران NetEase Music",
+  "lyricsTranslationFromQqMusic": "ترجمه‌های QQ Music",
+  "lyricsTranslationFromAmllTtml": "ترجمه‌های AMLL TTML",
+  "settingsLyricsSize": "اندازهٔ متن آهنگ",
+  "settingsLyricsAlign": "تراز",
+  "settingsLyricsAlignLeft": "چپ",
+  "settingsLyricsAlignCenter": "وسط",
+  "settingsLyricsImmersiveScreen": "نمای تمام‌صفحهٔ متن، کل نمایشگر را بپوشاند",
+  "settingsLyricsImmersiveScreenSubtitle": "در صورت خاموش بودن، متن فقط پنجره را پر می‌کند. در نمای تمام‌صفحهٔ متن با F11 بین دو حالت جابه‌جا شوید",
+  "settingsLyricsFallback": "دریافت متن‌های یافت‌نشده",
+  "settingsLyricsFallbackSubtitle": "اگر اسپاتیفای متن هماهنگ با زمان ندارد، متن به زبان اصلی از کتابخانهٔ آزاد LRCLIB دریافت شود",
+  "settingsLyricsSourceOrder": "اولویت منابع متن آهنگ",
+  "settingsLyricsSourceOrderSubtitle": "برای تغییر ترتیب، دستگیره را بکشید. متن اصلی و ترجمهٔ چینی به‌ترتیب از منابع بالاتر جست‌وجو می‌شوند.",
+  "settingsLyricsSourceAmllTtml": "AMLL TTML",
+  "settingsLyricsSourceSpotify": "اسپاتیفای",
+  "settingsLyricsSourceQqMusic": "QQ Music",
+  "settingsLyricsSourceNetease": "NetEase Music",
+  "settingsLyricsSourceLrclib": "LRCLIB",
+  "settingsLyricsSourceRoleAmllTtml": "متن واژه‌به‌واژه، ترجمه و تلفظ",
+  "settingsLyricsSourceRoleSpotify": "متن اصلی و ترجمهٔ داخلی",
+  "settingsLyricsSourceRoleLrclib": "متن اصلی و ترجمه",
+  "settingsLyricsSourceRoleCommunity": "متن واژه‌به‌واژه، ترجمهٔ چینی و تلفظ",
+  "settingsLyricsSourceDisabled": "در «دریافت متن‌های یافت‌نشده» غیرفعال شده است",
+  "settingsLyricsSourceDrag": "برای تغییر ترتیب بکشید",
+  "settingsLyricsBilingual": "ترجمهٔ متن آهنگ توسط کاربران",
+  "settingsLyricsBilingualSubtitle": "ترجمهٔ چینی ابتدا از QQ Music، سپس از NetEase و در صورت فعال بودن منبع جایگزین، در نهایت از LRCLIB پیش‌بارگیری می‌شود. متن نوار وظیفه نیز از آن استفاده می‌کند. با خاموش کردن این گزینه همچنان جست‌وجوی دستی و خودکار ممکن است. عنوان آهنگ و نام هنرمند به این منابع فرستاده می‌شود.",
+  "settingsTaskbarLyricsSection": "متن آهنگ در نوار وظیفه",
+  "settingsTaskbarLyrics": "نمایش متن آهنگ روی نوار وظیفه",
+  "settingsTaskbarLyricsSubtitle": "اگر نمادها وسط باشند، متن در سمت چپ و اگر چپ‌چین باشند، کنار بخش اعلان‌ها ظاهر می‌شود. روی نوار عمودی غیرفعال است. برای کنترل پخش نشانگر را روی متن ببرید، برای باز کردن Flutify کلیک و برای بارگیری دوبارهٔ متن راست‌کلیک کنید",
+  "settingsTaskbarLyricsColor": "رنگ متن",
+  "settingsTaskbarLyricsCustomColor": "رنگ دلخواه",
+  "settingsTaskbarLyricsChangeColor": "تغییر",
+  "settingsTaskbarLyricsOpacity": "میزان کدری",
+  "settingsTaskbarLyricsFontSize": "اندازهٔ قلم",
+  "settingsTaskbarLyricsOffset": "موقعیت افقی",
+  "settingsTaskbarLyricsOffsetSubtitle": "اگر متن روی نمادها قرار گرفته، آن را به چپ یا راست بکشید",
+  "settingsHomeWidgetsSection": "ویجت‌های صفحهٔ اصلی",
+  "settingsHomeWidgetsSubtitle": "در HyperOS، پایین فهرست ویجت‌ها در بخش ویجت‌های اندروید Flutify را پیدا کنید یا همین‌جا روی «افزودن» بزنید. برای تغییر اندازه لمس کنید و نگه دارید",
+  "homeWidgetNowPlaying": "نوار پخش",
+  "homeWidgetNowPlayingDesc": "نوار باریک با جلد، عنوان و دکمه‌های قبلی، پخش و بعدی. اندازهٔ پیش‌فرض ۴×۱",
+  "homeWidgetAlbumCard": "کارت آلبوم",
+  "homeWidgetAlbumCardDesc": "تصویر بزرگ با رنگ‌های برگرفته از جلد. اندازهٔ پیش‌فرض ۴×۲",
+  "homeWidgetCover": "جلد",
+  "homeWidgetCoverDesc": "تصویر سرتاسری جلد با دکمهٔ پخش. اندازهٔ پیش‌فرض ۲×۲",
+  "homeWidgetUpNext": "در ادامه",
+  "homeWidgetUpNextDesc": "آهنگ فعلی و صف پخش. برای پخش روی هر ردیف بزنید. اندازهٔ پیش‌فرض ۴×۳",
+  "homeWidgetAdd": "افزودن",
+  "homeWidgetPinUnsupported": "این راه‌انداز نمی‌تواند از داخل برنامه ویجت اضافه کند. صفحهٔ اصلی را لمس کنید و نگه دارید، سپس ویجت را از فهرست اضافه کنید",
+  "settingsCopyLog": "کپی گزارش عیب‌یابی",
+  "settingsCopyLogSubtitle": "هنگام گزارش مشکل آن را بچسبانید. گزارش شامل رویدادهای اجراست و گذرواژه‌ها در آن نیستند",
+  "settingsCopyLogDone": "گزارش در کلیپ‌بورد کپی شد",
+  "settingsCopyLogEmpty": "هنوز گزارشی نیست",
+  "settingsExportLog": "خروجی گرفتن از گزارش عیب‌یابی",
+  "settingsExportLogSubtitle": "ذخیرهٔ گزارش کامل اجرا در فایل ‎.log یا ‎.txt",
+  "settingsExportLogFormat": "انتخاب قالب خروجی",
+  "settingsExportLogDone": "گزارش ذخیره شد در {path}",
+  "@settingsExportLogDone": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsExportLogFailed": "ذخیرهٔ گزارش ناموفق بود",
+  "taskbarLyricsColorAuto": "خودکار",
+  "taskbarLyricsColorWhite": "سفید",
+  "taskbarLyricsColorBlack": "مشکی",
+  "taskbarLyricsColorAccent": "رنگ تأکیدی",
+  "taskbarLyricsColorCustom": "دلخواه",
+  "taskbarLyricsMenuOpen": "باز کردن Flutify",
+  "taskbarLyricsMenuRefetch": "بارگیری دوبارهٔ متن آهنگ",
+  "taskbarLyricsMenuDisable": "خاموش کردن متن نوار وظیفه",
+  "taskbarLyricsPreviewLine1": "متن هم‌زمان با پخش آهنگ اینجا حرکت می‌کند",
+  "taskbarLyricsPreviewLine2": "برای رد کردن یا مکث، نشانگر را اینجا ببرید",
+  "taskbarLyricsPreviewLine3": "رنگ و میزان کدری بی‌درنگ اعمال می‌شوند",
+  "settingsOff": "خاموش",
+  "settingsNormalize": "یکسان‌سازی بلندی صدا",
+  "settingsNormalizeSubtitle": "با داده‌های بلندی صدای اسپاتیفای، صدای آهنگ‌های بلند را تا سطحی یکسان کاهش می‌دهد",
+  "settingsVolumeGain": "تنظیم بهرهٔ صدا",
+  "settingsVolumeGainSubtitle": "اگر صدای خروجی همیشه زیاد است، مثلاً هنگام استفاده از هدفون، این گزینه را برای کاهش صدا روشن کنید",
+  "settingsVolumeGainAmount": "میزان بهره",
+  "settingsDecibels": "{value} دسی‌بل",
+  "settingsFade": "محو تدریجی بین آهنگ‌ها",
+  "settingsFadeSubtitle": "صدای آهنگ در پایان آرام‌آرام کم و صدای آهنگ بعدی به‌تدریج زیاد می‌شود",
+  "settingsSeconds": "{count} ثانیه",
+  "settingsStartupSection": "راه‌اندازی",
+  "settingsStartPage": "صفحهٔ آغازین",
+  "settingsStartPageHome": "خانه",
+  "settingsStartPageLibrary": "کتابخانه",
+  "settingsStartPageLast": "آخرین صفحه",
+  "settingsDefaultRepeat": "حالت پیش‌فرض تکرار",
+  "settingsDefaultRepeatSubtitle": "حالت تکراری که هنگام تغییر فهرست پخش یا آلبوم اعمال می‌شود",
+  "settingsRepeatOff": "بدون تکرار",
+  "settingsRepeatList": "تکرار فهرست",
+  "settingsRepeatTrack": "تکرار آهنگ",
+  "settingsRememberWindow": "به‌خاطر سپردن اندازه و جای پنجره",
+  "settingsRememberWindowSubtitle": "در اجرای بعدی بازیابی می‌شود. اگر نمایشگر قبلی در دسترس نباشد، پنجره دوباره وسط صفحه قرار می‌گیرد",
+  "settingsSpotifyLinks": "باز کردن پیوندهای اسپاتیفای با Flutify",
+  "settingsSpotifyLinksSubtitle": "پیوندهای ‎spotify:‎ در مرورگر یا برنامه‌های دیگر با Flutify پخش می‌شوند",
+  "settingsSpotifyLinksOther": "در حال حاضر با {app} باز می‌شود",
+  "settingsSpotifyLinksSystem": "در برنامه‌های پیش‌فرض ویندوز، برنامهٔ دیگری برای پیوندهای ‎spotify:‎ انتخاب شده است. در همان بخش Flutify را انتخاب کنید.",
+  "settingsConnectSection": "Spotify Connect",
+  "settingsConnectEnabled": "فعال کردن Spotify Connect",
+  "settingsConnectEnabledSubtitle": "نمایش و کنترل پخش روی دستگاه‌های دیگر",
+  "settingsConnectDeviceName": "نام دستگاه",
+  "settingsConnectDeviceNameSubtitle": "نام Flutify در فهرست دستگاه‌های دیگر شما. برای استفاده از نام پیش‌فرض خالی بگذارید",
+  "settingsConnectUseDeviceName": "استفاده از نام دستگاه",
+  "settingsConnectReportOnLaunch": "همگام‌سازی پخش هنگام راه‌اندازی",
+  "settingsConnectReportOnLaunchSubtitle": "به‌محض باز شدن Flutify، حتی پیش از پخش، آهنگ فعلی روی دستگاه‌های دیگر نمایش داده شود. این کار کنترل نشست غیرفعال را به دست می‌گیرد",
+  "settingsRemoteLyricsLead": "جلو انداختن متن در پخش از راه دور",
+  "settingsRemoteLyricsLeadSubtitle": "هنگام پخش روی دستگاه دیگر، اگر متن از آواز عقب است مقدار را زیاد و اگر جلو است کم کنید",
+  "settingsNetworkSection": "شبکه",
+  "settingsProxy": "پراکسی",
+  "settingsProxySystem": "مطابق سیستم",
+  "settingsProxyNone": "بدون پراکسی",
+  "settingsProxyManual": "دستی",
+  "settingsProxySystemDetected": "پراکسی سیستم {endpoint}",
+  "settingsProxySystemEmpty": "پراکسی سیستم تنظیم نشده است. اتصال مستقیم برقرار می‌شود",
+  "settingsProxySystemAuto": "سیستم از پیکربندی خودکار پراکسی (PAC یا تشخیص خودکار) استفاده می‌کند",
+  "settingsProxyNoneSubtitle": "همهٔ درخواست‌ها مستقیم و بدون پراکسی ارسال می‌شوند",
+  "settingsProxyManualSubtitle": "نشانی و درگاه پراکسی HTTP را وارد کنید",
+  "settingsProxyServer": "سرور پراکسی",
+  "settingsProxyHostHint": "127.0.0.1",
+  "settingsProxyPortHint": "درگاه",
+  "settingsProxyInvalid": "نشانی معتبر و درگاهی بین ۱ تا ۶۵۵۳۵ وارد کنید",
+  "settingsProxyAuth": "احراز هویت پراکسی (اختیاری)",
+  "settingsProxyUsernameHint": "نام کاربری",
+  "settingsProxyPasswordHint": "گذرواژه",
+  "settingsProxyUsernameInvalid": "نام کاربری نمی‌تواند دونقطه (:) داشته باشد. این نویسه نام کاربری را از گذرواژه جدا می‌کند و باعث می‌شود پراکسی اطلاعات ورود را نپذیرد",
+  "settingsProxyAuthIncomplete": "در HTTPS می‌توانید فقط یکی از دو کادر را پر کنید. برای احراز هویت پراکسی HTTP هر دو لازم‌اند",
+  "settingsProxyTest": "آزمایش اتصال",
+  "settingsProxyTesting": "در حال اتصال به اسپاتیفای…",
+  "settingsProxyTestOk": "اتصال در {ms} میلی‌ثانیه برقرار شد",
+  "settingsProxyTestFailed": "اتصال ناموفق بود. {error}",
+  "settingsProxyFootnote": "فقط پراکسی HTTP پشتیبانی می‌شود. درگاه ترکیبی Clash یا v2rayN هم کار می‌کند. برای پراکسی دستی مثل سرور شخصی می‌توان نام کاربری و گذرواژه تعیین کرد. صفحهٔ ورود همیشه از تنظیمات پراکسی سیستم پیروی می‌کند.",
+  "settingsPrivacySection": "حریم خصوصی",
+  "settingsClearSearchHistory": "پاک کردن سابقهٔ جست‌وجو",
+  "settingsSearchHistoryCount": "{count} جست‌وجو",
+  "settingsSearchHistoryEmpty": "سابقهٔ جست‌وجو خالی است",
+  "settingsClearLyricsCache": "پاک کردن حافظهٔ موقت متن آهنگ",
+  "settingsClearLyricsCacheSubtitle": "متن آهنگ‌ها دوباره از اسپاتیفای دریافت می‌شود",
+  "settingsCleared": "پاک شد",
+  "settingsAboutSection": "درباره",
+  "settingsVersion": "نسخه",
+  "shortcutEditHint": "روی میان‌بر کلیک کنید و کلیدهای جدید را فشار دهید. Esc برای لغو و Backspace برای پاک کردن است.",
+  "shortcutPressKeys": "کلیدها را فشار دهید…",
+  "shortcutNone": "تنظیم نشده",
+  "shortcutNeedsModifier": "میان‌بر باید شامل Ctrl،‏ Alt یا Win باشد، مگر اینکه از کلیدهای تابعی (F1 تا F24) استفاده کنید.",
+  "shortcutUnsupportedKey": "نمی‌توان این کلید را به‌عنوان میان‌بر سراسری ثبت کرد. کلید دیگری را امتحان کنید.",
+  "shortcutConflict": "این میان‌بر قبلاً برای «{action}» استفاده شده است.",
+  "shortcutGlobalSection": "میان‌برهای سراسری",
+  "shortcutGlobalHint": "وقتی پنجره در پس‌زمینه است، پخش را کنترل کنید.",
+  "shortcutGlobalFailed": "این میان‌برهای سراسری ثبت نشدند. ممکن است برنامهٔ دیگری از آن‌ها استفاده کند. {actions}",
+  "shortcutResetAll": "بازنشانی به پیش‌فرض‌ها",
+  "settingsCloseToTray": "انتقال به بخش اعلان‌ها هنگام بستن",
+  "settingsCloseToTraySubtitle": "پس از بستن پنجره، برنامه در بخش اعلان‌های سیستم فعال می‌ماند و موسیقی ادامه می‌یابد.",
+  "settingsPlatformSection": "یکپارچگی با سیستم",
+  "settingsMediaControls": "کنترل‌های رسانهٔ سیستم",
+  "settingsMediaControlsSubtitle": "آهنگ را در کارت رسانهٔ دسکتاپ نشان می‌دهد و به کلیدهای رسانه‌ای صفحه‌کلید و دکمه‌های هدست پاسخ می‌دهد.",
+  "settingsJumpList": "منوی راست‌کلیک نوار وظیفه",
+  "settingsJumpListSubtitle": "برای کنترل پخش یا باز کردن فهرست‌های پخش، آلبوم‌ها و هنرمندان اخیر، روی نماد Flutify در نوار وظیفه راست‌کلیک کنید.",
+  "settingsIconShortcuts": "میان‌برهای نماد برنامه",
+  "settingsIconShortcutsSubtitle": "نماد Flutify را لمس کنید و نگه دارید تا پخش را ادامه دهید، جست‌وجو کنید یا آهنگ‌های پسندیده و موارد اخیر را باز کنید.",
+  "settingsAppleWidgets": "ویجت‌ها و میان‌برها",
+  "settingsAppleWidgetsSubtitle": "برای افزودن ویجت Flutify در iOS 17 و بالاتر، نقطه‌ای خالی از صفحهٔ اصلی را لمس کنید و نگه دارید. در iOS 16 و بالاتر، پخش، مکث و رد کردن در برنامهٔ Shortcuts در دسترس‌اند و با Siri کار می‌کنند.",
+  "settingsQuickTile": "کاشی تنظیمات سریع",
+  "settingsQuickTileSubtitle": "پنل اعلان‌ها را پایین بکشید تا آهنگ فعلی را ببینید. برای پخش یا مکث ضربه بزنید.",
+  "settingsQuickTileManual": "آهنگ فعلی را در پنل اعلان‌ها ببینید و برای پخش یا مکث ضربه بزنید. برای فعال‌سازی، تنظیمات سریع را ویرایش کنید و Flutify را به آن بکشید.",
+  "settingsQuickTileAdd": "افزودن",
+  "settingsQuickTilePresent": "Flutify از قبل در تنظیمات سریع است",
+  "settingsQuickTileFailed": "سیستم آن را اضافه نکرد. هنگام ویرایش تنظیمات سریع، خودتان آن را اضافه کنید",
+  "settingsBackPreview": "پیش‌نمایش حرکت بازگشت",
+  "settingsBackPreviewSubtitle": "با کشیدن از لبه، ابتدا صفحهٔ قبلی نشان داده می‌شود. برای بازگشت رها کنید یا برای ماندن به سمت لبه برگردید.",
+  "shortcutResume": "ادامه",
+  "settingsDockMenu": "منوی داک",
+  "settingsDockMenuSubtitle": "برای کنترل پخش یا باز کردن فهرست‌های پخش، آلبوم‌ها و هنرمندان اخیر، روی نماد Flutify در داک راست‌کلیک کنید.",
+  "settingsMenuBarPlayer": "پخش‌کنندهٔ نوار منو",
+  "settingsMenuBarPlayerSubtitle": "نمادی به نوار منو اضافه می‌کند. برای مشاهدهٔ جلد و پیشرفت آهنگ و کنترل پخش روی آن کلیک کنید.",
+  "menuBarPlayerIdle": "چیزی پخش نمی‌شود",
+  "iconMenuRecent": "اخیراً پخش‌شده",
+  "mediaPlay": "پخش",
+  "mediaPause": "مکث",
+  "trayShow": "نمایش Flutify",
+  "trayQuit": "خروج از برنامه",
+  "settingsShortcuts": "میان‌برهای صفحه‌کلید",
+  "settingsLicenses": "مجوزهای متن‌باز",
+  "shortcutPlayPause": "پخش یا مکث",
+  "shortcutNext": "آهنگ بعدی",
+  "shortcutPrevious": "آهنگ قبلی",
+  "shortcutVolumeUp": "افزایش صدا",
+  "shortcutVolumeDown": "کاهش صدا",
+  "shortcutShuffle": "پخش تصادفی",
+  "shortcutRepeat": "تغییر حالت تکرار",
+  "shortcutSearch": "جست‌وجو",
+  "shortcutBack": "بازگشت",
+  "shortcutForward": "جلو",
+  "shortcutImmersive": "متن آهنگ در نمای تمام‌صفحه",
+  "shortcutImmersiveMode": "تغییر نمای متن بین کل نمایشگر و پنجره",
+  "shortcutExitImmersive": "خروج از نمای تمام‌صفحهٔ متن",
+  "accountTitle": "حساب اسپاتیفای",
+  "accountSignedOutMessage": "برای همگام‌سازی کتابخانه وارد شوید",
+  "accountSignIn": "ورود",
+  "accountSignOut": "خروج از حساب",
+  "accountSignOutTitle": "از حساب خارج می‌شوید؟",
+  "accountSignOutMessage": "اطلاعات ورود ذخیره‌شده و حافظهٔ موقت کتابخانه از این دستگاه پاک می‌شوند. باید دوباره وارد شوید.",
+  "accountSignOutConfirm": "خروج از حساب",
+  "sleepTimer": "زمان‌سنج خواب",
+  "sleepTimerMinutes": "{count} دقیقه",
+  "sleepTimerHour": "۱ ساعت",
+  "sleepTimerEndOfTrack": "پایان آهنگ",
+  "sleepTimerOff": "خاموش کردن زمان‌سنج",
+  "sleepTimerRemaining": "{time} تا پایان زمان‌سنج خواب",
+  "sleepTimerEndOfTrackActive": "زمان‌سنج خواب در پایان آهنگ پخش را متوقف می‌کند",
+  "toastSleepTimerSet": "زمان‌سنج خواب روی {label} تنظیم شد",
+  "toastSleepTimerOff": "زمان‌سنج خواب خاموش شد",
+  "shortcutOnHoveredTrack": "آهنگ زیر نشانگر، {action}",
+  "trackColumnTitle": "عنوان",
+  "trackColumnArtist": "هنرمند",
+  "trackColumnAlbum": "آلبوم",
+  "trackColumnAddedAt": "تاریخ افزودن",
+  "trackColumnDuration": "مدت",
+  "trackSortBy": "مرتب‌سازی بر اساس",
+  "trackSortCustom": "ترتیب دلخواه",
+  "trackViewAs": "نمایش به‌صورت",
+  "trackViewList": "فهرست",
+  "trackViewCompact": "فشرده",
+  "trackSearchHint": "جست‌وجو در فهرست پخش",
+  "trackSearchClose": "بستن جست‌وجو",
+  "trackSearchNoResults": "«{query}» پیدا نشد",
+  "addedToday": "امروز",
+  "addedDaysAgo": "{count} روز پیش",
+  "addedWeeksAgo": "{count} هفته پیش",
+  "settingsGateway": "دروازهٔ اسپاتیفای",
+  "settingsGatewayDescription": "از طریق سرور خود به رابط‌های برنامه‌نویسی اسپاتیفای، رسانه و Connect وصل شوید. ورود با مرورگر همچنان در اسپاتیفای انجام می‌شود. تغییرات پس از ذخیره برای اتصال‌های جدید اعمال می‌شوند.",
+  "settingsGatewayUrl": "نشانی دروازه (همراه با مسیر)",
+  "settingsGatewayUser": "نام کاربری دروازه",
+  "settingsGatewayPassword": "گذرواژهٔ دروازه",
+  "settingsGatewayInvalid": "نشانی معتبر HTTPS با مسیر تک‌بخشی، نام کاربری و گذرواژه وارد کنید.",
+  "settingsApply": "ذخیره",
+  "settingsCacheLocation": "محل حافظهٔ موقت",
+  "settingsAudioCacheLocation": "محل حافظهٔ موقت صدا",
+  "settingsArtworkCacheLocation": "محل حافظهٔ موقت تصاویر",
+  "settingsLyricsCacheLocation": "محل حافظهٔ موقت متن آهنگ",
+  "settingsCacheAppData": "داده‌های برنامه (AppData)",
+  "settingsCacheApplication": "پوشهٔ نصب یا نسخهٔ قابل حمل",
+  "settingsCacheCustom": "پوشهٔ دلخواه",
+  "settingsClearAllCache": "پاک کردن همهٔ حافظه‌های موقت",
+  "settingsClearAllCacheHelp": "حافظهٔ موقت صدا، تصاویر، متن آهنگ و مرورگر پاک می‌شود. اطلاعات ورود، تنظیمات، کتابخانه، سابقهٔ پخش و صدای در حال استفاده یا دانلود باقی می‌مانند.",
+  "settingsCacheLocationHelp": "فایل‌های موقت منتقل و پس از بررسی، نسخه‌های اولیه حذف می‌شوند. فایل‌های صوتی در حال استفاده یا دانلود پس از آزاد شدن منتقل می‌شوند. در مسیر دلخواه، فایل‌ها در زیرپوشهٔ FlutifyCache قرار می‌گیرند.",
+  "settingsCacheMigrated": "{files} فایل منتقل شد، {deferred} مورد در حال استفاده و {failed} مورد ناموفق بود",
+  "@settingsCacheMigrated": {
+    "placeholders": {
+      "files": {
+        "type": "int"
+      },
+      "deferred": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsCacheCleared": "{size} فضا آزاد شد، {deferred} مورد در حال استفاده و {failed} مورد ناموفق بود",
+  "@settingsCacheCleared": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "deferred": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsCacheLocationInvalid": "امکان نوشتن در پوشه وجود ندارد یا مسیر نامعتبر است. پوشه‌ای محلی انتخاب کنید که برنامه به آن دسترسی داشته باشد.",
+  "settingsCacheLocationSaved": "محل حافظهٔ موقت به‌روز شد",
+  "settingsCacheLocationHint": "مسیر کامل پوشه",
+  "settingsCacheChooseDirectory": "انتخاب پوشه",
+  "settingsCachePickerFailed": "پنجرهٔ انتخاب پوشه باز نشد. دوباره امتحان کنید یا مسیر را وارد کنید.",
+  "settingsGatewayAutomatic": "تغییر خودکار دروازه",
+  "settingsGatewayAutomaticHelp": "کشور یا منطقهٔ اتصال با تنظیمات فعلی پراکسی از طریق Cloudflare هنگام راه‌اندازی، تغییر شبکه، بازگشت به برنامه و هر ۲ دقیقه بررسی می‌شود. اگر بررسی ناموفق باشد، مسیر فعلی حفظ می‌شود.",
+  "settingsGatewayDirectCountries": "کشورها و مناطق مجاز برای اتصال مستقیم",
+  "settingsGatewayDirectCountriesHelp": "کدهای دوحرفی را با ویرگول یا فاصله جدا کنید. اگر خالی باشد فقط CN از دروازه استفاده می‌کند و بقیه مستقیم وصل می‌شوند. اگر پر شود فقط موارد فهرست‌شده مستقیم وصل می‌شوند و بقیه از دروازه استفاده می‌کنند.",
+  "settingsGatewayCountriesInvalid": "از کدهای دوحرفی کشور یا منطقه مانند US، JP و HK استفاده کنید.",
+  "settingsGatewayLookupFailed": "تشخیص کشور یا منطقه ناموفق بود. مسیر فعلی حفظ می‌شود.",
+  "settingsGatewayCountryPending": "در انتظار تشخیص کشور یا منطقهٔ شبکه. مسیر فعلی حفظ می‌شود.",
+  "settingsGatewayCountryStatus": "منطقهٔ شبکه {country} · {route}",
+  "@settingsGatewayCountryStatus": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsGatewayRouteProxy": "دروازه فعال است",
+  "settingsGatewayRouteDirect": "اتصال مستقیم",
+  "settingsGatewayRecheck": "بررسی دوبارهٔ کشور یا منطقه",
+  "lyricsTranslate": "نمایش ترجمه",
+  "lyricsCancelTranslation": "پنهان کردن ترجمه",
+  "lyricsTranslationFailed": "ترجمه پیدا نشد. برای تلاش دوباره ضربه بزنید",
+  "lyricsTranslating": "در حال جست‌وجوی ترجمه · برای لغو ضربه بزنید",
+  "settingsLyricsAutoTranslate": "ترجمهٔ خودکار متن آهنگ",
+  "settingsLyricsAutoTranslateSubtitle": "ترجمه‌های موجود با عنوان آهنگ و نام هنرمند ابتدا در QQ Music، سپس NetEase و در صورت فعال بودن منبع جایگزین، در نهایت در LRCLIB جست‌وجو می‌شوند. نتیجهٔ کامل‌تر فقط در صورتی جایگزین می‌شود که همهٔ خط‌های ترجمه‌شده را حفظ کند. خط چینی تابع زبان برنامه است.",
+  "settingsLyricsExcludeInterface": "نادیده گرفتن زبان برنامه",
+  "settingsLyricsExcluded": "زبان‌های دیگری که نادیده گرفته شوند",
+  "settingsLyricsExcludedHint": "کدها را با ویرگول جدا کنید، مانند en،‏ ja،‏ zh-Hans (ساده) و zh-Hant (سنتی). کد zh هر دو نوع چینی را حذف می‌کند. برای پاک کردن خالی بگذارید.",
+  "settingsLyricsExcludedInvalid": "کد زبان را وارد کنید، مانند en،‏ ja،‏ zh-Hans یا zh-Hant",
+  "settingsCanvas": "Spotify Canvas",
+  "settingsCanvasSubtitle": "هنگام پخش، تصویر متحرک رسمی به‌صورت تکرارشونده نمایش داده می‌شود. اگر موجود نباشد یا کاهش حرکت فعال باشد، تصویر ثابت نمایش داده می‌شود.",
+  "settingsAppleMusicArtist": "ویدیوهای هنرمندان اپل موزیک",
+  "settingsAppleMusicArtistSubtitle": "اگر ویدیوی هنرمند در اپل موزیک موجود باشد پخش می‌شود، وگرنه عکس اصلی اسپاتیفای باقی می‌ماند. نام هنرمند برای اپل فرستاده می‌شود.",
+  "settingsLanguageZhHant": "繁體中文",
+  "lyricsTranslationUnavailable": "ترجمه‌ای به این زبان موجود نیست",
+  "settingsLanguageJa": "日本語",
+  "settingsLanguageFa": "فارسی",
+  "homeRefresh": "تازه‌سازی خانه",
+  "homeRefreshFailed": "تازه‌سازی انجام نشد. اتصال اینترنت را بررسی و دوباره امتحان کنید.",
+  "loginTitle": "ورود به اسپاتیفای",
+  "loginSubtitle": "یک بار در صفحهٔ رسمی اسپاتیفای وارد شوید.\nبقیهٔ مراحل دریافت مجوز خودکار انجام می‌شوند.",
+  "loginTermsNotice": "ورود به‌عنوان برنامهٔ رسمی با شرایط استفادهٔ اسپاتیفای مغایرت دارد. بهتر است از یک حساب فرعی استفاده کنید.",
+  "loginPasswordPrivate": "Flutify به گذرواژهٔ شما دسترسی ندارد",
+  "loginOfficialPage": "ورود از صفحهٔ رسمی اسپاتیفای",
+  "loginRemoteDevices": "پس از ورود، اسپاتیفای را روی دستگاه‌های دیگر کنترل کنید",
+  "loginSignedInAs": "با نام {name} وارد شدید",
+  "loginPlaybackReady": "پخش کامل آهنگ‌ها آماده است",
+  "loginBack": "بازگشت",
+  "loginFailed": "ورود ناموفق بود",
+  "webLoginTitle": "ورود از طریق وب برای پخش کامل آهنگ‌ها",
+  "webLoginCardTitle": "پخش کامل آهنگ‌ها (ورود از طریق وب)",
+  "webLoginReady": "آمادهٔ پخش کامل آهنگ‌ها",
+  "webLoginRequired": "برای فعال کردن پخش کامل آهنگ‌ها یک بار وارد شوید",
+  "webLoginConsentHint": "اگر صفحه تأیید خواست، برای تکمیل مجوز گزینهٔ «موافقم» (Agree) را انتخاب کنید. بقیهٔ مراحل خودکار انجام شده‌اند.",
+  "webLoginPreparing": "در حال آماده‌سازی اطلاعات دسترسی به پخش…",
+  "webLoginAuthorizing": "در حال تکمیل مجوز حساب…",
+  "webLoginFinishing": "در حال تکمیل ورود…",
+  "webLoginBackgroundHint": "وارد شدید. بقیهٔ مراحل خودکار انجام می‌شوند.",
+  "webLoginSocialHint": "با گوگل یا اپل ثبت‌نام کرده‌اید؟ اینجا با ایمیل و گذرواژه وارد شوید. اگر گذرواژه ندارید، با گزینهٔ «فراموشی گذرواژه» در سایت اسپاتیفای یکی تعیین کنید.",
+  "webLoginOldWebViewHint": "WebView سیستم قدیمی است (Chrome {version}) و ممکن است صفحات ورود اپل و سرویس‌های دیگر کار نکنند. ابتدا در مرورگر برای اسپاتیفای گذرواژه بگذارید. اگر ایمیلتان را با اپل پنهان کرده‌اید، از نشانی ساخته‌شده توسط اپل استفاده کنید. سپس اینجا با ایمیل و گذرواژه وارد شوید. همچنین می‌توانید Android System WebView را در فروشگاه برنامه‌ها به‌روز و دوباره امتحان کنید.",
+  "webLoginSignUp": "ثبت‌نام در اسپاتیفای",
+  "webLoginBrowserFailed": "صفحهٔ اسپاتیفای باز نشد. اتصال اینترنت را بررسی و دوباره امتحان کنید.",
+  "webLoginSetPassword": "تعیین گذرواژه",
+  "manualLoginEntry": "ورود دستی",
+  "manualLoginTitle": "ورود دستی",
+  "manualLoginIntro": "اگر صفحهٔ ورود بارگیری نمی‌شود یا گیر می‌کند، مثلاً روی پخش خودرویی با WebView قدیمی، در یک مرورگر سالم روی رایانه یا گوشی به open.spotify.com وارد شوید و کوکی sp_dc را اینجا کپی کنید.",
+  "manualLoginSteps": "در Chrome یا Edge رایانه، پس از ورود به open.spotify.com کلید F12 را بزنید، مسیر ‎Application → Cookies → https://open.spotify.com‎ را باز کنید و مقدار sp_dc را کپی کنید. می‌توانید تمام رشتهٔ کوکی را هم بچسبانید تا sp_dc شناسایی شود.",
+  "manualLoginWarning": "کوکی sp_dc کلید دسترسی به نشست شماست. فقط همین‌جا آن را بچسبانید و هرگز برای کسی نفرستید. خروج از حساب در آن مرورگر ممکن است آن را باطل کند.",
+  "manualLoginSpDcLabel": "sp_dc",
+  "manualLoginSpDcHint": "مقدار sp_dc یا کل رشتهٔ کوکی را بچسبانید",
+  "manualLoginUaLabel": "User-Agent (اختیاری)",
+  "manualLoginUaHint": "در کنسول همان مرورگر navigator.userAgent را اجرا کنید و نتیجه را کپی کنید. برای استفاده از مقدار داخلی خالی بگذارید",
+  "manualLoginSubmit": "ورود",
+  "manualLoginInvalidSpDc": "مقدار معتبر sp_dc پیدا نشد. متن چسبانده‌شده را بررسی کنید.",
+  "manualLoginInvalidUa": "User-Agent باید یک خط متن با نویسه‌های ASCII باشد",
+  "manualLoginRejected": "اسپاتیفای این sp_dc را نپذیرفت. شاید منقضی شده یا از حساب خارج شده باشید. آن را دوباره از مرورگر کپی کنید.",
+  "manualLoginFailed": "ورود کامل نشد. {detail}",
+  "webLoginPopupTitle": "ورود",
+  "loginBrowserFallback": "مرورگر باز نشد. پیوند ورود کپی شد. آن را در مرورگر بچسبانید.",
+  "loginBrowserTitle": "ورود را در مرورگر خود تکمیل کنید",
+  "loginBrowserSubtitle": "پس از ورود و تأیید دسترسی، این صفحه خودکار ادامه می‌دهد.",
+  "loginReopen": "باز کردن دوباره",
+  "loginLinkCopied": "پیوند ورود کپی شد",
+  "loginCopyLink": "کپی پیوند",
+  "@loginSignedInAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "updatesTitle": "به‌روزرسانی نرم‌افزار",
+  "updatesChannel": "کانال به‌روزرسانی",
+  "updatesChannelHint": "فقط نسخه‌هایی با شمارهٔ ساخت بالاتر نصب می‌شوند. تغییر کانال نسخه را به عقب برنمی‌گرداند.",
+  "updatesChannelRelease": "انتشار پایدار",
+  "updatesChannelBeta": "بتا",
+  "updatesChannelSelfTest": "آزمون داخلی (ویژهٔ توسعه‌دهندگان)",
+  "updatesSelfTestWarningTitle": "به نسخه‌های آزمون داخلی بروید؟",
+  "updatesSelfTestWarning": "نسخه‌های آزمون داخلی با هر ثبت تغییر خودکار ساخته می‌شوند و هیچ بررسی‌ای روی آن‌ها انجام نشده است. ممکن است اجرا نشوند، داده‌ها را از بین ببرند یا تنظیمات را خراب کنند. برای استفادهٔ روزانه مناسب نیستند. پس از نصب، تا انتشار نسخهٔ پایدار با شمارهٔ ساخت بالاتر نمی‌توانید به کانال پایدار برگردید.",
+  "updatesSelfTestConfirm": "توسعه‌دهنده‌ام، کانال را تغییر بده",
+  "updatesBuild": "ساخت {build}",
+  "updatesMode": "روش به‌روزرسانی",
+  "updatesManual": "به‌روزرسانی دستی",
+  "updatesAutomatic": "دانلود خودکار",
+  "updatesDisabled": "بررسی نشود",
+  "updatesHint": "نسخه‌های جدید خودکار بررسی می‌شوند. در حالت خودکار دانلود در پس‌زمینه انجام می‌شود و نصب بدون قطع پخش منتظر تأیید شما می‌ماند.",
+  "updatesCheck": "بررسی به‌روزرسانی",
+  "updatesChecking": "در حال بررسی به‌روزرسانی…",
+  "updatesCurrent": "نسخهٔ فعلی",
+  "updatesUpToDate": "برنامه به‌روز است",
+  "updatesAvailable": "نسخهٔ جدید موجود است",
+  "updatesNotes": "تغییرات نسخه",
+  "updatesNoNotes": "توضیحی برای این نسخه ارائه نشده است.",
+  "updatesDownload": "دانلود به‌روزرسانی",
+  "updatesDownloading": "در حال دانلود و بررسی صحت فایل…",
+  "updatesReady": "به‌روزرسانی آماده است",
+  "updatesReadyHint": "به‌روزرسانی دانلود و تأیید شد. هنگام نصب، برنامه بسته می‌شود. می‌توانید بعداً از تنظیمات ادامه دهید.",
+  "updatesAndroidHint": "فایل APK دانلود و تأیید شد. برای باز کردن نصب‌کنندهٔ سیستم تأیید کنید.",
+  "updatesInstall": "راه‌اندازی دوباره و نصب",
+  "updatesInstallApk": "نصب APK",
+  "updatesInstalling": "در حال آماده‌سازی نصب…",
+  "updatesSkip": "رد کردن این نسخه",
+  "updatesLater": "بعداً",
+  "updatesPage": "به‌روزرسانی دستی · صفحهٔ انتشار",
+  "updatesFailed": "به‌روزرسانی ناموفق بود. دوباره امتحان کنید یا به صفحهٔ انتشار بروید.",
+  "updatesPermission": "به Flutify اجازهٔ نصب برنامه‌های ناشناس را بدهید، سپس برگردید و دوباره «نصب APK» را بزنید.",
+  "updatesUnsupported": "نصب از داخل برنامه در این سیستم‌عامل در دسترس نیست. از صفحهٔ انتشار به‌صورت دستی به‌روزرسانی کنید.",
+  "updatesDetails": "مشاهدهٔ به‌روزرسانی",
+  "webLoginRegionChecking": "در حال بررسی منطقهٔ شبکه…",
+  "webLoginRegionCheckingHint": "پیش از بارگیری صفحهٔ ورود، منطقهٔ اتصال بررسی می‌شود تا ورود به دلیل پشتیبانی نشدن منطقه ناموفق نباشد.",
+  "webLoginRegionBlockedTitle": "اتصال شبکهٔ شما از سرزمین اصلی چین است",
+  "webLoginRegionBlockedBody": "اسپاتیفای در سرزمین اصلی چین در دسترس نیست و احتمالاً ورود ناموفق یا محدود می‌شود. پراکسی را روشن کنید، سروری خارج از چین انتخاب کنید و دوباره بررسی کنید.",
+  "webLoginRegionRecheck": "بررسی دوباره",
+  "webLoginRegionForceSkip": "ادامه بدون بررسی",
+  "webLoginRegionSkipThisRun": "رد کردن بررسی تا اجرای بعدی",
+  "settingsAnimDebugSection": "عیب‌یابی پویانمایی (موقت)",
+  "settingsAnimDebugFooter": "این تنظیمات فقط برای اجرای فعلی است و با راه‌اندازی دوباره بازنشانی می‌شود. برای یافتن علت افت فریم، گزینه‌ها را یکی‌یکی خاموش کنید و روان شدن حرکت را بررسی کنید.",
+  "settingsAnimDebugResetAll": "بازگرداندن همه",
+  "settingsAnimDebugAllMotion": "خاموش کردن همهٔ پویانمایی‌های جابه‌جایی",
+  "settingsAnimDebugAllMotionSubtitle": "مانند گزینهٔ «حذف پویانمایی» سیستم، حرکت بین صفحه‌ها و حرکت پس‌زمینه را متوقف می‌کند",
+  "settingsAnimDebugLyricsLine": "خاموش کردن پویانمایی تمرکز روی خط آهنگ",
+  "settingsAnimDebugLyricsLineSubtitle": "اندازه، تاری و کدری بی‌درنگ تغییر می‌کنند",
+  "settingsAnimDebugLyricsScroll": "خاموش کردن پیمایش هنگام تغییر خط",
+  "settingsAnimDebugLyricsScrollSubtitle": "با تغییر خط، فهرست بی‌درنگ و بدون حرکت به محل جدید می‌رود",
+  "settingsAnimDebugLyricsMask": "خاموش کردن محوشدگی لبه‌های متن",
+  "settingsAnimDebugLyricsMaskSubtitle": "ماسک سرتاسری خارج از صفحه را که برای محو کردن لبه‌های بالا و پایین استفاده می‌شود، برمی‌دارد",
+  "settingsAnimDebugGlass": "خاموش کردن تاری پس‌زمینهٔ شیشه‌ای",
+  "settingsAnimDebugGlassSubtitle": "کارت‌ها و دکمه‌های شیشه‌ای دیگر در هر فریم پشت خود را تار نمی‌کنند",
+  "settingsAnimDebugBackground": "خاموش کردن پس‌زمینهٔ متحرک",
+  "settingsAnimDebugBackgroundSubtitle": "پس‌زمینهٔ متن آهنگ روی یک تصویر ثابت می‌ماند",
+  "settingsExternalLyricsSection": "متن آهنگ در خودرو و نوار وضعیت",
+  "settingsBluetoothLyrics": "متن آهنگ از طریق بلوتوث",
+  "settingsBluetoothLyricsSubtitle": "وقتی دستگاه صوتی بلوتوث متصل است، عنوان رسانه خط فعلی متن و بخش هنرمند و آلبوم «آهنگ - هنرمند» را نشان می‌دهد تا متن روی نمایشگر خودرو خط‌به‌خط دیده شود",
+  "bluetoothLyricsOff": "خاموش",
+  "bluetoothLyricsCar": "دستگاه‌های خودرو",
+  "bluetoothLyricsAll": "همهٔ دستگاه‌ها",
+  "settingsBluetoothLyricsTranslation": "همراه با ترجمه",
+  "settingsBluetoothLyricsTranslationSubtitle": "اگر ترجمه موجود باشد، عنوان «متن اصلی / ترجمه» را نشان می‌دهد",
+  "settingsBluetoothPermission": "اجازهٔ شناسایی دستگاه‌های بلوتوث",
+  "settingsBluetoothPermissionSubtitle": "برای تشخیص دستگاه‌های خودرو مجوز «دستگاه‌های اطراف» لازم است",
+  "settingsBluetoothPermissionGrant": "اجازه دادن",
+  "settingsBluetoothDevices": "دستگاه‌های بلوتوث متصل",
+  "settingsBluetoothDevicesEmpty": "دستگاه صوتی بلوتوث متصل نیست",
+  "bluetoothDeviceUnnamed": "دستگاه بی‌نام",
+  "bluetoothDeviceCar": "به‌عنوان دستگاه خودرو شناسایی شد. متن خودکار نمایش داده می‌شود",
+  "bluetoothDeviceAll": "در حالت همهٔ دستگاه‌ها، متن خودکار نمایش داده می‌شود",
+  "bluetoothDeviceManual": "متن روی این دستگاه هم نمایش داده شود",
+  "settingsFlymeLyrics": "متن آهنگ در نوار وضعیت Flyme",
+  "settingsFlymeLyricsSubtitle": "نمایش خط فعلی متن آهنگ هنگام پخش در نوار وضعیت Meizu Flyme",
+  "settingsLiveLyrics": "اعلان زندهٔ متن آهنگ",
+  "settingsLiveLyricsSubtitle": "هنگام پخش، خطی را که خوانده می‌شود در نوار وضعیت و صفحهٔ قفل نشان می‌دهد. یک اعلان دیگر اضافه می‌کند.",
+  "settingsLiveLyricsBlocked": "هنوز مجوز ندارد",
+  "settingsLiveLyricsBlockedSubtitle": "در تنظیمات سیستم، مجوز اعلان‌ها و اعلان‌های زنده را به Flutify بدهید.",
+  "settingsLockScreenLyricsSection": "متن آهنگ در صفحهٔ قفل",
+  "settingsIslandLyrics": "متن آهنگ در صفحهٔ قفل و Dynamic Island",
+  "settingsIslandLyricsSubtitle": "خط در حال خواندن را در صفحهٔ قفل و Dynamic Island نمایش می‌دهد. پخش را وقتی برنامه باز است شروع کنید. اگر iOS اجازهٔ به‌روزرسانی در پس‌زمینه ندهد، فقط نام آهنگ و میزان پیشرفت نشان داده می‌شود.",
+  "settingsIslandLyricsBlockedSubtitle": "در تنظیمات، Live Activities را برای Flutify فعال کنید.",
+  "liveLyricsChannel": "متن زندهٔ آهنگ",
+  "audioOutputTitle": "خروجی صدا روی این دستگاه",
+  "audioOutputSystemDefault": "پیش‌فرض سیستم",
+  "audioOutputSelected": "در حال پخش اینجا",
+  "audioOutputSystemSwitcher": "انتخاب دستگاه خروجی",
+  "audioOutputSystemSwitcherSubtitle": "باز کردن پنل خروجی سیستم برای بلندگوی گوشی، بلوتوث و هدفون سیمی",
+  "audioOutputSystemUnavailable": "این سیستم امکان تغییر خروجی ندارد",
+  "audioOutputWebViewNote": "پخش از طریق موتور مرورگر است. تغییر خروجی هنوز پشتیبانی نمی‌شود و از پیش‌فرض سیستم استفاده می‌شود",
+  "playbackEngineCurrent": "موتور پخش {engine}",
+  "playbackEngineLocal": "پخش‌کنندهٔ محلی",
+  "playbackEngineWebView": "WebView (موتور مرورگر)",
+  "playbackEngineAndroid": "بومی اندروید",
+  "backupTitle": "پشتیبان‌گیری از فهرست‌های پخش",
+  "backupFooter": "آهنگ‌های پسندیده و فهرست‌های پخش هر حساب را مرور کنید و موارد دلخواه را به این حساب وارد کنید.",
+  "backupUnsyncedTitle": "همگام‌سازی فهرست‌های محلی با اسپاتیفای",
+  "backupUnsyncedSubtitle": "{count} فهرست پخش فقط روی این دستگاه است و هنوز در کتابخانهٔ حسابتان نیست",
+  "@backupUnsyncedSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupEnable": "فعال کردن پشتیبان‌گیری فهرست‌ها",
+  "backupEnableSubtitle": "از حساب این دستگاه خودکار پشتیبان بگیرید یا برای حساب‌های دیگر از WebView جداگانه استفاده کنید",
+  "backupAutoCurrent": "پشتیبان‌گیری خودکار از این حساب",
+  "backupAutoCurrentSubtitle": "تغییرات را بی‌درنگ و پیش از پشتیبان‌گیری زمان‌بندی‌شدهٔ بعدی ذخیره کنید",
+  "backupInterval": "فاصلهٔ پشتیبان‌گیری",
+  "backupIntervalSubtitle": "برای جلوگیری از محدودیت درخواست‌های سرور، حداقل ۲۰ دقیقه",
+  "backupIntervalMinutes": "{minutes} دقیقه",
+  "@backupIntervalMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "backupIntervalHours": "{hours} ساعت",
+  "@backupIntervalHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "backupIntervalDays": "{days} روز",
+  "@backupIntervalDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "backupAddAccount": "افزودن حساب برای همگام‌سازی",
+  "backupAddAccountSubtitle": "برای خواندن فهرست‌های ذخیره‌شده، در یک WebView جداگانه به open.spotify.com وارد شوید",
+  "backupSyncToAccount": "همگام‌سازی فهرست‌های پشتیبان با این حساب",
+  "backupSyncToAccountSubtitle": "آهنگ‌های پسندیدهٔ حساب‌های انتخاب‌شده را با این حساب ادغام و فهرست‌های پخش آن‌ها را همگام کنید",
+  "backupNow": "پشتیبان‌گیری فوری از همهٔ حساب‌ها",
+  "backupNowSubtitle": "تازه‌ترین موارد ذخیره‌شده را از همهٔ حساب‌ها بگیرید و روی دستگاه ذخیره کنید",
+  "backupAccountAdded": "از «{title}» پشتیبان گرفته شد ({liked}، {playlists})",
+  "@backupAccountAdded": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "liked": {
+        "type": "String"
+      },
+      "playlists": {
+        "type": "String"
+      }
+    }
+  },
+  "backupAccountAddFailed": "افزودن حساب پشتیبان انجام نشد. {error}",
+  "@backupAccountAddFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSynced": "{playlists} همگام و {liked} ادغام شد",
+  "@backupSynced": {
+    "placeholders": {
+      "playlists": {
+        "type": "String"
+      },
+      "liked": {
+        "type": "String"
+      }
+    }
+  },
+  "backupImporting": "در حال وارد کردن {playlists} در پس‌زمینه…",
+  "@backupImporting": {
+    "placeholders": {
+      "playlists": {
+        "type": "String"
+      }
+    }
+  },
+  "backupImported": "{playlists} وارد و {liked} ادغام شد",
+  "@backupImported": {
+    "placeholders": {
+      "playlists": {
+        "type": "String"
+      },
+      "liked": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSavedAll": "فهرست‌های ذخیره‌شدهٔ همهٔ حساب‌ها",
+  "backupSelectedHeader": "فهرست‌های ذخیره‌شده ({selected} از {total} انتخاب شده)",
+  "@backupSelectedHeader": {
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "backupImportSelected": "وارد کردن موارد انتخابی ({count})",
+  "@backupImportSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupBadgePrevious": "قبلاً وارد شده‌اید",
+  "backupBadgeExternal": "حساب پشتیبان خارجی",
+  "backupBadgeCurrent": "این حساب",
+  "backupFromThisAccount": "از این حساب",
+  "backupPublic": "عمومی",
+  "backupNotPublic": "غیرعمومی",
+  "backupPublicHint": "بدون ورود باز می‌شود",
+  "backupNotPublicHint": "برای باز کردن باید وارد شوید",
+  "backupTracksNotSaved": "{songs} (ذخیره نشده)",
+  "backupAccountTitle": "{title} ({badge})",
+  "@backupAccountTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "badge": {
+        "type": "String"
+      }
+    }
+  },
+  "backupAccountSubtitle": "{liked} · {playlists} ذخیره شده",
+  "@backupAccountSubtitle": {
+    "placeholders": {
+      "liked": {
+        "type": "String"
+      },
+      "playlists": {
+        "type": "String"
+      }
+    }
+  },
+  "backupIncludeInSync": "در همگام‌سازی لحاظ شود",
+  "backupRemoveAccount": "حذف این حساب پشتیبان",
+  "backupExitMultiSelect": "خروج از انتخاب چندگانه",
+  "backupPickTracksImport": "انتخاب آهنگ برای وارد کردن",
+  "backupPickTracks": "انتخاب آهنگ برای ذخیره",
+  "backupDialogImportTitle": "انتخاب آهنگ برای وارد کردن · {name}",
+  "@backupDialogImportTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupDialogPickTitle": "انتخاب آهنگ برای ذخیره · {name}",
+  "@backupDialogPickTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupDeselectAll": "لغو انتخاب همه",
+  "backupSelectedCount": "{selected} از {total} انتخاب شده",
+  "@backupSelectedCount": {
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "backupImportedAsPlaylist": "{songs} در قالب فهرست پخش «{name}» وارد شد",
+  "@backupImportedAsPlaylist": {
+    "placeholders": {
+      "songs": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupImportAsPlaylist": "وارد کردن به‌صورت فهرست پخش ({count})",
+  "@backupImportAsPlaylist": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupImportAsPlaylistShort": "وارد کردن به‌صورت فهرست پخش",
+  "backupLikedMerged": "{songs} با آهنگ‌های پسندیده ادغام شد ({added} مورد جدید)",
+  "@backupLikedMerged": {
+    "placeholders": {
+      "songs": {
+        "type": "String"
+      },
+      "added": {
+        "type": "int"
+      }
+    }
+  },
+  "backupLikedSaved": "{songs} ذخیره شد ({added} مورد جدید)",
+  "@backupLikedSaved": {
+    "placeholders": {
+      "songs": {
+        "type": "String"
+      },
+      "added": {
+        "type": "int"
+      }
+    }
+  },
+  "backupMergeLiked": "ادغام با آهنگ‌های پسندیده ({count})",
+  "@backupMergeLiked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupMergeLikedShort": "ادغام با آهنگ‌های پسندیده",
+  "backupSaveSelected": "ذخیرهٔ موارد انتخابی ({count})",
+  "@backupSaveSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupLoginTitle": "برای پشتیبان‌گیری وارد حساب اسپاتیفای شوید",
+  "playlistSyncTitle": "همگام‌سازی فهرست‌های پخش با اسپاتیفای",
+  "playlistSyncIntro": "در نسخه‌های قبلی، فهرست‌هایی که ذخیره می‌کردید، می‌ساختید یا از پشتیبان وارد می‌کردید فقط روی این دستگاه می‌ماندند و در برنامهٔ رسمی و پخش‌کنندهٔ وب دیده نمی‌شدند. فهرست‌های انتخابی در حسابتان ثبت می‌شوند. فهرست‌های دیگران به کتابخانه اضافه و فهرست‌های خودتان با همان نام دوباره ساخته می‌شوند.",
+  "playlistSyncDone": "{count} فهرست پخش با حسابتان همگام شد.",
+  "@playlistSyncDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistSyncPartial": "{done} مورد همگام شد و {failed} مورد ناموفق بود. می‌توانید موارد ناموفق را دوباره امتحان کنید.",
+  "@playlistSyncPartial": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistSyncAllDone": "همهٔ فهرست‌های پخش از قبل با اسپاتیفای همگام شده‌اند.",
+  "playlistSyncRunning": "در حال همگام‌سازی… لطفاً این صفحه را باز نگه دارید",
+  "playlistSyncSelected": "{count} مورد انتخاب شده",
+  "@playlistSyncSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistSyncStart": "شروع همگام‌سازی",
+  "playlistSyncCreate": "ایجاد در حساب شما ({songs})",
+  "@playlistSyncCreate": {
+    "placeholders": {
+      "songs": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistSyncAdd": "افزودن به کتابخانه",
+  "playlistSyncStateRunning": "در حال همگام‌سازی…",
+  "playlistSyncStateDone": "همگام شد",
+  "playlistSyncStateFailed": "ناموفق بود. {error}",
+  "@playlistSyncStateFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistSyncPromptTitle": "{count} فهرست پخش با اسپاتیفای همگام نشده است",
+  "@playlistSyncPromptTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistSyncPromptBody": "در نسخه‌های قبلی، فهرست‌هایی که ذخیره می‌کردید، می‌ساختید یا از پشتیبان وارد می‌کردید فقط روی این دستگاه می‌ماندند و در برنامهٔ رسمی و پخش‌کنندهٔ وب دیده نمی‌شدند. اکنون ذخیره و حذف فهرست‌ها با حسابتان همگام می‌شود و می‌توانید فهرست‌های باقی‌مانده را هم همگام کنید.\n\nبعداً هم می‌توانید از «تنظیمات» به «فضای ذخیره‌سازی و پشتیبان‌گیری» و سپس «پشتیبان‌گیری از فهرست‌های پخش» بروید.",
+  "playlistSyncPromptLater": "فعلاً نه",
+  "playlistSyncPromptGo": "همگام‌سازی فوری",
+  "playerCanvasPlay": "پخش Canvas",
+  "playerCanvasStop": "توقف Canvas",
+  "playlistCount": "{count} فهرست پخش",
+  "@playlistCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "likedSongCount": "{count} آهنگ پسندیده",
+  "@likedSongCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "authErrorSessionInvalidated": "ورود شما دیگر معتبر نیست. دوباره وارد شوید.",
+  "authErrorSessionExpired": "نشست شما منقضی شده است. دوباره وارد شوید.",
+  "authErrorNetwork": "اتصال به اسپاتیفای ممکن نیست. شبکه یا پراکسی را بررسی کنید.",
+  "authErrorFailed": "ورود ناموفق بود. {detail}",
+  "@authErrorFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "webLoginSaveSessionFailed": "ذخیرهٔ نشست وب انجام نشد. {detail}",
+  "@webLoginSaveSessionFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "webLoginSessionRejected": "اسپاتیفای این ورود را نپذیرفت (HTTP 401). دوباره امتحان کنید. اگر مشکل ادامه داشت، احتمالاً نشانی خروجی پراکسی یا VPN شما مسدود شده است.",
+  "webLoginTlsIntercepted": "اعتبارسنجی گواهی TLS ناموفق بود و اتصال به اسپاتیفای ممکن نیست ({detail}). اگر پراکسی یا نرم‌افزار امنیتی ترافیک HTTPS را بررسی می‌کند، برای آن گواهی عمومی تنظیم یا آن را خاموش کنید.",
+  "@webLoginTlsIntercepted": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "webLoginTokenPending": "هنوز توکن وب دریافت نشده است ({detail}). تلاش مجدد به‌صورت خودکار انجام می‌شود.",
+  "@webLoginTokenPending": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "webLoginPreparationFailed": "کوکی‌های WebView پاک نشدند. دوباره امتحان کنید.",
+  "radioFailed": "رادیوی آهنگ شروع نشد. بعداً دوباره امتحان کنید.",
+  "startupFailed": "راه‌اندازی در مرحلهٔ «{stage}» ناموفق بود",
+  "@startupFailed": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "startupTimeout": "مرحلهٔ «{stage}» بیش از حد طول کشیده است. برنامه به تلاش ادامه می‌دهد و پس از پایان خودکار باز می‌شود.",
+  "@startupTimeout": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "startupCopyHint": "اطلاعات عیب‌یابی را کپی و گزارش کنید، سپس برنامه را ببندید و دوباره باز کنید.",
+  "startupCopyDiagnostics": "کپی اطلاعات عیب‌یابی",
+  "startupRestart": "راه‌اندازی دوباره",
+  "startupRestartHint": "برای تلاش دوباره «راه‌اندازی دوباره» را بزنید. اگر مشکل باقی ماند، اطلاعات عیب‌یابی را کپی و گزارش کنید.",
+  "hyperGlassPresetLarge": "کارت بزرگ",
+  "hyperGlassPresetPurple": "ته‌رنگ بنفش",
+  "hyperGlassPresetBlue": "ته‌رنگ آبی",
+  "hyperGlassPresetBionic": "شیشهٔ بیونیک",
+  "hyperGlassPreviewHint": "{name} · برای دیدن درخشش ناشی از شکست نور، لمس کنید و نگه دارید",
+  "@hyperGlassPreviewHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryErrorNotSignedIn": "وارد نشده‌اید و همگام‌سازی با حساب اسپاتیفای ممکن نیست.",
+  "libraryErrorRead": "خواندن کتابخانه ممکن نشد. {detail}",
+  "@libraryErrorRead": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryErrorWrite": "همگام‌سازی ناموفق بود. {detail}",
+  "@libraryErrorWrite": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryErrorBadResponse": "اسپاتیفای داده‌های غیرمنتظره‌ای فرستاد. {detail}",
+  "@libraryErrorBadResponse": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryErrorPartial": "فهرست پخش ساخته شد ولی افزودن آهنگ‌هایش ناموفق بود. {detail}",
+  "@libraryErrorPartial": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryErrorSaveToLibrary": "افزودن به کتابخانه ناموفق بود. {detail}",
+  "@libraryErrorSaveToLibrary": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryErrorCreatePlaylist": "ساخت فهرست پخش ناموفق بود. {detail}",
+  "@libraryErrorCreatePlaylist": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryErrorAddNewToLibrary": "فهرست پخش ساخته شد ولی افزودن آن به کتابخانه ناموفق بود. {detail}",
+  "@libraryErrorAddNewToLibrary": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFailed": "پشتیبان‌گیری ناموفق بود. {detail}",
+  "@backupFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "backupAccountFailed": "پشتیبان‌گیری از «{title}» انجام نشد. {detail}",
+  "@backupAccountFailed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "creditsFailed": "اطلاعات عوامل اثر بارگیری نشد. دوباره امتحان کنید.",
+  "lyricsShowTranslation": "ترجمه",
+  "lyricsShowPronunciation": "تلفظ",
+  "lyricsOptions": "گزینه‌های متن آهنگ",
+  "lyricsSource": "منبع متن آهنگ",
+  "lyricsSourceAuto": "خودکار",
+  "lyricsSourceAutoSubtitle": "طبق اولویت در تنظیمات",
+  "lyricsSourceSyllable": "هماهنگ با واژه‌ها",
+  "lyricsSourceLine": "هماهنگ با خط‌ها",
+  "lyricsSourceUnsynced": "ناهماهنگ",
+  "lyricsSourceNone": "این آهنگ متن ندارد",
+  "lyricsSourceFailed": "بررسی ممکن نشد",
+  "lyricsSourceInUse": "در حال استفاده",
+  "lyricsRichFeatureTitle": "متن پیشرفته و تدریجی به سبک اپل موزیک",
+  "lyricsRichFeatureSubtitle": "برجسته‌سازی تدریجی هجاها، حرکت فنری، چیدمان دونفره، هم‌خوانی و متن پیشرفته از چند منبع را فعال کنید. برای نمایش کلاسیک خاموش کنید",
+  "lyricsKaraokeTitle": "کارائوکهٔ واژه‌به‌واژه و حرکت پیشرفته",
+  "lyricsKaraokeSubtitle": "برجسته‌سازی نرم هجاها، حرکت فنری، چیدمان دونفره و هم‌خوانی را فعال کنید. برای نمایش خط‌به‌خط خاموش کنید",
+  "lyricsParticlesTitle": "ذرات واژه‌به‌واژه",
+  "lyricsParticlesSubtitle": "ذرات، حروف بخشی را که خوانده می‌شود شکل می‌دهند. فقط برای متن واژه‌به‌واژه",
+  "lyricsParticlesOff": "خاموش",
+  "lyricsParticlesKind": "نوع ذرات",
+  "lyricsParticlesSpecks": "ذره‌های ریز",
+  "lyricsParticlesSnow": "برف",
+  "lyricsParticlesStars": "ستاره",
+  "lyricsParticlesPetals": "گلبرگ",
+  "lyricsParticlesBubbles": "حباب",
+  "lyricsParticlesEmbers": "جرقه",
+  "lyricsParticlesSample": "همراهش بخوانید",
+  "lyricsPreferRichTitle": "اولویت با متن پیشرفتهٔ واژه‌به‌واژه",
+  "lyricsPreferRichSubtitle": "اگر منبع اول فقط متن خط‌به‌خط داشت، زمان‌بندی هجاها در AMLL،‏ QQ Music،‏ NetEase و LRCLIB جست‌وجو می‌شود و متن بدون وقفه ارتقا می‌یابد",
+  "lyricsAutoPronunciationTitle": "نمایش خودکار تلفظ",
+  "lyricsAutoPronunciationSubtitle": "در صورت وجود، روماجی یا پین‌یین را خودکار نشان می‌دهد و تلفظ‌های ناموجود را از QQ Music یا NetEase می‌گیرد",
+  "lyricsAmllMirrorTitle": "نشانی سرور جایگزین AMLL TTML",
+  "lyricsAmllMirrorHint": "سرور پیش‌فرض amll-ttml-db.stevexmh.net است و در صورت خطا از GitHub استفاده می‌شود",
+  "lyricsAmllMirrorSubtitle": "اگر خالی بگذارید، شناسهٔ آهنگ‌ها به سرور شخص ثالث amll-ttml-db.stevexmh.net فرستاده می‌شود که در راهنمای مخزن AMLL معرفی شده و از سرزمین اصلی چین راحت‌تر در دسترس است. در صورت خطا، مخزن GitHub استفاده می‌شود. می‌توانید پیشوند سرور دیگری یا الگوی نشانی با جای‌نگهدار trackId وارد کنید",
+  "lyricsAmllMirrorInvalid": "نشانی معتبر با ‎http://‎ یا ‎https://‎ وارد کنید یا برای بازگشت به پیش‌فرض خالی بگذارید",
+  "lyricsAmllMirrorReset": "بازگشت به پیش‌فرض",
+  "settingsLyricsCacheTtl": "نگهداری هوشمند متن آهنگ در حافظهٔ موقت",
+  "settingsLyricsCacheTtlSubtitle": "متن هر آهنگ به‌طور پیش‌فرض ذخیره می‌شود. متن آهنگ‌هایی که در این بازه پخش نشده‌اند پاک می‌شود",
+  "settingsLyricsCacheTtlSubtitleWithCount": "ذخیرهٔ متن هر آهنگ و پاک‌سازی موارد پخش‌نشده · {count} مورد ذخیره شده",
+  "@settingsLyricsCacheTtlSubtitleWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsLyricsCacheTtlDays": "{days} روز",
+  "@settingsLyricsCacheTtlDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsLyricsCacheTtlNever": "هرگز",
+  "settingsClearLyricsCacheCount": "متن {count} آهنگ ذخیره شده است. پس از پاک‌سازی، متن‌ها دوباره دریافت می‌شوند",
+  "@settingsClearLyricsCacheCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingSkip": "رد کردن",
+  "onboardingNext": "بعدی",
+  "onboardingBack": "قبلی",
+  "onboardingStart": "شروع",
+  "onboardingStepLabel": "گام {current} از {total}",
+  "onboardingAppearanceTitle": "ظاهر دلخواهتان را انتخاب کنید",
+  "onboardingAppearanceBody": "هر زمان بخواهید می‌توانید پوسته، جنس عناصر و رنگ تأکیدی را در تنظیمات تغییر دهید. شیشه با نور ملایم جلوه‌ای مات به سبک HyperOS است و هنوز در مرحلهٔ آزمایشی است.",
+  "onboardingConnectTitle": "Spotify Connect",
+  "onboardingConnectBody": "با فعال کردن این گزینه، گوشی‌ها، رایانه‌ها و بلندگوهای متصل به همین حساب می‌توانند Flutify را ببینند، پخش را به هم منتقل کنند و یکدیگر را کنترل کنند.",
+  "onboardingConnectStatus": "این دستگاه",
+  "onboardingConnectOnline": "در فهرست دستگاه‌های دیگر شما نمایش داده می‌شود",
+  "onboardingConnectPending": "در حال پیوستن به فهرست دستگاه‌ها، کمی صبر کنید",
+  "onboardingConnectOffline": "فعلاً اتصال به اسپاتیفای ممکن نیست. پس از اتصال به اینترنت دوباره تلاش می‌شود",
+  "onboardingConnectSignedOut": "پس از ورود، این دستگاه در فهرست دستگاه‌های دیگر شما نمایش داده می‌شود",
+  "onboardingConnectOff": "خاموش است. دستگاه‌های دیگر شما این دستگاه را نمی‌بینند",
+  "onboardingPlaybackTitle": "پخش",
+  "onboardingPlaybackBody": "حالت تکرار هنگام شروع Flutify را انتخاب کنید و مشخص کنید پس از پایان فهرست، پخش آهنگ‌های مشابه ادامه پیدا کند یا نه.",
+  "onboardingLyricsTitle": "متن آهنگ",
+  "onboardingLyricsBody": "متن پیشرفته به سبک اپل موزیک، واژه‌ها را تک‌تک برجسته می‌کند و چیدمان دونفره دارد. این قابلیت به‌طور پیش‌فرض خاموش است و می‌توانید اینجا روشنش کنید. تراز، اندازهٔ متن و ترتیب منابع را هم می‌توانید انتخاب کنید.",
+  "onboardingDeviceTitle": "روی این دستگاه",
+  "onboardingDeviceBody": "این امکانات فقط روی این دستگاه در دسترس‌اند. اگر به آن‌ها نیاز ندارید، به مرحلهٔ بعد بروید.",
+  "onboardingDoneTitle": "همه‌چیز آماده است",
+  "onboardingDoneBody": "همهٔ این گزینه‌ها را می‌توانید در تنظیمات تغییر دهید. برای دیدن دوبارهٔ راهنما از «تنظیمات» به «راه‌اندازی» و سپس «راهنمای شروع» بروید.",
+  "settingsOnboarding": "راهنمای شروع",
+  "settingsOnboardingSubtitle": "مرور دوبارهٔ راهنمای راه‌اندازی اولیه",
+  "superScreenTitle": "نمای بزرگ متن آهنگ",
+  "superScreenIntro": "متن تمام صفحه را می‌پوشاند. در رایانه به‌صورت تمام‌صفحه و در گوشی به‌صورت افقی نمایش داده می‌شود.",
+  "superScreenOpen": "باز کردن نمای بزرگ متن آهنگ",
+  "superScreenExit": "بستن نمای بزرگ متن آهنگ",
+  "superScreenKeepOthers": "بستن در اینجا و ادامه در نمایشگرهای دیگر",
+  "superScreenAdjust": "تنظیم",
+  "superScreenRotate": "گوشی را افقی بگیرید",
+  "superScreenHelpExit": "برای خروج، لمس کنید و نگه دارید یا دو بار دکمهٔ بازگشت را بزنید",
+  "superScreenHelpExitRear": "برای خروج، لمس کنید و نگه دارید",
+  "superScreenHelpExitDesktop": "برای خروج Esc را بزنید، راست‌کلیک کنید یا لمس کنید و نگه دارید",
+  "superScreenHelpPause": "برای مکث دو بار ضربه بزنید",
+  "superScreenHelpPauseKeys": "برای مکث دوبار کلیک کنید یا {keys} را بزنید",
+  "superScreenHelpSkip": "برای آهنگ بعدی به چپ و برای قبلی به راست بکشید",
+  "superScreenHelpSkipKeys": "برای آهنگ بعدی به چپ و برای قبلی به راست بکشید یا از {keys} استفاده کنید",
+  "superScreenHelpAgain": "برای نمایش دوبارهٔ این راهنما در گوشهٔ صفحه، یک بار ضربه بزنید",
+  "superScreenBackAgain": "برای خروج دوباره دکمهٔ بازگشت را بزنید",
+  "superScreenEnter": "شروع",
+  "superScreenGuideSkip": "دیگر نشان نده",
+  "superScreenReveal": "نمایش واژه‌ها هنگام خوانده شدن",
+  "superScreenRevealSubtitle": "واژه‌هایی که هنوز خوانده نشده‌اند و خط بعدی پنهان می‌مانند. فقط برای متن واژه‌به‌واژه",
+  "superScreenShowGuide": "نمایش کنترل‌ها پیش از باز کردن",
+  "superScreenOpenApp": "در Flutify آهنگی پخش کنید تا متن آن اینجا نمایش داده شود",
+  "superScreenMinimal": "ساده",
+  "superScreenMinimalSubtitle": "فقط خط فعلی نمایش داده می‌شود و همهٔ خط‌های پایین پنهان می‌مانند",
+  "superScreenShowPrevious": "خط قبلی",
+  "superScreenShowNext": "خط بعدی",
+  "superScreenShowTranslation": "ترجمه",
+  "superScreenShowTranslationSubtitle": "ابتدا «ترجمهٔ متن آهنگ توسط کاربران» را در تنظیمات متن آهنگ روشن کنید",
+  "superScreenShowCover": "جلد",
+  "superScreenShowTitle": "عنوان و هنرمند",
+  "superScreenShowProgress": "نوار پیشرفت",
+  "superScreenShowClock": "ساعت",
+  "superScreenFontScale": "اندازهٔ متن",
+  "superScreenWeight": "ضخامت قلم",
+  "superScreenWeightRegular": "معمولی",
+  "superScreenWeightBold": "پررنگ",
+  "superScreenAlign": "تراز",
+  "superScreenAlignLeft": "چپ",
+  "superScreenAlignCenter": "وسط",
+  "superScreenAlignRight": "راست",
+  "superScreenTextColor": "رنگ متن",
+  "superScreenTextColorWhite": "سفید",
+  "superScreenTextColorCover": "جلد",
+  "superScreenTextColorAccent": "رنگ تأکیدی",
+  "superScreenBackground": "پس‌زمینه",
+  "superScreenBackgroundFlow": "جلد متحرک",
+  "superScreenBackgroundColor": "رنگ جلد",
+  "superScreenBackgroundBlack": "مشکی",
+  "superScreenDim": "تیره کردن پس‌زمینه",
+  "superScreenMargin": "حاشیه",
+  "superScreenAnimation": "تغییر خط",
+  "superScreenAnimationSlide": "لغزش",
+  "superScreenAnimationScale": "بزرگ‌نمایی",
+  "superScreenAnimationFade": "محو شدن",
+  "superScreenAnimationNone": "هیچ‌کدام",
+  "superScreenLead": "زمان‌بندی متن آهنگ",
+  "superScreenLeadSubtitle": "مقدار مثبت برای نمایش زودتر و منفی برای نمایش دیرتر است",
+  "superScreenDisplays": "نمایشگرهای دیگر",
+  "superScreenDisplaysSubtitle": "برای نمایش متن روی نمایشگر دیگر، آن را روشن کنید",
+  "superScreenNoDisplays": "نمایشگر دیگری پیدا نشد",
+  "superScreenDisplayNumber": "نمایشگر {number}",
+  "superScreenDisplayRear": "نمایشگر پشتی",
+  "superScreenDisplayRefused": "سیستم اجازهٔ استفاده از این نمایشگر را نداد",
+  "superScreenRearInset": "حاشیهٔ چپ نمایشگر پشتی",
+  "superScreenRearInsetSubtitle": "از هم‌پوشانی با دوربین‌ها جلوگیری می‌کند",
+  "superScreenRearNote": "پیش از قفل کردن گوشی، نمایشگر پشتی را روشن کنید. اگر ساعت سیستم دوباره ظاهر شد، با باز کردن Flutify متن آهنگ را دوباره می‌بینید.",
+  "superScreenReset": "بازنشانی به پیش‌فرض‌ها",
+  "superScreenStop": "بستن نمای بزرگ متن آهنگ",
+  "superScreenOnDisplay": "نمای بزرگ متن آهنگ روی {name} فعال است",
+  "superScreenNewDisplayTitle": "نمای بزرگ متن آهنگ روی نمایشگر جدید باز شود؟",
+  "superScreenNewDisplayBody": "{name} به‌تازگی وصل شده است. متن آهنگ تمام آن نمایشگر را می‌پوشاند و این صفحه برای کارهای دیگر آزاد می‌ماند.",
+  "superScreenNewDisplayStart": "شروع",
+  "superScreenNewDisplayNever": "دیگر نپرس",
+  "superScreenAskNewDisplay": "پرسیدن هنگام اتصال نمایشگر",
+  "superScreenAskNewDisplaySubtitle": "پیشنهاد می‌دهد نمای بزرگ متن آهنگ روی آن نمایشگر باز شود",
+  "superScreenDisplaysDesktop": "اکنون و در اجرای بعدی، متن فقط روی نمایشگرهای فعال دیده می‌شود و این صفحه برای کارهای دیگر آزاد می‌ماند. برای خروج، در نمایشگر دیگر Esc را بزنید، راست‌کلیک کنید یا لمس کنید و نگه دارید. اینجا هم می‌توانید دکمهٔ تلویزیون را بزنید. برای استفادهٔ دوباره از این نمایشگر، گزینه را خاموش کنید.",
+  "settingsOhosSection": "ویژهٔ HarmonyOS",
+  "settingsOhosFooter": "فقط قابلیت‌هایی که این دستگاه پشتیبانی می‌کند نمایش داده می‌شوند.",
+  "ohosHoldingHand": "هماهنگی با دست نگه‌دارندهٔ گوشی",
+  "ohosHoldingHandSubtitle": "وقتی گوشی در دست چپ شماست، دکمه‌های پخش به سمت چپ می‌روند",
+  "ohosDesktopLyrics": "متن شناور سیستم",
+  "ohosDesktopLyricsSubtitle": "متن آهنگ روی برنامه‌های دیگر شناور می‌شود. اگر آن را بستید، برای نمایش دوباره این گزینه را خاموش و روشن کنید",
+  "ohosControlCenterLyrics": "متن آهنگ در کنترل‌های پخش",
+  "ohosControlCenterLyricsSubtitle": "نمایش متن آهنگ در کنترل‌های پخش سیستم",
+  "ohosStandLyrics": "متن آهنگ در حالت ایستاده",
+  "ohosStandLyricsSubtitle": "هنگام پخش موسیقی، گوشی را ایستاده قرار دهید تا نمای بزرگ متن باز شود. برای بستن، گوشی را بردارید",
+  "ohosContinuation": "ادامه در دستگاه دیگر",
+  "ohosContinuationSubtitle": "با همان حساب هواوی، پخش را از همین نقطه روی تبلت، رایانه یا گوشی ادامه دهید",
+  "ohosContinued": "ادامهٔ پخش «{track}»"
+}

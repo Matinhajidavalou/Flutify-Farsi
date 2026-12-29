@@ -10,7 +10,7 @@ import '../../../widgets/native_glass.dart';
 import '../widgets/settings_menu_field.dart';
 import '../widgets/settings_section.dart';
 
-/// Language: system / Simplified or Traditional Chinese / English / `日本語`.
+/// Language: system / Simplified or Traditional Chinese / English / Japanese / Persian.
 ///
 /// The UI switches language immediately; content localized by Spotify, such as
 /// the home page, is fetched again on the next frame (after Accept-Language has
@@ -97,6 +97,7 @@ class _LanguageSectionState extends State<LanguageSection> {
       AppLanguage.zhHant => l10n.settingsLanguageZhHant,
       AppLanguage.en => l10n.settingsLanguageEn,
       AppLanguage.ja => l10n.settingsLanguageJa,
+      AppLanguage.fa => l10n.settingsLanguageFa,
     };
 
     // Soft glass: the same HyperOS dropdown as the settings page ("current

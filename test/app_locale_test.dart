@@ -26,6 +26,30 @@ void main() {
   );
 
   test(
+    'Persian resolves from system and persists as a fixed language',
+    () async {
+      final locale = basicLocaleListResolution([
+        const Locale('fa', 'IR'),
+      ], AppLocale.supportedLocales);
+      expect(locale, const Locale('fa'));
+      expect(AppLocale.localeFor(AppLanguage.fa), locale);
+      final restored = AppPreferences.decode(
+        AppPreferences.defaults.copyWith(language: AppLanguage.fa).encode(),
+      );
+      expect(restored.language, AppLanguage.fa);
+      AppLocale.resolved(locale);
+      expect(AppLocale.spotifyLanguage, 'fa');
+      final strings = await AppLocalizations.delegate.load(locale);
+      expect(strings.settingsLanguageFa, 'فارسی');
+      expect(strings.songCount(12), '12 آهنگ');
+      expect(
+        strings.searchNoResultsTitle('Flutify'),
+        'نتیجه‌ای برای «Flutify» پیدا نشد',
+      );
+    },
+  );
+
+  test(
     'Japanese resolves from system, persists and localizes Spotify',
     () async {
       final locale = basicLocaleListResolution([

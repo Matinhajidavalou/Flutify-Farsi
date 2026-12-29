@@ -113,6 +113,7 @@ class WidgetBridge {
       AppLanguage.zhHant => 'zh-TW',
       AppLanguage.en => 'en',
       AppLanguage.ja => 'ja',
+      AppLanguage.fa => 'fa',
     };
     if (tag == _localeTag) return Future.value();
     _localeTag = tag;

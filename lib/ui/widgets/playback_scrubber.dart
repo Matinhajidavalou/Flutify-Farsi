@@ -79,7 +79,7 @@ class _PlaybackScrubberState extends State<PlaybackScrubber> {
       thumbColor: widget.activeColor,
     );
 
-    return RepaintBoundary(
+    final timeline = RepaintBoundary(
       child: ValueListenableBuilder<Duration>(
         valueListenable: playback.positionNotifier,
         builder: (context, position, _) {
@@ -163,6 +163,8 @@ class _PlaybackScrubberState extends State<PlaybackScrubber> {
         },
       ),
     );
+    // Elapsed time stays on the left in both layouts, including RTL locales.
+    return Directionality(textDirection: TextDirection.ltr, child: timeline);
   }
 }
 
@@ -290,7 +292,7 @@ class PlaybackProgressLine extends StatelessWidget {
     );
     final colorScheme = Theme.of(context).colorScheme;
 
-    return RepaintBoundary(
+    final timeline = RepaintBoundary(
       child: ValueListenableBuilder<Duration>(
         valueListenable: playback.positionNotifier,
         builder: (context, position, _) {
@@ -309,5 +311,7 @@ class PlaybackProgressLine extends StatelessWidget {
         },
       ),
     );
+    // Elapsed time stays on the left in both layouts, including RTL locales.
+    return Directionality(textDirection: TextDirection.ltr, child: timeline);
   }
 }

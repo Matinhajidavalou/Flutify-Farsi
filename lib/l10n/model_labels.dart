@@ -46,6 +46,7 @@ extension ModelLabels on AppLocalizations {
         localeName == 'zh_HK';
     final isZh = localeName.startsWith('zh');
     final isJa = localeName.startsWith('ja');
+    final isFa = localeName.startsWith('fa');
 
     if (normId == 'sub-following' ||
         normId == 'following' ||
@@ -67,6 +68,7 @@ extension ModelLabels on AppLocalizations {
         normLabel == 'audiobook') {
       if (isZhHant) return '有聲書';
       if (isZh) return '有声书';
+      if (isFa) return 'کتاب‌های صوتی';
       if (isJa) return 'オーディオブック';
       return 'Audiobooks';
     }
@@ -100,6 +102,7 @@ extension ModelLabels on AppLocalizations {
     if (normId == 'downloaded' || normLabel == 'downloaded') {
       if (isZhHant) return '已下載';
       if (isZh) return '已下载';
+      if (isFa) return 'دانلودشده';
       if (isJa) return 'ダウンロード済み';
       return 'Downloaded';
     }
@@ -121,8 +124,9 @@ extension ModelLabels on AppLocalizations {
         localeName == 'zh_HK';
     final isZh = localeName.startsWith('zh');
     final isJa = localeName.startsWith('ja');
+    final isFa = localeName.startsWith('fa');
 
-    if (!isZh && !isJa) {
+    if (!isZh && !isJa && !isFa) {
       if (key == 'toplists') return 'Top Lists';
       return name;
     }
@@ -132,15 +136,18 @@ extension ModelLabels on AppLocalizations {
         key == 'charts' ||
         nameKey == 'top lists' ||
         nameKey == 'charts') {
+      if (isFa) return 'جدول برترین‌ها';
       if (isJa) return 'チャート';
       return '排行榜';
     }
     if (key == 'pop' || nameKey == 'pop') {
+      if (isFa) return 'پاپ';
       if (isJa) return 'ポップ';
       if (isZhHant) return '流行樂';
       return '流行';
     }
     if (key == 'rock' || nameKey == 'rock') {
+      if (isFa) return 'راک';
       if (isJa) return 'ロック';
       if (isZhHant) return '搖滾樂';
       return '摇滚';
@@ -149,6 +156,7 @@ extension ModelLabels on AppLocalizations {
         key == 'hip-hop' ||
         nameKey == 'hip hop' ||
         nameKey == 'hip-hop') {
+      if (isFa) return 'هیپ‌هاپ';
       if (isJa) return 'ヒップホップ';
       return '嘻哈';
     }
@@ -158,44 +166,53 @@ extension ModelLabels on AppLocalizations {
         nameKey == 'dance' ||
         nameKey == 'electronic' ||
         nameKey == 'dance/electronic') {
+      if (isFa) return 'الکترونیک';
       if (isJa) return 'エレクトロニック';
       if (isZhHant) return '電子';
       return '电音';
     }
     if (key == 'indie' || nameKey == 'indie') {
+      if (isFa) return 'مستقل';
       if (isJa) return 'インディーズ';
       if (isZhHant) return '獨立音樂';
       return '独立音乐';
     }
     if (key == 'classical' || nameKey == 'classical') {
+      if (isFa) return 'کلاسیک';
       if (isJa) return 'クラシック';
       if (isZhHant) return '古典樂';
       return '古典';
     }
     if (key == 'jazz' || nameKey == 'jazz') {
+      if (isFa) return 'جز';
       if (isJa) return 'ジャズ';
       if (isZhHant) return '爵士樂';
       return '爵士';
     }
     if (key == 'kpop' || key == 'k-pop' || nameKey == 'k-pop') {
+      if (isFa) return 'کی‌پاپ';
       if (isJa) return 'K-Pop';
       if (isZhHant) return '韓流';
       return '韩流';
     }
     if (key == 'jpop' || key == 'j-pop' || nameKey == 'j-pop') {
+      if (isFa) return 'جی‌پاپ';
       return 'J-Pop';
     }
     if (key == 'anime' || nameKey == 'anime') {
+      if (isFa) return 'انیمه';
       if (isJa) return 'アニメ';
       if (isZhHant) return '動漫';
       return '动漫';
     }
     if (key == 'gaming' || nameKey == 'gaming') {
+      if (isFa) return 'بازی';
       if (isJa) return 'ゲーム';
       if (isZhHant) return '遊戲';
       return '游戏';
     }
     if (key == 'chill' || nameKey == 'chill') {
+      if (isFa) return 'آرامش';
       if (isJa) return 'リラックス';
       if (isZhHant) return '放鬆';
       return '放松';
@@ -204,25 +221,30 @@ extension ModelLabels on AppLocalizations {
         key == 'ambient' ||
         nameKey == 'sleep' ||
         nameKey == 'ambient') {
+      if (isFa) return 'خواب';
       if (isJa) return '睡眠';
       return '助眠';
     }
     if (key == 'workout' || nameKey == 'workout') {
+      if (isFa) return 'ورزش';
       if (isJa) return 'ワークアウト';
       if (isZhHant) return '運動健身';
       return '运动健身';
     }
     if (key == 'party' || nameKey == 'party') {
+      if (isFa) return 'مهمانی';
       if (isJa) return 'パーティー';
       if (isZhHant) return '派對';
       return '派对';
     }
     if (key == 'focus' || nameKey == 'focus') {
+      if (isFa) return 'تمرکز';
       if (isJa) return '集中';
       if (isZhHant) return '專注';
       return '专注';
     }
     if (key == 'mood' || nameKey == 'mood') {
+      if (isFa) return 'حال‌وهوا';
       if (isJa) return '気分';
       return '心情';
     }
@@ -230,26 +252,31 @@ extension ModelLabels on AppLocalizations {
         key == 'acoustic' ||
         nameKey == 'folk' ||
         nameKey == 'folk & acoustic') {
+      if (isFa) return 'فولک';
       if (isJa) return 'フォーク';
       if (isZhHant) return '民謠';
       return '民谣';
     }
     if (key == 'metal' || nameKey == 'metal') {
+      if (isFa) return 'متال';
       if (isJa) return 'メタル';
       if (isZhHant) return '重金屬';
       return '重金属';
     }
     if (key == 'punk' || nameKey == 'punk') {
+      if (isFa) return 'پانک';
       if (isJa) return 'パンク';
       if (isZhHant) return '龐克';
       return '朋克';
     }
     if (key == 'country' || nameKey == 'country') {
+      if (isFa) return 'کانتری';
       if (isJa) return 'カントリー';
       if (isZhHant) return '鄉村';
       return '乡村';
     }
     if (key == 'instrumental' || nameKey == 'instrumental') {
+      if (isFa) return 'بی‌کلام';
       if (isJa) return 'インストゥルメンタル';
       if (isZhHant) return '純音樂';
       return '纯音乐';
@@ -258,34 +285,41 @@ extension ModelLabels on AppLocalizations {
       return 'R&B';
     }
     if (key == 'mandopop' || nameKey == 'mandopop' || nameKey == 'mando pop') {
+      if (isFa) return 'پاپ ماندارین';
       if (isJa) return 'マンドポップ';
       if (isZhHant) return '華語流行';
       return '华语流行';
     }
     if (key == 'cantopop' || nameKey == 'cantopop' || nameKey == 'canto pop') {
+      if (isFa) return 'پاپ کانتونی';
       if (isJa) return '広東ポップ';
       if (isZhHant) return '粵語流行';
       return '粤语流行';
     }
     if (key == 'blues' || nameKey == 'blues') {
+      if (isFa) return 'بلوز';
       if (isJa) return 'ブルース';
       return '蓝调';
     }
     if (key == 'soul' || nameKey == 'soul') {
+      if (isFa) return 'سول';
       if (isJa) return 'ソウル';
       if (isZhHant) return '靈魂樂';
       return '灵魂乐';
     }
     if (key == 'latin' || nameKey == 'latin') {
+      if (isFa) return 'لاتین';
       if (isJa) return 'ラテン';
       if (isZhHant) return '拉丁樂';
       return '拉丁';
     }
     if (key == 'romance' || nameKey == 'romance') {
+      if (isFa) return 'عاشقانه';
       if (isJa) return 'ロマンス';
       return '浪漫';
     }
     if (key == 'wellness' || nameKey == 'wellness') {
+      if (isFa) return 'تندرستی';
       if (isJa) return 'ウェルネス';
       if (isZhHant) return '療癒健康';
       return '疗愈健康';
@@ -294,6 +328,7 @@ extension ModelLabels on AppLocalizations {
         key == 'travel' ||
         nameKey == 'in the car' ||
         nameKey == 'travel') {
+      if (isFa) return 'سفر و رانندگی';
       if (isJa) return 'ドライブ';
       if (isZhHant) return '駕駛旅途';
       return '驾驶旅途';
@@ -314,133 +349,160 @@ extension ModelLabels on AppLocalizations {
         localeName == 'zh_HK';
     final isZh = localeName.startsWith('zh');
     final isJa = localeName.startsWith('ja');
+    final isFa = localeName.startsWith('fa');
 
-    if (!isZh && !isJa) return title;
+    if (!isZh && !isJa && !isFa) return title;
 
     if (key == 'recently played') {
+      if (isFa) return 'اخیراً پخش‌شده';
       if (isJa) return '最近再生したコンテンツ';
       return '最近播放';
     }
     if (key == 'made for you') {
+      if (isFa) return 'ساخته‌شده برای شما';
       if (isJa) return 'メイド・フォー・ユー';
       if (isZhHant) return '專為你打造';
       return '为你打造';
     }
     if (key == 'jump back in') {
+      if (isFa) return 'ادامهٔ شنیدن';
       if (isJa) return 'もう一度聴く';
       if (isZhHant) return '繼續收聽';
       return '继续收听';
     }
     if (key == 'your top mixes') {
+      if (isFa) return 'میکس‌های برتر شما';
       if (isJa) return 'あなたのお気に入りMix';
       if (isZhHant) return '你的專屬合輯';
       return '你的专属合辑';
     }
     if (key == 'recommended for today') {
+      if (isFa) return 'پیشنهادهای امروز';
       if (isJa) return '今日のおすすめ';
       if (isZhHant) return '今日推薦';
       return '今日推荐';
     }
     if (key == 'popular artists') {
+      if (isFa) return 'هنرمندان محبوب';
       if (isJa) return '人気のアーティスト';
       if (isZhHant) return '熱門藝人';
       return '热门艺人';
     }
     if (key == 'popular albums') {
+      if (isFa) return 'آلبوم‌های محبوب';
       if (isJa) return '人気のアルバム';
       if (isZhHant) return '熱門專輯';
       return '热门专辑';
     }
     if (key == 'popular radio') {
+      if (isFa) return 'رادیوهای محبوب';
       if (isJa) return '人気のラジオ';
       if (isZhHant) return '熱門電台';
       return '热门电台';
     }
     if (key == 'featured playlists') {
+      if (isFa) return 'فهرست‌های پخش منتخب';
       if (isJa) return '注目のプレイリスト';
       if (isZhHant) return '精選歌單';
       return '精选歌单';
     }
     if (key == 'uniquely yours') {
+      if (isFa) return 'فقط برای شما';
       if (isJa) return 'あなただけのプレイリスト';
       if (isZhHant) return '專屬於你';
       return '专属于你';
     }
     if (key == 'heavy rotation') {
+      if (isFa) return 'آهنگ‌های پرتکرار شما';
       if (isJa) return 'よく聴く曲';
       if (isZhHant) return '經常收聽';
       return '经常收听';
     }
     if (key == 'throwback') {
+      if (isFa) return 'خاطره‌بازی';
       if (isJa) return '懐かしのヒット曲';
       if (isZhHant) return '經典回顧';
       return '经典回顾';
     }
     if (key == "today's biggest hits" || key == 'todays biggest hits') {
+      if (isFa) return 'محبوب‌ترین آهنگ‌های امروز';
       if (isJa) return '今日のヒット曲';
       if (isZhHant) return '今日熱門單曲';
       return '今日热门单曲';
     }
     if (key == 'based on your recent listening') {
+      if (isFa) return 'بر اساس شنیده‌های اخیر شما';
       if (isJa) return '最近の再生履歴に基づくおすすめ';
       if (isZhHant) return '根據你最近的收聽';
       return '根据你最近的收听';
     }
     if (key == 'more of what you like') {
+      if (isFa) return 'بیشتر از آنچه دوست دارید';
       if (isJa) return 'あなたの好きな音楽';
       if (isZhHant) return '更多你喜歡的音樂';
       return '更多你喜欢的音乐';
     }
     if (key == 'best of artists') {
+      if (isFa) return 'بهترین آثار هنرمندان';
       if (isJa) return 'アーティストベスト';
       if (isZhHant) return '藝人精選';
       return '艺人精选';
     }
     if (key == 'shows you might like') {
+      if (isFa) return 'برنامه‌هایی که شاید دوست داشته باشید';
       if (isJa) return 'おすすめの番組';
       if (isZhHant) return '你可能喜歡的節目';
       return '你可能喜欢的节目';
     }
     if (key == 'episodes for you') {
+      if (isFa) return 'قسمت‌های پیشنهادی برای شما';
       if (isJa) return 'おすすめのエピソード';
       if (isZhHant) return '為你推薦的單集';
       return '为你推荐的单集';
     }
     if (key == 'popular playlists' || key == 'top playlists') {
+      if (isFa) return 'فهرست‌های پخش محبوب';
       if (isJa) return '人気のプレイリスト';
       if (isZhHant) return '熱門歌單';
       return '热门歌单';
     }
     if (key == 'trending now' || key == 'trending') {
+      if (isFa) return 'محبوب این روزها';
       if (isJa) return '急上昇中';
       if (isZhHant) return '當前流行';
       return '当前流行';
     }
     if (key == 'new releases' || key == 'new release') {
+      if (isFa) return 'تازه‌های موسیقی';
       if (isJa) return 'ニューリリース';
       if (isZhHant) return '最新發行';
       return '新歌热播';
     }
     if (key == 'charts') {
+      if (isFa) return 'جدول برترین‌ها';
       if (isJa) return 'チャート';
       return '排行榜';
     }
     if (key == 'top tracks' || key == 'popular tracks') {
+      if (isFa) return 'آهنگ‌های محبوب';
       if (isJa) return '人気のトラック';
       if (isZhHant) return '熱門曲目';
       return '热门曲目';
     }
     if (key == "editor's picks" || key == "editors' picks") {
+      if (isFa) return 'انتخاب سردبیران';
       if (isJa) return 'エディターのおすすめ';
       if (isZhHant) return '編輯精選';
       return '编辑精选';
     }
     if (key == 'fresh finds') {
+      if (isFa) return 'کشف‌های تازه';
       if (isJa) return '注目の新世代';
       if (isZhHant) return '最新發掘';
       return '最新发掘';
     }
     if (key == 'radar') {
+      if (isFa) return 'رادار';
       if (isJa) return 'レーダー';
       if (isZhHant) return '音樂雷達';
       return '音乐雷达';

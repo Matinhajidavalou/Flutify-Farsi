@@ -239,9 +239,10 @@ void main() {
       await bridge.syncLanguage(AppLanguage.zh);
       await bridge.syncLanguage(AppLanguage.zh);
       await bridge.syncLanguage(AppLanguage.zhHant);
+      await bridge.syncLanguage(AppLanguage.fa);
       await bridge.syncLanguage(AppLanguage.system);
       expect(calls.map((c) => c.method), everyElement('setLocale'));
-      expect(calls.map((c) => c.arguments), ['zh-CN', 'zh-TW', '']);
+      expect(calls.map((c) => c.arguments), ['zh-CN', 'zh-TW', 'fa', '']);
     });
 
     test('clear 通知原生清空', () async {
