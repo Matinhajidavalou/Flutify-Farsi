@@ -18,7 +18,7 @@ class ProxyProbe {
     http.Client? client,
     Duration timeout = const Duration(seconds: 8),
   }) async {
-    final c = client ?? appHttpClient();
+    final c = client ?? appHttpClient(freshConnection: true);
     final watch = Stopwatch()..start();
     try {
       final response = await c.get(target).timeout(timeout);

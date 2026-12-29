@@ -3707,4 +3707,90 @@ class AppLocalizationsFa extends AppLocalizations {
   String ohosContinued(String track) {
     return 'ادامهٔ پخش «$track»';
   }
+
+  @override
+  String get networkStatus => 'وضعیت شبکه';
+
+  @override
+  String get networkOffline =>
+      'آفلاین هستید. وای‌فای یا دادهٔ همراه را بررسی کنید.';
+
+  @override
+  String get networkUnknown => 'نوع شبکه نامشخص است';
+
+  @override
+  String get networkOther => 'اتصال دیگر';
+
+  @override
+  String get networkMobile => 'دادهٔ همراه';
+
+  @override
+  String get networkWifi => 'وای‌فای';
+
+  @override
+  String get networkAuto => 'آزمایش خودکار اتصال';
+
+  @override
+  String get networkAutoHint =>
+      'زمان پاسخ اسپاتیفای را هنگام اجرا و تغییر شبکه می‌سنجد.';
+
+  @override
+  String get networkTimeout =>
+      'زمان انتظار تمام شد. پراکسی را بررسی یا شبکه را عوض کنید.';
+
+  @override
+  String get networkCertificate =>
+      'گواهی معتبر نیست. ساعت دستگاه و امنیت شبکه را بررسی کنید.';
+
+  @override
+  String get networkAuthentication =>
+      'نام کاربری و گذرواژهٔ پراکسی را بررسی کنید.';
+
+  @override
+  String get networkUnreachable =>
+      'اتصال برقرار نشد. DNS، نشانی و درگاه پراکسی را بررسی کنید.';
+
+  @override
+  String get networkService =>
+      'اسپاتیفای در دسترس نیست. مسیر اتصال را بررسی کنید یا بعداً امتحان کنید.';
+
+  @override
+  String get networkSaver => 'کاهش مصرف اینترنت';
+
+  @override
+  String get networkSaverHint =>
+      'کمترین کیفیت موجود برای پخش وب را انتخاب می‌کند و پیش‌بارگیری آهنگ بعدی، Canvas و ویدیوهای هنرمندان را متوقف می‌کند.';
+
+  @override
+  String get networkQuality => 'کیفیت پخش وب برای آهنگ‌های بعدی';
+
+  @override
+  String get networkLow => 'اقتصادی';
+
+  @override
+  String get networkHigh => 'بالاترین کیفیت موجود';
+
+  @override
+  String get networkProfiles => 'پراکسی‌های HTTP ذخیره‌شده';
+
+  @override
+  String get networkHint =>
+      'تا ۸ پراکسی مطمئن بدون رمز به شکل میزبان و درگاه اضافه کنید. مقایسه بر اساس زمان پاسخ اسپاتیفای است.';
+
+  @override
+  String get networkBlocked =>
+      'برای جابه‌جایی، دروازه و تغییر خودکار آن باید خاموش باشند و نام کاربری و رمز پراکسی خالی باشند.';
+
+  @override
+  String get networkBest => 'آزمایش و انتخاب سریع‌ترین پراکسی';
+
+  @override
+  String get networkInvalid => 'نشانی نامعتبر یا تکراری است';
+
+  @override
+  String get networkFailed => 'بدون پاسخ';
+
+  @override
+  String get networkUse =>
+      'هنگام اجرا و تغییر شبکه، از بین پراکسی‌های ذخیره‌شده سریع‌ترین را انتخاب کن';
 }

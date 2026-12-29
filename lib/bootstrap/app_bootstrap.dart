@@ -53,6 +53,7 @@ import '../services/lyrics/smart_lyrics_cache.dart';
 import '../services/media_controls/multi_media_controls.dart';
 import '../services/media_controls/system_media_controls.dart';
 import '../services/network/http2_client.dart';
+import '../services/network/network_options.dart';
 import '../services/network/network_proxy.dart';
 import '../services/network/system_proxy_channel.dart';
 import '../services/network/windows_trust_store.dart';
@@ -424,7 +425,9 @@ Future<Widget> initializeFlutifyApp(
     ],
   );
 
+  final networkOptions = NetworkOptions(storageService.preferences);
   final emeTrackSource = EmeTrackAudioSource(
+    preferHigh: () => networkOptions.preferHigh,
     setupTimeout: Platform.isIOS ? const Duration(seconds: 7) : null,
     client: SessionHttpClient(storageService.auth, appHttpClient()),
     cacheDirectory: supportDir.path,
@@ -517,6 +520,7 @@ Future<Widget> initializeFlutifyApp(
     platformFeatures: platformFeatures,
     playbackRegionGate: playbackRegionGate,
     showOnboarding: true,
+    networkOptions: networkOptions,
     updateService: UpdateService(
       storage: storageService.updates,
       installer: PlatformUpdateInstaller(

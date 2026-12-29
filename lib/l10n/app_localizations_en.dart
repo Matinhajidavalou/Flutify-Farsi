@@ -3780,4 +3780,87 @@ class AppLocalizationsEn extends AppLocalizations {
   String ohosContinued(String track) {
     return 'Continuing “$track”';
   }
+
+  @override
+  String get networkStatus => 'Network status';
+
+  @override
+  String get networkOffline => 'Offline. Check Wi-Fi or mobile data.';
+
+  @override
+  String get networkUnknown => 'Network type unknown';
+
+  @override
+  String get networkOther => 'Other connection';
+
+  @override
+  String get networkMobile => 'Mobile data';
+
+  @override
+  String get networkWifi => 'Wi-Fi';
+
+  @override
+  String get networkAuto => 'Test connection automatically';
+
+  @override
+  String get networkAutoHint =>
+      'Measure Spotify response time on startup and network changes.';
+
+  @override
+  String get networkTimeout =>
+      'Timed out. Check the proxy or try another network.';
+
+  @override
+  String get networkCertificate =>
+      'Certificate check failed. Check device time and network trust.';
+
+  @override
+  String get networkAuthentication => 'Check the proxy username and password.';
+
+  @override
+  String get networkUnreachable => 'Check DNS, the proxy address and port.';
+
+  @override
+  String get networkService =>
+      'Spotify is unavailable. Retry later or check your route.';
+
+  @override
+  String get networkSaver => 'Data saver';
+
+  @override
+  String get networkSaverHint =>
+      'Use the lowest available web audio quality. Skip next-track prefetch, Canvas and artist videos.';
+
+  @override
+  String get networkQuality => 'Web audio quality for new tracks';
+
+  @override
+  String get networkLow => 'Economy';
+
+  @override
+  String get networkHigh => 'Highest available';
+
+  @override
+  String get networkProfiles => 'Saved HTTP proxies';
+
+  @override
+  String get networkHint =>
+      'Add up to 8 trusted host:port pairs without credentials. Compare by Spotify response time.';
+
+  @override
+  String get networkBlocked =>
+      'Switching requires an inactive gateway and empty proxy credentials.';
+
+  @override
+  String get networkBest => 'Test and use fastest proxy';
+
+  @override
+  String get networkInvalid => 'Invalid or duplicate address';
+
+  @override
+  String get networkFailed => 'No response';
+
+  @override
+  String get networkUse =>
+      'Use the fastest saved proxy on startup and network changes';
 }

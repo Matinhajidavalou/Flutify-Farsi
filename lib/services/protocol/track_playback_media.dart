@@ -52,28 +52,32 @@ class TrackPlaybackMedia {
   /// encryption format).
   bool get hasMp4 => mp4Files.isNotEmpty;
 
-  /// The Widevine path only picks the lowest bitrate in the CENC group.
+  /// The default is the lowest bitrate in the CENC group.
   /// CBCS must never go to a native backend that only supports CENC, even if
   /// its bitrate is lower or it's listed first.
-  PlaybackFile? selectForFree() {
+  PlaybackFile? selectForFree({bool preferHigh = false}) {
     final sorted = mp4Files.where((f) => f.formatKey == 'file_ids_mp4').toList()
       ..sort((a, b) => a.bitrate.compareTo(b.bitrate));
-    return sorted.isEmpty ? null : sorted.first;
+    return sorted.isEmpty
+        ? null
+        : preferHigh
+        ? sorted.last
+        : sorted.first;
   }
 
   /// Picks the cbcs file for FairPlay: only from the `file_ids_mp4_cbcs` group,
-  /// lowest bitrate; returns null when there are no cbcs entries (the track
+  /// lowest bitrate by default; returns null when there are no cbcs entries (the track
   /// can't be decrypted on macOS, and the caller reports it as unavailable).
   /// Matches the Spotify web player: with the FairPlay keySystem it only asks
   /// the manifest for file_ids_mp4_cbcs (see the vendor player's FILE_IDS_CBCS
   /// branch).
-  PlaybackFile? selectCbcsForFairPlay() {
+  PlaybackFile? selectCbcsForFairPlay({bool preferHigh = false}) {
     final cbcs = mp4Files
         .where((f) => f.formatKey == 'file_ids_mp4_cbcs')
         .toList();
     if (cbcs.isEmpty) return null;
     cbcs.sort((a, b) => a.bitrate.compareTo(b.bitrate));
-    return cbcs.first;
+    return preferHigh ? cbcs.last : cbcs.first;
   }
 }
 

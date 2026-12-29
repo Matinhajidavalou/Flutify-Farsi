@@ -3533,6 +3533,81 @@ class AppLocalizationsZh extends AppLocalizations {
   String ohosContinued(String track) {
     return '接着播放「$track」';
   }
+
+  @override
+  String get networkStatus => '网络状态';
+
+  @override
+  String get networkOffline => '网络未连接，请检查无线网或移动数据';
+
+  @override
+  String get networkUnknown => '网络类型未知';
+
+  @override
+  String get networkOther => '其他连接';
+
+  @override
+  String get networkMobile => '移动数据';
+
+  @override
+  String get networkWifi => 'Wi-Fi';
+
+  @override
+  String get networkAuto => '自动测试连接';
+
+  @override
+  String get networkAutoHint => '启动和网络切换时测量 Spotify 响应时间';
+
+  @override
+  String get networkTimeout => '连接超时，请检查代理或更换网络';
+
+  @override
+  String get networkCertificate => '证书无效，请检查时间和网络';
+
+  @override
+  String get networkAuthentication => '请检查代理用户名和密码';
+
+  @override
+  String get networkUnreachable => '请检查 DNS、代理地址和端口';
+
+  @override
+  String get networkService => 'Spotify 暂不可用，请稍后重试';
+
+  @override
+  String get networkSaver => '节省流量';
+
+  @override
+  String get networkSaverHint => '网页音质最低，关闭下一首预载、Canvas 和艺人视频';
+
+  @override
+  String get networkQuality => '后续歌曲的网页音质';
+
+  @override
+  String get networkLow => '省流';
+
+  @override
+  String get networkHigh => '最高可用';
+
+  @override
+  String get networkProfiles => '已保存的 HTTP 代理';
+
+  @override
+  String get networkHint => '最多保存 8 个无需认证的可信代理，按 Spotify 响应时间比较';
+
+  @override
+  String get networkBlocked => '切换前请关闭网关和自动切换，并清空代理凭据';
+
+  @override
+  String get networkBest => '测试并使用最快的代理';
+
+  @override
+  String get networkInvalid => '地址无效或重复';
+
+  @override
+  String get networkFailed => '无响应';
+
+  @override
+  String get networkUse => '启动和切换网络时选用最快的已保存代理';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -7066,4 +7141,79 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String ohosContinued(String track) {
     return '接著播放「$track」';
   }
+
+  @override
+  String get networkStatus => '網路狀態';
+
+  @override
+  String get networkOffline => '網路未連線，請檢查無線網路或行動數據';
+
+  @override
+  String get networkUnknown => '網路類型未知';
+
+  @override
+  String get networkOther => '其他連線';
+
+  @override
+  String get networkMobile => '行動數據';
+
+  @override
+  String get networkWifi => 'Wi-Fi';
+
+  @override
+  String get networkAuto => '自動測試連線';
+
+  @override
+  String get networkAutoHint => '啟動和切換網路時測量 Spotify 回應時間';
+
+  @override
+  String get networkTimeout => '連線逾時，請檢查代理或更換網路';
+
+  @override
+  String get networkCertificate => '憑證無效，請檢查時間和網路';
+
+  @override
+  String get networkAuthentication => '請檢查代理使用者名稱和密碼';
+
+  @override
+  String get networkUnreachable => '請檢查 DNS、代理位址和連接埠';
+
+  @override
+  String get networkService => 'Spotify 暫時無法使用，請稍後再試';
+
+  @override
+  String get networkSaver => '節省流量';
+
+  @override
+  String get networkSaverHint => '網頁音質最低，關閉下一首預載、Canvas 和藝人影片';
+
+  @override
+  String get networkQuality => '後續歌曲的網頁音質';
+
+  @override
+  String get networkLow => '省流';
+
+  @override
+  String get networkHigh => '最高可用';
+
+  @override
+  String get networkProfiles => '已儲存的 HTTP 代理';
+
+  @override
+  String get networkHint => '最多儲存 8 個無需驗證的可信代理，按 Spotify 回應時間比較';
+
+  @override
+  String get networkBlocked => '切換前請關閉閘道和自動切換，並清空代理憑證';
+
+  @override
+  String get networkBest => '測試並使用最快的代理';
+
+  @override
+  String get networkInvalid => '位址無效或重複';
+
+  @override
+  String get networkFailed => '無回應';
+
+  @override
+  String get networkUse => '啟動和切換網路時選用最快的已儲存代理';
 }

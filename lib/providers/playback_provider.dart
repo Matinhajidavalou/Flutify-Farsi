@@ -77,6 +77,7 @@ class PlaybackProvider extends ChangeNotifier
   /// null (not wired up) no track can play and a
   /// [TrackPlaybackFailure.notSignedIn] error is reported.
   final TrackAudioSource? audioLoader;
+  final bool Function()? allowPrefetch;
 
   /// Storage for the last playback session; when null nothing is restored or
   /// saved (the default in tests).
@@ -392,6 +393,7 @@ class PlaybackProvider extends ChangeNotifier
     this._storage, {
     Random? random,
     this.audioLoader,
+    this.allowPrefetch,
     this.onTransition,
     this.sessionStore,
     this.regionGate,
@@ -1520,6 +1522,7 @@ class PlaybackProvider extends ChangeNotifier
   /// Prefetches the next track (user queue first, then context order); only
   /// one background prefetch runs at a time.
   void _prefetchNext() {
+    if (allowPrefetch?.call() == false) return;
     final loader = audioLoader;
     if (loader == null ||
         _currentAudio == null ||

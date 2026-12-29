@@ -3586,4 +3586,79 @@ class AppLocalizationsJa extends AppLocalizations {
   String ohosContinued(String track) {
     return '「$track」の続きを再生';
   }
+
+  @override
+  String get networkStatus => 'ネットワークの状態';
+
+  @override
+  String get networkOffline => 'オフラインです。接続を確認してください';
+
+  @override
+  String get networkUnknown => 'ネットワークの種類が不明です';
+
+  @override
+  String get networkOther => 'その他の接続';
+
+  @override
+  String get networkMobile => 'モバイル通信';
+
+  @override
+  String get networkWifi => 'Wi-Fi';
+
+  @override
+  String get networkAuto => '自動接続テスト';
+
+  @override
+  String get networkAutoHint => '起動時と回線変更時に Spotify の応答時間を測定します';
+
+  @override
+  String get networkTimeout => 'タイムアウトしました。プロキシや回線を確認してください';
+
+  @override
+  String get networkCertificate => '証明書エラーです。端末の時刻とネットワークを確認してください';
+
+  @override
+  String get networkAuthentication => 'プロキシの認証情報を確認してください';
+
+  @override
+  String get networkUnreachable => 'DNS、プロキシのアドレスとポートを確認してください';
+
+  @override
+  String get networkService => 'Spotify に接続できません。後でもう一度お試しください';
+
+  @override
+  String get networkSaver => 'データ節約';
+
+  @override
+  String get networkSaverHint => 'ウェブ音質を最低にして次の曲の先読み、Canvas、アーティスト動画を停止します';
+
+  @override
+  String get networkQuality => '次の曲からのウェブ音質';
+
+  @override
+  String get networkLow => '低音質';
+
+  @override
+  String get networkHigh => '利用可能な最高音質';
+
+  @override
+  String get networkProfiles => '保存した HTTP プロキシ';
+
+  @override
+  String get networkHint => '認証不要の信頼できるプロキシを最大8件登録し、Spotify の応答時間を比較します';
+
+  @override
+  String get networkBlocked => 'ゲートウェイと自動切替をオフにし、プロキシ認証情報を空にしてください';
+
+  @override
+  String get networkBest => 'テストして最速のプロキシを使用';
+
+  @override
+  String get networkInvalid => '無効または重複したアドレス';
+
+  @override
+  String get networkFailed => '応答なし';
+
+  @override
+  String get networkUse => '起動時と回線変更時に最速の保存済みプロキシを使用';
 }

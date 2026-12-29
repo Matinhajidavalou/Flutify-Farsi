@@ -33,6 +33,7 @@ import '../services/lyrics/smart_lyrics_cache.dart';
 import '../services/media_controls/connect_media_source.dart';
 import '../services/media_controls/media_controls_sync.dart';
 import '../services/media_controls/system_media_controls.dart';
+import '../services/network/network_options.dart';
 import '../services/network/network_proxy.dart';
 import '../services/ohos/ohos_features.dart';
 import '../services/platform_features/platform_feature_services.dart';
@@ -99,6 +100,7 @@ class FlutifyApp extends StatelessWidget {
   /// Network proxy policy. When null, settings only show the mode and do not
   /// probe the system proxy.
   final NetworkProxy? networkProxy;
+  final NetworkOptions? networkOptions;
   final CacheLocation? audioCacheLocation;
 
   /// AMLL TTML word-by-word rich lyrics. When null, AMLL is skipped.
@@ -174,6 +176,7 @@ class FlutifyApp extends StatelessWidget {
     this.playbackSessionStore,
     this.mediaControls,
     this.networkProxy,
+    this.networkOptions,
     this.audioCacheLocation,
     this.amllLyrics,
     this.lyricsFallback,
@@ -202,6 +205,8 @@ class FlutifyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ..._storageProviders(),
+        if (networkOptions != null)
+          ChangeNotifierProvider<NetworkOptions>.value(value: networkOptions!),
         Provider<SpotifyAuthService>(lazy: false, create: (_) => _createAuth()),
         ChangeNotifierProvider(
           create: (ctx) {
@@ -324,6 +329,7 @@ class FlutifyApp extends StatelessWidget {
       audioEngine,
       storageService.playback,
       audioLoader: trackAudioLoader,
+      allowPrefetch: () => !(networkOptions?.saver ?? false),
       onTransition: Platform.isIOS ? _iosTransition : null,
       sessionStore: playbackSessionStore,
       regionGate: playbackRegionGate,

@@ -101,7 +101,12 @@ class EmeTrackAudioSource
   /// concurrently).
   final Map<String, _StreamingDownloadHandle> _inFlightByPath = {};
 
+  final bool Function()? preferHigh;
+  bool _prefetchedHigh = false;
+  bool get _high => preferHigh?.call() ?? false;
+
   EmeTrackAudioSource({
+    this.preferHigh,
     required this.accessToken,
     this.clientToken,
     this.setupTimeout,
@@ -203,8 +208,9 @@ class EmeTrackAudioSource
     }
   }
 
-  static PlaybackFile? _select(TrackPlaybackMedia media) =>
-      useFairPlay ? media.selectCbcsForFairPlay() : media.selectForFree();
+  PlaybackFile? _select(TrackPlaybackMedia media) => useFairPlay
+      ? media.selectCbcsForFairPlay(preferHigh: _high)
+      : media.selectForFree(preferHigh: _high);
 
   static bool _isComplete(File audio) =>
       audio.existsSync() &&
@@ -258,9 +264,11 @@ class EmeTrackAudioSource
       );
     }
     final key =
-        '${_dir.path}:eme:${episode ? 'episode' : 'track'}:${id.toBase62()}:${episode && streaming}';
+        '${_dir.path}:eme:$_high:${episode ? 'episode' : 'track'}:${id.toBase62()}:${episode && streaming}';
     final prepared = _prefetchedAudio;
-    if (!episode && prepared?.trackId == id.toBase62()) {
+    if (!episode &&
+        _prefetchedHigh == _high &&
+        prepared?.trackId == id.toBase62()) {
       final download = StreamingDownloads.of(prepared!.path);
       if (p.equals(p.dirname(prepared.path), _dir.path) &&
           prepared.file.existsSync() &&
@@ -653,9 +661,11 @@ class EmeTrackAudioSource
       return;
     }
     final generation = ++_prefetchGeneration;
+    final high = _high;
     try {
       final audio = await open(trackIdOrUri);
       if (!_disposed && generation == _prefetchGeneration) {
+        _prefetchedHigh = high;
         _prefetchedAudio = audio;
       }
       await audio.downloadComplete;

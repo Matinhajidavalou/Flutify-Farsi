@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
 
 import '../../core/rust_core.dart';
 import '../../src/rust/api/protocol.dart' as rust;
@@ -14,8 +15,18 @@ import 'rust_route.dart';
 ///
 /// [freshConnection] never reuses an open connection, for checks that must
 /// see the current network exit.
-http.Client appHttpClient({bool freshConnection = false}) =>
-    Http2Client(http.Client(), freshConnection: freshConnection);
+/// A supplied [proxy] also applies to the fallback so a failed route
+/// comparison cannot silently retry over the active connection.
+http.Client appHttpClient({
+  bool freshConnection = false,
+  NetworkProxy? proxy,
+}) => Http2Client(
+  proxy == null
+      ? http.Client()
+      : IOClient(ProxyHttpOverrides(proxy).createHttpClient(null)),
+  proxy: proxy,
+  freshConnection: freshConnection,
+);
 
 /// Sends HTTPS requests through the Rust client, which negotiates HTTP/2 (one
 /// multiplexed connection per host) and falls back to HTTP/1.1 where the

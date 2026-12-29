@@ -7,11 +7,13 @@ import '../../../../l10n/l10n.dart';
 import '../../../../models/app_preferences.dart';
 import '../../../../models/proxy_mode.dart';
 import '../../../../providers/preferences_provider.dart';
+import '../../../../services/network/network_options.dart';
 import '../../../../services/network/network_proxy.dart';
 import '../../../../services/network/proxy_probe.dart';
 import '../../../../services/storage/preferences_store.dart';
 import '../../../widgets/flutify_progress.dart';
 import '../widgets/gateway_settings.dart';
+import '../widgets/network_controls.dart';
 import '../widgets/proxy_auth_fields.dart';
 import '../widgets/proxy_server_fields.dart';
 import '../widgets/settings_menu_field.dart';
@@ -40,6 +42,7 @@ enum _ProbeState { idle, running, ok, failed }
 class _NetworkSectionState extends State<NetworkSection> {
   NetworkProxy? _proxy;
   PreferencesStore? _storage;
+  NetworkOptions? _options;
   late final PreferencesProvider _prefs;
   _ProbeState _probe = _ProbeState.idle;
   String _probeDetail = '';
@@ -54,6 +57,7 @@ class _NetworkSectionState extends State<NetworkSection> {
     _proxy = Provider.of<NetworkProxy?>(context, listen: false);
     _storage = Provider.of<PreferencesStore?>(context, listen: false);
     _prefs = context.read<PreferencesProvider>();
+    _options = context.read<NetworkOptions?>();
     if (context.read<PreferencesProvider>().prefs.proxyMode ==
         ProxyMode.system) {
       _refreshSystem();
@@ -69,6 +73,7 @@ class _NetworkSectionState extends State<NetworkSection> {
   void _update(AppPreferences next) {
     final provider = context.read<PreferencesProvider>();
     provider.update(next);
+    _options?.invalidate();
     setState(() {
       _probe = _ProbeState.idle;
       _probeToken++;
@@ -100,6 +105,7 @@ class _NetworkSectionState extends State<NetworkSection> {
     final proxy = _proxy;
     if (proxy != null) unawaited(_reapply(proxy, provider.prefs));
     if (!mounted) return;
+    _options?.invalidate();
     setState(() {
       _probe = _ProbeState.idle;
       _probeToken++;
@@ -134,6 +140,13 @@ class _NetworkSectionState extends State<NetworkSection> {
       await _reapply(proxy, context.read<PreferencesProvider>().prefs);
     }
     try {
+      if (_options case final options?) {
+        await options.testCurrent();
+        if (mounted && token == _probeToken) {
+          setState(() => _probe = _ProbeState.idle);
+        }
+        return;
+      }
       final elapsed = await ProxyProbe.run();
       if (!mounted || token != _probeToken) return;
       setState(() {
@@ -196,6 +209,7 @@ class _NetworkSectionState extends State<NetworkSection> {
       children: [
         GatewaySettings(
           onChanged: () {
+            _options?.invalidate();
             setState(() {
               _probe = _ProbeState.idle;
               _probeToken++;
@@ -231,6 +245,7 @@ class _NetworkSectionState extends State<NetworkSection> {
           SettingsTile(
             title: l10n.settingsProxyServer,
             below: ProxyServerFields(
+              key: ValueKey((host, port)),
               host: host,
               port: port,
               onApply: (h, p) =>
@@ -279,6 +294,7 @@ class _NetworkSectionState extends State<NetworkSection> {
             },
             onTap: _probe == _ProbeState.running ? null : _runProbe,
           ),
+        if (_options != null) const NetworkControls(),
       ],
     );
   }

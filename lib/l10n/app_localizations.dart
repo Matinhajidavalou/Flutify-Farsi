@@ -6504,6 +6504,156 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'接着播放「{track}」'**
   String ohosContinued(String track);
+
+  /// No description provided for @networkStatus.
+  ///
+  /// In zh, this message translates to:
+  /// **'网络状态'**
+  String get networkStatus;
+
+  /// No description provided for @networkOffline.
+  ///
+  /// In zh, this message translates to:
+  /// **'网络未连接，请检查无线网或移动数据'**
+  String get networkOffline;
+
+  /// No description provided for @networkUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'网络类型未知'**
+  String get networkUnknown;
+
+  /// No description provided for @networkOther.
+  ///
+  /// In zh, this message translates to:
+  /// **'其他连接'**
+  String get networkOther;
+
+  /// No description provided for @networkMobile.
+  ///
+  /// In zh, this message translates to:
+  /// **'移动数据'**
+  String get networkMobile;
+
+  /// No description provided for @networkWifi.
+  ///
+  /// In zh, this message translates to:
+  /// **'Wi-Fi'**
+  String get networkWifi;
+
+  /// No description provided for @networkAuto.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动测试连接'**
+  String get networkAuto;
+
+  /// No description provided for @networkAutoHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'启动和网络切换时测量 Spotify 响应时间'**
+  String get networkAutoHint;
+
+  /// No description provided for @networkTimeout.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接超时，请检查代理或更换网络'**
+  String get networkTimeout;
+
+  /// No description provided for @networkCertificate.
+  ///
+  /// In zh, this message translates to:
+  /// **'证书无效，请检查时间和网络'**
+  String get networkCertificate;
+
+  /// No description provided for @networkAuthentication.
+  ///
+  /// In zh, this message translates to:
+  /// **'请检查代理用户名和密码'**
+  String get networkAuthentication;
+
+  /// No description provided for @networkUnreachable.
+  ///
+  /// In zh, this message translates to:
+  /// **'请检查 DNS、代理地址和端口'**
+  String get networkUnreachable;
+
+  /// No description provided for @networkService.
+  ///
+  /// In zh, this message translates to:
+  /// **'Spotify 暂不可用，请稍后重试'**
+  String get networkService;
+
+  /// No description provided for @networkSaver.
+  ///
+  /// In zh, this message translates to:
+  /// **'节省流量'**
+  String get networkSaver;
+
+  /// No description provided for @networkSaverHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'网页音质最低，关闭下一首预载、Canvas 和艺人视频'**
+  String get networkSaverHint;
+
+  /// No description provided for @networkQuality.
+  ///
+  /// In zh, this message translates to:
+  /// **'后续歌曲的网页音质'**
+  String get networkQuality;
+
+  /// No description provided for @networkLow.
+  ///
+  /// In zh, this message translates to:
+  /// **'省流'**
+  String get networkLow;
+
+  /// No description provided for @networkHigh.
+  ///
+  /// In zh, this message translates to:
+  /// **'最高可用'**
+  String get networkHigh;
+
+  /// No description provided for @networkProfiles.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存的 HTTP 代理'**
+  String get networkProfiles;
+
+  /// No description provided for @networkHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'最多保存 8 个无需认证的可信代理，按 Spotify 响应时间比较'**
+  String get networkHint;
+
+  /// No description provided for @networkBlocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'切换前请关闭网关和自动切换，并清空代理凭据'**
+  String get networkBlocked;
+
+  /// No description provided for @networkBest.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试并使用最快的代理'**
+  String get networkBest;
+
+  /// No description provided for @networkInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'地址无效或重复'**
+  String get networkInvalid;
+
+  /// No description provided for @networkFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'无响应'**
+  String get networkFailed;
+
+  /// No description provided for @networkUse.
+  ///
+  /// In zh, this message translates to:
+  /// **'启动和切换网络时选用最快的已保存代理'**
+  String get networkUse;
 }
 
 class _AppLocalizationsDelegate

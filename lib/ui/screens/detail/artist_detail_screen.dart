@@ -22,6 +22,7 @@ import '../../../providers/library_provider.dart';
 import '../../../providers/preferences_provider.dart';
 import '../../../providers/spotify_provider.dart';
 import '../../../services/apple_music/apple_music_artist_service.dart';
+import '../../../services/network/network_options.dart';
 import '../../../services/spotify_api_service.dart';
 import '../../../theme/artist_artwork_scheme.dart';
 import '../../../theme/flutify_tokens.dart';
@@ -160,9 +161,14 @@ class _ArtistDetailScreenState extends State<ArtistDetailScreen> {
     final isFollowing = context.select<LibraryProvider, bool>(
       (l) => l.isFollowing(artist.id),
     );
-    final appleEnabled = context.select<PreferencesProvider?, bool>(
-      (p) => p?.prefs.appleMusicArtistMedia ?? true,
+    final saver = context.select<NetworkOptions?, bool>(
+      (n) => n?.saver ?? false,
     );
+    final appleEnabled =
+        !saver &&
+        context.select<PreferencesProvider?, bool>(
+          (p) => p?.prefs.appleMusicArtistMedia ?? true,
+        );
     final increaseContrast = context.select<AppearanceProvider?, bool>(
       (p) => p?.settings.increaseContrast ?? false,
     );

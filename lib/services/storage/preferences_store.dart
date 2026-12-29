@@ -19,6 +19,10 @@ class PreferencesStore {
 
   PreferencesStore(this._prefs);
 
+  String get networkOptionsJson => _prefs.getString('network_options') ?? '{}';
+  Future<bool> setNetworkOptionsJson(String value) =>
+      _prefs.setString('network_options', value);
+
   String get proxyPassword => _prefs.getString(_keyProxyPassword) ?? '';
   Future<bool> setProxyPassword(String value) =>
       _prefs.setString(_keyProxyPassword, value);

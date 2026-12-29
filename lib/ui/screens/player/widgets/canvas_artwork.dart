@@ -6,6 +6,7 @@ import '../../../../providers/connect_provider.dart';
 import '../../../../providers/playback_provider.dart';
 import '../../../../providers/preferences_provider.dart';
 import '../../../../services/canvas/canvas_service.dart';
+import '../../../../services/network/network_options.dart';
 import '../../../../services/spotify_api_service.dart';
 import '../../../../theme/md3e_shapes.dart';
 import '../../../widgets/cover_image.dart';
@@ -82,9 +83,14 @@ class _CanvasArtworkState extends State<CanvasArtwork>
 
   @override
   Widget build(BuildContext context) {
-    final enabled = context.select<PreferencesProvider?, bool>(
-      (p) => p?.prefs.canvasEnabled ?? true,
+    final saver = context.select<NetworkOptions?, bool>(
+      (n) => n?.saver ?? false,
     );
+    final enabled =
+        !saver &&
+        context.select<PreferencesProvider?, bool>(
+          (p) => p?.prefs.canvasEnabled ?? true,
+        );
     final playing = widget.remote
         ? context.select<ConnectProvider?, bool>(
             (p) => p?.player.isAudible ?? false,

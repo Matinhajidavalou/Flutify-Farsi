@@ -46,6 +46,23 @@ void main() {
 
   tearDown(() => playback.dispose());
 
+  test(
+    'data saver suppresses next-track prefetch but allows playback',
+    () async {
+      final source = FakeTrackAudioSource();
+      final player = PlaybackProvider(
+        FakeAudioPlayerService(),
+        StorageService.ephemeral().playback,
+        audioLoader: source,
+        allowPrefetch: () => false,
+      );
+      addTearDown(player.dispose);
+      await player.playTrack(a, contextQueue: [a, b], context: ctx);
+      expect(source.loaded, [a.id]);
+      expect(source.prefetched, isEmpty);
+    },
+  );
+
   test('position updates do not trigger ChangeNotifier rebuilds', () {
     var notifications = 0;
     var positionUpdates = 0;

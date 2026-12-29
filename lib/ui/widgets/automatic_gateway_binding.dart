@@ -4,7 +4,9 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
+import '../../providers/preferences_provider.dart';
 import '../../services/network/http2_client.dart';
+import '../../services/network/network_options.dart';
 import '../../services/network/network_proxy.dart';
 import '../../services/playback/playback_region_gate.dart';
 
@@ -29,6 +31,8 @@ class AutomaticGatewayBinding extends StatefulWidget {
 class _AutomaticGatewayBindingState extends State<AutomaticGatewayBinding>
     with WidgetsBindingObserver {
   NetworkProxy? _proxy;
+  NetworkOptions? _options;
+  int _networkRevision = 0;
   Timer? _timer;
   Timer? _debounce;
   Timer? _proxyWatcher;
@@ -53,6 +57,7 @@ class _AutomaticGatewayBindingState extends State<AutomaticGatewayBinding>
   @override
   void initState() {
     super.initState();
+    _options = context.read<NetworkOptions?>();
     _proxy = context.read<NetworkProxy?>();
     if (_proxy == null) return;
     WidgetsBinding.instance.addObserver(this);
@@ -85,11 +90,25 @@ class _AutomaticGatewayBindingState extends State<AutomaticGatewayBinding>
     // onListen handler; on systems without NetworkManager (e.g. headless CI) it
     // rethrows outside the stream's onError callback into PlatformDispatcher.
     runZonedGuarded(() {
-      _network = Connectivity().onConnectivityChanged.listen((_) {
+      final connectivity = Connectivity();
+      if (_options != null) {
+        unawaited(
+          connectivity
+              .checkConnectivity()
+              .then((types) {
+                if (mounted && _networkRevision == 0) _updateNetwork(types);
+              })
+              .catchError((Object _) {}),
+        );
+      }
+      _network = connectivity.onConnectivityChanged.listen((types) {
+        _networkRevision++;
+        _options?.invalidate();
         // Connections made through the previous network are dead
         Http2Client.resetConnections();
         _debounce?.cancel();
         _debounce = Timer(const Duration(seconds: 1), () {
+          _updateNetwork(types);
           unawaited(_proxy?.refreshGatewayCountry(networkChanged: true));
           // A new network egress means the region should be checked again:
           // detect it on the next playback start (not proactively here, so
@@ -99,6 +118,21 @@ class _AutomaticGatewayBindingState extends State<AutomaticGatewayBinding>
         });
       }, onError: (Object _) {});
     }, (Object _, StackTrace _) {});
+  }
+
+  void _updateNetwork(List<ConnectivityResult> types) {
+    final options = _options;
+    if (options == null) return;
+    final provider = context.read<PreferencesProvider>();
+    unawaited(
+      options.networkChanged(
+        types,
+        current: () => provider.prefs,
+        apply: (next) {
+          if (mounted) provider.update(next);
+        },
+      ),
+    );
   }
 
   void _refresh() => unawaited(_proxy?.refreshGatewayCountry());
