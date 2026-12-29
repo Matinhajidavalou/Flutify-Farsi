@@ -7,8 +7,8 @@ import 'app_localizations.dart';
 /// App language configuration (used by MaterialApp).
 ///
 /// Rules:
-/// * Simplified Chinese by default; Traditional Chinese, English, Japanese, Persian or
-///   follow system are available ([localeFor]).
+/// * Fresh installs start in Persian. Users can select another fixed
+///   language or follow the system ([localeFor]).
 ///   Following the system recognizes Chinese scripts and regions; unsupported
 ///   languages fall back to Simplified Chinese.
 /// * Global*Localizations make system widgets (date picker, text selection

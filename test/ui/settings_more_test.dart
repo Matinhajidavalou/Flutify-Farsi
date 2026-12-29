@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutify_app/bootstrap/app_bootstrap.dart';
 import 'package:flutify_app/core/constants/app_info.dart';
 import 'package:flutify_app/core/utils/artwork_palette.dart';
 import 'package:flutify_app/core/utils/byte_size.dart';
@@ -173,6 +174,24 @@ void main() {
             .first,
       )
       .index!;
+
+  testWidgets('fresh installation opens in Persian and keeps later choices', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      seed: (storage) => initializeFirstRunLanguage(storage.preferences),
+    );
+    final shell = tester.element(find.byType(TabNavigator).first);
+    expect(Localizations.localeOf(shell).languageCode, 'fa');
+    expect(Directionality.of(shell), TextDirection.rtl);
+    expect(savedPrefs(), const AppPreferences(language: AppLanguage.fa));
+    await openSettings(tester, SettingsCategory.appearance);
+    expect(find.text('زبان برنامه'), findsOneWidget);
+    await selectLanguage(tester, 'English');
+    await initializeFirstRunLanguage(storage.preferences);
+    expect(savedPrefs().language, AppLanguage.en);
+  });
 
   testWidgets('language switches the UI locale and persists', (tester) async {
     await pumpApp(tester);

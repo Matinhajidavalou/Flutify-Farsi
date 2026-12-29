@@ -75,6 +75,15 @@ import '../services/widget/widget_bridge.dart';
 import '../ui/shell/desktop/desktop_window.dart';
 import '../ui/widgets/hyper_icons.dart';
 
+/// Use Persian on a fresh install without modifying existing preferences or
+/// the upstream defaults used for legacy data and mock runs.
+Future<void> initializeFirstRunLanguage(PreferencesStore preferences) async {
+  if (preferences.preferencesJson.isNotEmpty) return;
+  await preferences.setPreferencesJson(
+    const AppPreferences(language: AppLanguage.fa).encode(),
+  );
+}
+
 bool _savedHyperMaterial(PreferencesStore preferences) {
   try {
     final json = jsonDecode(preferences.appearanceJson);
@@ -202,6 +211,7 @@ Future<Widget> initializeFlutifyApp(
 
   reportStage('Loading settings');
   final storageService = await StorageService.init();
+  await initializeFirstRunLanguage(storageService.preferences);
   // Soft-light glass icons must be in place before the first frame, otherwise
   // Material icons flash briefly at startup
   if (_savedHyperMaterial(storageService.preferences)) {
