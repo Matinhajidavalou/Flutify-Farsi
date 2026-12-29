@@ -379,7 +379,7 @@ class _BlockView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = TextStyle(
-      fontFamily: MD3ETypography.fontFamily,
+      fontFamily: MD3ETypography.displayFamily(context),
       fontWeight: switch (settings.weight) {
         SuperScreenWeight.regular => FontWeight.w500,
         SuperScreenWeight.bold => FontWeight.w700,
@@ -513,7 +513,7 @@ class _InfoBar extends StatelessWidget {
     final track = state.track;
     final art = state.art;
     final style = TextStyle(
-      fontFamily: MD3ETypography.fontFamily,
+      fontFamily: MD3ETypography.displayFamily(context),
       color: color.withValues(alpha: 0.85),
       fontSize: height * 0.36,
       fontWeight: FontWeight.w600,

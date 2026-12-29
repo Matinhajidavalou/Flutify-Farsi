@@ -132,6 +132,24 @@ flutter:
   # MiSans (Xiaomi, free for commercial use): full CJK glyph TTFs; only the 4 weights actually used are bundled.
   # w800 / w900 have no files of their own and fall back to Bold per the CSS weight matching rules.
   fonts:
+    - family: Ravi
+      fonts:
+        - asset: assets/fonts/Ravi/Ravi-Thin.ttf
+          weight: 200
+        - asset: assets/fonts/Ravi/Ravi-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Ravi/Ravi-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Ravi/Ravi-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Ravi/Ravi-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Ravi/Ravi-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Ravi/Ravi-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/Ravi/Ravi-Black.ttf
+          weight: 900
     # For soft glass: weights are capped at Demibold (miuix builds hierarchy with size, not boldness).
     # The engine only reads the weight stored in the font file, not the weight written here: listing the same file as 800 only triggers synthetic bold.
     # So DemiboldCap is a copy of Demibold with its OS/2 weight class set to 900; everything above w700 lands on it, and the glyphs are still MiSans.

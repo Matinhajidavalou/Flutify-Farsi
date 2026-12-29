@@ -272,8 +272,8 @@ class _LyricsParticlesPreviewState extends State<LyricsParticlesPreview>
                         Opacity(opacity: opacity, child: child),
                     child: SuperLineText(
                       _text,
-                      style: const TextStyle(
-                        fontFamily: MD3ETypography.fontFamily,
+                      style: TextStyle(
+                        fontFamily: MD3ETypography.displayFamily(context),
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
                         height: 1.25,

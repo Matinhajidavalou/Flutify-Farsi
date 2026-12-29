@@ -760,7 +760,10 @@ class PlayerMenuTheme extends StatelessWidget {
     final appearance = context.watch<AppearanceProvider?>();
     if (appearance == null) return child;
     return Theme(
-      data: appearance.theme(AppearanceProvider.brightnessOf(context)),
+      data: appearance.theme(
+        AppearanceProvider.brightnessOf(context),
+        persian: Localizations.maybeLocaleOf(context)?.languageCode == 'fa',
+      ),
       child: MenuFollowsThemeScope(child: child),
     );
   }

@@ -58,7 +58,9 @@ class SuperScreenMirrorApp extends StatelessWidget {
       localizationsDelegates: AppLocale.delegates,
       theme: ThemeData(
         brightness: Brightness.dark,
-        fontFamily: MD3ETypography.fontFamily,
+        fontFamily: _localeOf(state.locale)?.languageCode == 'fa'
+            ? MD3ETypography.persianFamily
+            : MD3ETypography.fontFamily,
       ),
       home: _Mirror(state: state, onCommand: onCommand),
     ),

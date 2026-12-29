@@ -132,36 +132,43 @@ class _FlutifyMaterialAppState extends State<FlutifyMaterialApp> {
         }
         final media = MediaQuery.of(context);
         final content = WindowFrame(child: HyperGlassWarmup(child: child!));
-        return M3ETheme(
-          data: m3eThemeFrom(Theme.of(context)),
-          child: DebugTogglesBinding(
-            builder: (context, motionOff) {
-              return MediaQuery(
-                data: media.copyWith(
-                  textScaler: AppTextScaler(
-                    media.textScaler,
-                    settings.fontScale,
+        final base = Theme.of(context);
+        final theme = Localizations.localeOf(context).languageCode == 'fa'
+            ? appearance.theme(base.brightness, persian: true)
+            : base;
+        return Theme(
+          data: theme,
+          child: M3ETheme(
+            data: m3eThemeFrom(theme),
+            child: DebugTogglesBinding(
+              builder: (context, motionOff) {
+                return MediaQuery(
+                  data: media.copyWith(
+                    textScaler: AppTextScaler(
+                      media.textScaler,
+                      settings.fontScale,
+                    ),
+                    disableAnimations:
+                        media.disableAnimations ||
+                        settings.reduceMotion ||
+                        motionOff,
                   ),
-                  disableAnimations:
-                      media.disableAnimations ||
-                      settings.reduceMotion ||
-                      motionOff,
-                ),
-                child: AnnotatedRegion<SystemUiOverlayStyle>(
-                  value: systemBarsStyle(Theme.of(context).brightness),
-                  child: ExcludeSemantics(
-                    excluding: _excludeWindowsSemantics,
-                    child: Listener(
-                      behavior: HitTestBehavior.translucent,
-                      onPointerDown: _onMouseNavigation,
-                      child: MacMenuBar(
-                        child: TaskbarLyricsBinding(
-                          child: LyricBridgeBinding(
-                            child: SuperScreenBinding(
-                              child: PlatformFeaturesBinding(
-                                child:
-                                    widget.automation?.wrapContent(content) ??
-                                    content,
+                  child: AnnotatedRegion<SystemUiOverlayStyle>(
+                    value: systemBarsStyle(Theme.of(context).brightness),
+                    child: ExcludeSemantics(
+                      excluding: _excludeWindowsSemantics,
+                      child: Listener(
+                        behavior: HitTestBehavior.translucent,
+                        onPointerDown: _onMouseNavigation,
+                        child: MacMenuBar(
+                          child: TaskbarLyricsBinding(
+                            child: LyricBridgeBinding(
+                              child: SuperScreenBinding(
+                                child: PlatformFeaturesBinding(
+                                  child:
+                                      widget.automation?.wrapContent(content) ??
+                                      content,
+                                ),
                               ),
                             ),
                           ),
@@ -169,9 +176,9 @@ class _FlutifyMaterialAppState extends State<FlutifyMaterialApp> {
                       ),
                     ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         );
       },

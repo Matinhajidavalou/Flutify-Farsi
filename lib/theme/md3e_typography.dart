@@ -21,6 +21,12 @@ class MD3ETypography {
 
   /// App-wide font family name, matching `family: MiSans` in pubspec.yaml.
   static const String fontFamily = 'MiSans';
+  static const String persianFamily = 'Ravi';
+
+  static String displayFamily(BuildContext context) =>
+      Localizations.maybeLocaleOf(context)?.languageCode == 'fa'
+      ? persianFamily
+      : fontFamily;
 
   /// Soft glass font family: also MiSans, with weights capped at Demibold
   /// (see pubspec.yaml).
@@ -42,9 +48,10 @@ class MD3ETypography {
     ]) {
       return s?.copyWith(
         fontFamily: family,
+        fontFamilyFallback: family == persianFamily ? const [fontFamily] : null,
         fontWeight: weight,
         height: height,
-        letterSpacing: spacing,
+        letterSpacing: family == persianFamily ? 0 : spacing,
         leadingDistribution: TextLeadingDistribution.even,
       );
     }

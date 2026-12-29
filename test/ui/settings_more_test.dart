@@ -185,6 +185,7 @@ void main() {
     final shell = tester.element(find.byType(TabNavigator).first);
     expect(Localizations.localeOf(shell).languageCode, 'fa');
     expect(Directionality.of(shell), TextDirection.rtl);
+    expect(Theme.of(shell).textTheme.bodyLarge?.fontFamily, 'Ravi');
     expect(savedPrefs(), const AppPreferences(language: AppLanguage.fa));
     await openSettings(tester, SettingsCategory.appearance);
     expect(find.text('زبان برنامه'), findsOneWidget);
@@ -211,11 +212,13 @@ void main() {
     await selectLanguage(tester, 'فارسی');
     expect(Localizations.localeOf(context).languageCode, 'fa');
     expect(Directionality.of(context), TextDirection.rtl);
+    expect(Theme.of(context).textTheme.titleLarge?.fontFamily, 'Ravi');
     expect(find.text('زبان برنامه'), findsOneWidget);
     expect(savedPrefs().language, AppLanguage.fa);
 
     await selectLanguage(tester, '简体中文');
     expect(Directionality.of(context), TextDirection.ltr);
+    expect(Theme.of(context).textTheme.titleLarge?.fontFamily, isNot('Ravi'));
     expect(find.text('语言'), findsWidgets);
     expect(savedPrefs().language, AppLanguage.zh);
   });

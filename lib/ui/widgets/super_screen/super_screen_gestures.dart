@@ -316,7 +316,7 @@ class _SuperScreenGesturesState extends State<SuperScreenGestures> {
                       child: Text(
                         text,
                         style: TextStyle(
-                          fontFamily: MD3ETypography.fontFamily,
+                          fontFamily: MD3ETypography.displayFamily(context),
                           fontSize: widget.rear ? 9 : 12,
                           height: 1.4,
                           color: Colors.white70,

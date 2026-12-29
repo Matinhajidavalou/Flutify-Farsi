@@ -31,7 +31,10 @@ class MD3ETheme {
 
   /// Recently used themes; dragging a slider in Settings generates them
   /// continuously, so the count is capped to avoid unbounded growth.
-  static final Map<(Brightness, AppearanceSettings, Color, bool), ThemeData>
+  static final Map<
+    (Brightness, AppearanceSettings, Color, bool, bool),
+    ThemeData
+  >
   _cache = {};
 
   /// Builds a theme from the appearance settings. [accent] is the accent
@@ -40,13 +43,15 @@ class MD3ETheme {
   static ThemeData build(
     Brightness brightness,
     AppearanceSettings settings,
-    Color accent,
-  ) {
+    Color accent, {
+    bool persian = false,
+  }) {
     final key = (
       brightness,
       settings,
       accent,
       FlutifyPlatform.supportsImmersiveGlass,
+      persian,
     );
     final hit = _cache[key];
     if (hit != null) return hit;
@@ -63,7 +68,11 @@ class MD3ETheme {
       scheme,
       FlutifyTokens.from(settings, accent),
       settings.reduceMotion,
-      hyper ? MD3ETypography.hyperFontFamily : MD3ETypography.fontFamily,
+      persian
+          ? MD3ETypography.persianFamily
+          : hyper
+          ? MD3ETypography.hyperFontFamily
+          : MD3ETypography.fontFamily,
     );
     return _cache[key] = hyper
         ? _hyperTheme(theme, settings.reduceMotion)
