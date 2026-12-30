@@ -49,6 +49,14 @@ class LiquidArtworkPainter extends CustomPainter {
   static final List<_BakedArtwork> _cache = [];
   static const int _maxCacheEntries = 2;
 
+  /// Only the derived images belong to this cache.
+  static void clearCache() {
+    for (final entry in _cache) {
+      entry.dispose();
+    }
+    _cache.clear();
+  }
+
   /// Phase = seconds flowed so far (not wrapped; the painter converts it into
   /// angles per period).
   final ValueListenable<double> phase;

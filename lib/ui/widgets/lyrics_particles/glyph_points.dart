@@ -76,9 +76,8 @@ class GlyphPoints {
     return null;
   }
 
-  /// Forgets everything, including work a finished test has left hanging.
-  @visibleForTesting
-  static void debugReset() {
+  /// Invalidate in-flight samples so they cannot refill the cache.
+  static void clearCache() {
     _session++;
     _running = false;
     _pausedUntil = null;
@@ -133,10 +132,18 @@ class GlyphPoints {
     painter.paint(ui.Canvas(recorder), const Offset(margin + .0, margin + .0));
     painter.dispose();
     final picture = recorder.endRecording();
-    final image = await picture.toImage(width, height);
-    picture.dispose();
-    final data = await image.toByteData();
-    image.dispose();
+    final ui.Image image;
+    try {
+      image = await picture.toImage(width, height);
+    } finally {
+      picture.dispose();
+    }
+    final ByteData? data;
+    try {
+      data = await image.toByteData();
+    } finally {
+      image.dispose();
+    }
     if (data == null) throw StateError('no pixels');
     final alpha = Uint8List(width * height);
     for (var i = 0; i < alpha.length; i++) {

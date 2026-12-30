@@ -9,6 +9,7 @@ import 'package:flutify_app/theme/flutify_tokens.dart';
 import 'package:flutify_app/ui/screens/player/lyrics/apple_music_motion.dart';
 import 'package:flutify_app/ui/screens/player/lyrics/karaoke_line_view.dart';
 import 'package:flutify_app/ui/screens/settings/widgets/lyrics_particles_tile.dart';
+import 'package:flutify_app/ui/visual_cache_policy.dart';
 import 'package:flutify_app/ui/widgets/lyrics_particles/glyph_points.dart';
 import 'package:flutify_app/ui/widgets/lyrics_particles/particle_pace.dart';
 import 'package:flutify_app/ui/widgets/lyrics_particles/particle_painter.dart';
@@ -23,7 +24,7 @@ void main() {
   const style = TextStyle(fontSize: 40, color: Colors.white);
   const full = LyricsParticles(density: LyricsParticles.maxDensity);
 
-  setUp(GlyphPoints.debugReset);
+  setUp(GlyphPoints.clearCache);
 
   /// Lets the glyphs be sampled, which happens outside the test's fake time.
   Future<void> settle(WidgetTester tester) async {
@@ -35,6 +36,27 @@ void main() {
     }
     await tester.pump();
   }
+
+  testWidgets(
+    'pausing discards queued and cached glyphs and allows resampling',
+    (tester) async {
+      final policy = VisualCachePolicy(ImageCache(), mobile: true);
+      expect(GlyphPoints.of('word', style), isNull);
+      await settle(tester);
+      final first = GlyphPoints.of('word', style);
+      expect(first, isNotNull);
+      final revision = GlyphPoints.revision.value;
+      expect(GlyphPoints.of('pending', style), isNull);
+      policy.didChangeAppLifecycleState(AppLifecycleState.paused);
+      await tester.pump();
+      expect(GlyphPoints.revision.value, revision);
+      policy.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      expect(GlyphPoints.of('word', style), isNull);
+      await settle(tester);
+      expect(GlyphPoints.revision.value, revision + 1);
+      expect(GlyphPoints.of('word', style), isNotNull);
+    },
+  );
 
   test('settings from before the slider are carried over', () {
     expect(LyricsParticles.fromJson('off').visible, isFalse);

@@ -1,10 +1,12 @@
 import 'dart:ui' as ui;
 
 import 'package:flutify_app/services/audio/audio_rhythm.dart';
+import 'package:flutify_app/ui/visual_cache_policy.dart';
 import 'package:flutify_app/ui/widgets/liquid_artwork_painter.dart';
 import 'package:flutify_app/ui/widgets/rhythm_palette.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -40,6 +42,34 @@ void main() {
     }
     return opaque;
   }
+
+  test('mobile trims on pause and restores only on resume', () {
+    final cache = ImageCache();
+    final policy = VisualCachePolicy(cache, mobile: true);
+    expect(cache.maximumSizeBytes, 48 << 20);
+    policy.didChangeAppLifecycleState(ui.AppLifecycleState.paused);
+    policy.didChangeAppLifecycleState(ui.AppLifecycleState.inactive);
+    expect(cache.maximumSizeBytes, 16 << 20);
+    policy.didChangeAppLifecycleState(ui.AppLifecycleState.resumed);
+    expect(cache.maximumSizeBytes, 48 << 20);
+  });
+
+  test(
+    'memory pressure drops blurred images without disposing the source',
+    () async {
+      final cache = ImageCache();
+      final policy = VisualCachePolicy(cache, mobile: false);
+      policy.didChangeAppLifecycleState(ui.AppLifecycleState.paused);
+      expect(cache.maximumSizeBytes, 64 << 20);
+      const size = Size(128, 128);
+      await paintedPixels(size, art: image);
+      final before = LiquidArtworkPainter.debugRasterizeCount;
+      policy.didHaveMemoryPressure();
+      policy.didHaveMemoryPressure();
+      expect(await paintedPixels(size, art: image), greaterThan(0));
+      expect(LiquidArtworkPainter.debugRasterizeCount, before + 1);
+    },
+  );
 
   test('paints blurred artwork across wide and tall layouts', () async {
     for (final size in const [Size(1600, 900), Size(390, 844)]) {
