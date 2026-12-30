@@ -25,7 +25,7 @@
 - **[نسخهٔ عمومی (Universal)](https://github.com/Matinhajidavalou/Flutify-Farsi/releases/download/fa-1.0.5/Flutify-Farsi-1.0.5-universal.apk)** · حدود ۱۶۵ مگابایت. اگر معماری گوشی را نمی‌دانید یا نسخهٔ سبک‌تر نصب نمی‌شود، این فایل را انتخاب کنید.
 - **[نسخهٔ ARM64](https://github.com/Matinhajidavalou/Flutify-Farsi/releases/download/fa-1.0.5/Flutify-Farsi-1.0.5-arm64.apk)** · حدود ۷۷ مگابایت. برای دستگاه‌هایی که از معماری <code dir="ltr">arm64-v8a</code> پشتیبانی می‌کنند. امکانات هر دو نسخه یکسان است.
 
-برای به‌روزرسانی نسخهٔ فارسی، فعلاً از [صفحهٔ انتشار همین مخزن](https://github.com/Matinhajidavalou/Flutify-Farsi/releases) استفاده کنید. به‌روزرسان داخلی هنوز مخزن اصلی را بررسی می‌کند.
+برای به‌روزرسانی نسخهٔ فارسی، فعلاً از [صفحهٔ انتشار همین مخزن](https://github.com/Matinhajidavalou/Flutify-Farsi/releases) استفاده کنید.
 
 ## چه چیزهایی تغییر کرده؟
 
