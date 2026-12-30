@@ -124,6 +124,9 @@ flutter:
 
   # HLS.js engine for the EME player (used by the hidden WebView2 page for full-track Widevine playback)
   assets:
+    - assets/brand/farsi/mark.png
+    - assets/brand/farsi/on_dark.png
+    - assets/brand/farsi/on_light.png
     - assets/fonts/HyperMaterialIcons.otf
     - assets/js/hls.min.js
     - assets/tray/tray.ico

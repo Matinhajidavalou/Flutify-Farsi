@@ -6,6 +6,7 @@ import '../../../../l10n/l10n.dart';
 import '../../../../providers/auth_provider.dart';
 import '../../../widgets/app_button.dart';
 import 'auth_error_banner.dart';
+import 'flutify_mark.dart';
 import 'login_hero.dart';
 
 /// Initial state of the sign-in page: hero + title + three reassurance notes
@@ -33,7 +34,10 @@ class LoginIntroView extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Center(child: LoginHero()),
+        if (Localizations.localeOf(context).languageCode == 'fa')
+          const Center(child: FlutifyWordmark())
+        else
+          const Center(child: LoginHero()),
         const SizedBox(height: 36),
         Text(
           context.l10n.loginTitle,

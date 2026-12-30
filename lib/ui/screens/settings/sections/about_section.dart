@@ -16,6 +16,7 @@ import '../../../widgets/app_button.dart';
 import '../../../widgets/app_modal.dart';
 import '../../../widgets/flutify_dialog.dart';
 import '../../../widgets/toast/app_toast.dart';
+import '../../auth/widgets/flutify_mark.dart';
 import '../widgets/settings_section.dart';
 
 /// About: version, categorized diagnostic logs, Android user-accessible log
@@ -117,6 +118,7 @@ class _AboutSectionState extends State<AboutSection>
           onTap: () => showLicensePage(
             context: context,
             applicationName: AppInfo.name,
+            applicationIcon: const FlutifyMark(size: 56, glow: false),
             applicationVersion: AppInfo.releaseTag,
           ),
         ),
