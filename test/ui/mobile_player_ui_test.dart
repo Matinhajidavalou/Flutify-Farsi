@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutify_app/bootstrap/app_bootstrap.dart';
 import 'package:flutify_app/core/utils/artwork_palette.dart';
 import 'package:flutify_app/main.dart';
 import 'package:flutify_app/models/album.dart';
@@ -52,6 +53,7 @@ void main() {
   Future<PlaybackProvider> pumpPlaying(
     WidgetTester tester, {
     Size size = const Size(390, 844),
+    bool persian = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1.0;
@@ -60,6 +62,7 @@ void main() {
 
     SharedPreferences.setMockInitialValues({});
     final storage = await StorageService.init();
+    if (persian) await initializeFirstRunLanguage(storage.preferences);
     await tester.pumpWidget(
       FlutifyApp(
         storageService: storage,
@@ -86,6 +89,28 @@ void main() {
     await settle(tester);
     return playback;
   }
+
+  testWidgets(
+    'Persian player keeps previous left and next right with matching actions',
+    (tester) async {
+      final playback = await pumpPlaying(tester, persian: true);
+      await tester.tap(find.byType(MiniPlayer));
+      await settle(tester);
+      final previous = find.byIcon(Icons.skip_previous_rounded);
+      final next = find.byIcon(Icons.skip_next_rounded);
+      expect(Directionality.of(tester.element(next)), TextDirection.rtl);
+      expect(
+        tester.getCenter(previous).dx,
+        lessThan(tester.getCenter(next).dx),
+      );
+      await tester.tap(next);
+      await settle(tester);
+      expect(playback.currentTrack?.id, 'synthetic-2');
+      await tester.tap(previous);
+      await settle(tester);
+      expect(playback.currentTrack?.id, 'synthetic-1');
+    },
+  );
 
   for (final screenWidth in [320.0, 390.0]) {
     testWidgets('android compact title covers both edges at $screenWidth', (

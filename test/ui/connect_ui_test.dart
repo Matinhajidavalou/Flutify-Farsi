@@ -211,6 +211,7 @@ void main() {
     Widget child, {
     ConnectCluster? cluster,
     bool available = true,
+    Locale locale = const Locale('zh'),
     double fontScale = 1.0,
   }) async {
     tester.view.physicalSize = size;
@@ -251,7 +252,7 @@ void main() {
           ),
         ],
         child: MaterialApp(
-          locale: const Locale('zh'),
+          locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, c) => MediaQuery(
@@ -318,6 +319,34 @@ void main() {
       expect(find.text(zh.playerIdleHint), findsOneWidget);
       await unmount(tester);
     });
+
+    testWidgets(
+      'Persian remote skip buttons keep their physical sides and commands',
+      (tester) async {
+        await pumpHost(
+          tester,
+          const Size(1280, 700),
+          const DesktopPlayerBar(),
+          cluster: syntheticCluster(),
+          locale: const Locale('fa'),
+        );
+        final previous = find.byIcon(Icons.skip_previous_rounded);
+        final next = find.byIcon(Icons.skip_next_rounded);
+        expect(
+          tester.getCenter(previous).dx,
+          lessThan(tester.getCenter(next).dx),
+        );
+        await tester.tap(previous);
+        await tester.pump();
+        await tester.tap(next);
+        await tester.pump();
+        expect(service.commands, [
+          'prev:synthetic-speaker',
+          'next:synthetic-speaker',
+        ]);
+        await unmount(tester);
+      },
+    );
 
     testWidgets('transport buttons send commands to the active device', (
       tester,

@@ -130,6 +130,7 @@ class OhosCoverScreen extends StatelessWidget {
                       ),
                     ),
                   Row(
+                    textDirection: TextDirection.ltr,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       IconButton(

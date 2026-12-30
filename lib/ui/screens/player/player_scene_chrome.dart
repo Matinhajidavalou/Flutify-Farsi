@@ -52,6 +52,8 @@ class PlayerSceneControlsGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Keep previous on the left and next on the right, even in RTL.
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final compactness = lyricsProgress ?? 0.0;
     final content = Column(
       mainAxisSize: MainAxisSize.min,
@@ -90,7 +92,7 @@ class PlayerSceneControlsGroup extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const ShuffleButton(),
-                    const SkipButton(next: false),
+                    SkipButton(next: rtl),
                     PlayPauseButton(
                       size: lerpDouble(60, 52, compactness)!,
                       iconSize: lerpDouble(34, 44, compactness)!,
@@ -106,7 +108,7 @@ class PlayerSceneControlsGroup extends StatelessWidget {
                           ? kThemeChangeDuration
                           : Duration.zero,
                     ),
-                    const SkipButton(next: true),
+                    SkipButton(next: !rtl),
                     const RepeatButton(),
                   ],
                 ),

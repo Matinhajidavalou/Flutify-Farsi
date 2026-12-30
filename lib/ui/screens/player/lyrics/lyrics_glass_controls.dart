@@ -49,7 +49,7 @@ class LyricsGlassControls extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ...(remote ? _remote() : _local()),
+              ...(remote ? _remote() : _local(context)),
               if (bottom != null) ...[const SizedBox(height: 4), bottom!],
             ],
           ),
@@ -58,7 +58,9 @@ class LyricsGlassControls extends StatelessWidget {
     );
   }
 
-  List<Widget> _local() {
+  List<Widget> _local(BuildContext context) {
+    // Keep previous on the left and next on the right, even in RTL.
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final gap = full ? 20.0 : 28.0;
     return [
       const PlaybackScrubber(
@@ -74,11 +76,11 @@ class LyricsGlassControls extends StatelessWidget {
             : MainAxisAlignment.center,
         children: [
           if (full) const ShuffleButton(),
-          const SkipButton(next: false, size: 32),
+          SkipButton(next: rtl, size: 32),
           SizedBox(width: full ? 0 : gap),
           const PlayPauseButton(size: 56, iconSize: 32),
           SizedBox(width: full ? 0 : gap),
-          const SkipButton(next: true, size: 32),
+          SkipButton(next: !rtl, size: 32),
           if (full) const RepeatButton(),
         ],
       ),

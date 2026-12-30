@@ -129,6 +129,15 @@ class RemoteTransportControls extends StatelessWidget {
         : (player.repeatContext ? l10n.playerRepeatOneOn : l10n.playerRepeatOn);
     final foreground = s.foreground ?? colorScheme.onSurface;
 
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    Widget skip({required bool next}) => button(
+      next ? Icons.skip_next_rounded : Icons.skip_previous_rounded,
+      next ? l10n.playerNext : l10n.playerPrevious,
+      next ? connect.skipNext : connect.skipPrevious,
+      color: foreground,
+      size: s.skipSize,
+    );
+
     final children = <Widget>[
       if (showModes)
         button(
@@ -138,13 +147,7 @@ class RemoteTransportControls extends StatelessWidget {
           color: player.shuffle ? accent : muted,
           size: s.modeSize,
         ),
-      button(
-        Icons.skip_previous_rounded,
-        l10n.playerPrevious,
-        connect.skipPrevious,
-        color: foreground,
-        size: s.skipSize,
-      ),
+      skip(next: rtl),
       Material(
         color: s.playBackground ?? colorScheme.onSurface,
         shape: const CircleBorder(),
@@ -162,13 +165,7 @@ class RemoteTransportControls extends StatelessWidget {
           ),
         ),
       ),
-      button(
-        Icons.skip_next_rounded,
-        l10n.playerNext,
-        connect.skipNext,
-        color: foreground,
-        size: s.skipSize,
-      ),
+      skip(next: !rtl),
       if (showModes)
         button(
           player.repeatTrack ? Icons.repeat_one_rounded : Icons.repeat_rounded,

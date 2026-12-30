@@ -49,6 +49,8 @@ class DesktopPlayerBar extends StatelessWidget {
     // While controlling another device, swap the whole bar for the remote
     // player bar.
     if (ConnectActions.showRemote(context)) return const RemotePlayerBar();
+    // Keep previous on the left and next on the right, even in RTL.
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final colorScheme = Theme.of(context).colorScheme;
     final track = context.select<PlaybackProvider, SpotifyTrack?>(
       (p) => p.currentTrack,
@@ -89,7 +91,7 @@ class DesktopPlayerBar extends StatelessWidget {
                             ),
                             const SizedBox(width: 8),
                             SkipButton(
-                              next: false,
+                              next: rtl,
                               size: 22,
                               color: colorScheme.onSurface,
                               constraints: _small,
@@ -105,7 +107,7 @@ class DesktopPlayerBar extends StatelessWidget {
                             ),
                             const SizedBox(width: 10),
                             SkipButton(
-                              next: true,
+                              next: !rtl,
                               size: 22,
                               color: colorScheme.onSurface,
                               constraints: _small,
