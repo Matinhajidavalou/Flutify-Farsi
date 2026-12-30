@@ -1,0 +1,140 @@
+name: Sync Flutify Farsi
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: farsi-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'Matinhajidavalou/Flutify-Farsi' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      base: ${{ steps.merge.outputs.base }}
+      upstream: ${{ steps.merge.outputs.upstream }}
+      tree: ${{ steps.merge.outputs.tree }}
+      changed: ${{ steps.merge.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: refs/heads/feature/persian
+          fetch-depth: 0
+          persist-credentials: false
+      - id: merge
+        name: Preview merge without changing the branch
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --no-tags https://github.com/is-hp-is-mad/Flutify.git refs/heads/main
+          upstream=$(git rev-parse FETCH_HEAD)
+          base=$(git rev-parse HEAD)
+          if [[ -n "${EXPECTED_BASE:-}" ]]; then
+            [[ "$base" == "$EXPECTED_BASE" && "$upstream" == "$EXPECTED_UPSTREAM" ]] || {
+              echo "::error::Branch moved during tests. Run sync again."
+              exit 1
+            }
+          fi
+          echo "Persian $base / upstream $upstream" >> "$GITHUB_STEP_SUMMARY"
+          if ! git merge --no-ff --no-commit "$upstream"; then
+            echo "Merge failed. Resolve conflicts manually before retrying." >> "$GITHUB_STEP_SUMMARY"
+            git diff --name-only --diff-filter=U >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          git restore --source=HEAD --staged --worktree -- .github/workflows
+          tree=$(git write-tree)
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "upstream=$upstream" >> "$GITHUB_OUTPUT"
+          echo "tree=$tree" >> "$GITHUB_OUTPUT"
+          if git merge-base --is-ancestor "$upstream" HEAD; then
+            echo "Already up to date" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        with:
+          flutter-version: '3.44.0'
+          channel: stable
+          cache: false
+      - name: Check Persian translations, fonts, network and visual cache behavior
+        if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          def keys(lang):
+              data = json.loads(pathlib.Path(f'lib/l10n/app_{lang}.arb').read_text())
+              return {k for k in data if not k.startswith('@') and data[k]}
+          missing = keys('en') - keys('fa')
+          if missing:
+              raise SystemExit(f'Missing Persian translations: {sorted(missing)}')
+          PY
+          git diff --cached --exit-code HEAD -- assets/fonts/Ravi
+          flutter pub get
+          flutter test --no-pub test/app_locale_test.dart test/network_options_test.dart test/network_proxy_test.dart \
+            test/ui/settings_more_test.dart test/ui/liquid_artwork_painter_test.dart test/ui/lyrics_particles_test.dart
+
+  sync:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: refs/heads/feature/persian
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Recreate the tested tree without running upstream code
+        shell: bash
+        env:
+          EXPECTED_BASE: ${{ needs.check.outputs.base }}
+          EXPECTED_UPSTREAM: ${{ needs.check.outputs.upstream }}
+          EXPECTED_TREE: ${{ needs.check.outputs.tree }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --no-tags https://github.com/is-hp-is-mad/Flutify.git refs/heads/main
+          upstream=$(git rev-parse FETCH_HEAD)
+          base=$(git rev-parse HEAD)
+          if [[ -n "${EXPECTED_BASE:-}" ]]; then
+            [[ "$base" == "$EXPECTED_BASE" && "$upstream" == "$EXPECTED_UPSTREAM" ]] || {
+              echo "::error::Branch moved during tests. Run sync again."
+              exit 1
+            }
+          fi
+          echo "Persian $base / upstream $upstream" >> "$GITHUB_STEP_SUMMARY"
+          if ! git merge --no-ff --no-commit "$upstream"; then
+            echo "Merge failed. Resolve conflicts manually before retrying." >> "$GITHUB_STEP_SUMMARY"
+            git diff --name-only --diff-filter=U >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          git restore --source=HEAD --staged --worktree -- .github/workflows
+          tree=$(git write-tree)
+          [[ "$tree" == "$EXPECTED_TREE" ]]
+          git commit -m "Sync upstream $upstream into Persian edition"
+      - name: Fast-forward Persian branch only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/feature/persian
+
+  build:
+    needs: sync
+    if: vars.FARSI_AUTO_BUILD == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Request an APK build without publishing a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run farsi-android.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=build
