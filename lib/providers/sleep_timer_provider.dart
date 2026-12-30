@@ -25,8 +25,7 @@ enum SleepTimerPreset {
 /// closing the app cancels it.
 ///
 /// - By duration: calls [PlaybackProvider.pause] when time is up; while
-///   counting down it notifies once per second so the playback bar indicator
-///   can show the remaining time.
+///   counting down, only the visible timer UI schedules minute updates.
 /// - End of track: delegates to [PlaybackProvider.stopAfterCurrent]; the
 ///   player stops at the end of the track, and this class marks the timer as
 ///   finished once it sees that flag reset.
@@ -37,16 +36,15 @@ class SleepTimerProvider extends ChangeNotifier {
   SleepTimerPreset? _preset;
   DateTime? _deadline;
   Timer? _fire;
-  Timer? _tick;
 
   SleepTimerProvider(this._playback, {DateTime Function()? now})
     : _now = now ?? DateTime.now {
     _playback.addListener(_onPlayback);
   }
 
-  /// The current preset; null when off.
+  /// Null for a custom duration or when off.
   SleepTimerPreset? get preset => _preset;
-  bool get active => _preset != null;
+  bool get active => _preset != null || _deadline != null;
 
   /// Remaining time of a duration timer; null when off or for "end of
   /// track".
@@ -57,19 +55,23 @@ class SleepTimerProvider extends ChangeNotifier {
     return left.isNegative ? Duration.zero : left;
   }
 
-  void start(SleepTimerPreset preset) {
+  void start(SleepTimerPreset preset) => _start(preset.duration, preset);
+
+  void startDuration(Duration duration) {
+    if (duration <= Duration.zero || duration >= const Duration(days: 1)) {
+      throw ArgumentError.value(duration, 'duration');
+    }
+    _start(duration, null);
+  }
+
+  void _start(Duration? duration, SleepTimerPreset? preset) {
     _clear();
     _preset = preset;
-    final duration = preset.duration;
     if (duration == null) {
       _playback.stopAfterCurrent = true;
     } else {
       _deadline = _now().add(duration);
       _fire = Timer(duration, _expire);
-      _tick = Timer.periodic(
-        const Duration(seconds: 1),
-        (_) => notifyListeners(),
-      );
     }
     notifyListeners();
   }
@@ -97,8 +99,7 @@ class SleepTimerProvider extends ChangeNotifier {
 
   void _clear() {
     _fire?.cancel();
-    _tick?.cancel();
-    _fire = _tick = null;
+    _fire = null;
     _deadline = null;
     if (_preset == SleepTimerPreset.endOfTrack) {
       _preset = null; // Clear first so _onPlayback won't notify twice
@@ -111,7 +112,6 @@ class SleepTimerProvider extends ChangeNotifier {
   void dispose() {
     _playback.removeListener(_onPlayback);
     _fire?.cancel();
-    _tick?.cancel();
     super.dispose();
   }
 }

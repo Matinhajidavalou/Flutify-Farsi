@@ -24,7 +24,7 @@ import 'player_controls.dart';
 ///
 /// - Capsule shaped, with a background color taken from the album cover and
 ///   darkened (as in Spotify), transitioning smoothly on track change;
-/// - A 2px thin progress line inset at the bottom;
+/// - A 3px progress line inset at the bottom;
 /// - Swipe left / right for previous / next track; tap to expand the
 ///   full-screen player;
 /// - Rebuilds only on track change; the progress line and play button each
@@ -93,7 +93,7 @@ class MiniPlayer extends StatelessWidget {
     // In the square style the capsule becomes a 16px rounded rectangle; other
     // styles keep the capsule
     final tokens = context.tokens;
-    final ShapeBorder shape = tokens.squareCorners
+    final OutlinedBorder shape = tokens.squareCorners
         ? RoundedRectangleBorder(borderRadius: tokens.radius(16))
         : const StadiumBorder();
 
@@ -103,7 +103,7 @@ class MiniPlayer extends StatelessWidget {
       // fall back to a dark graphite (inverseSurface is light in dark themes)
       fallback: const Color(0xFF3A3A42),
       builder: (context, artColor) {
-        final background = Color.lerp(artColor, Colors.black, 0.35)!;
+        final background = Color.lerp(artColor, const Color(0xFF09171B), 0.44)!;
         return MiniPlayerBounds(
           child: PlayerExpansionSource(
             key: const ValueKey('mini-player-expansion-source'),
@@ -201,11 +201,13 @@ class _MiniPlayerFace extends StatelessWidget {
           child: MiniPlayerFoldAway(
             fold: MiniPlayerDock.maybeOf(context),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(1),
+              borderRadius: BorderRadius.circular(2),
               child: PlaybackProgressLine(
-                height: 2,
-                color: foreground,
-                backgroundColor: foreground.withAlpha(40),
+                height: 3,
+                color: context.tokens.translucentBar && onSurface
+                    ? Theme.of(context).colorScheme.primary
+                    : context.tokens.playerAccent,
+                backgroundColor: foreground.withAlpha(62),
               ),
             ),
           ),
@@ -285,7 +287,7 @@ class _MiniPlayerRow extends StatelessWidget {
                     text: track.name,
                     edgeFadeInset: 4,
                     style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w700,
                       color: foreground,
                     ),
                   ),

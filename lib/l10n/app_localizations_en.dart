@@ -1993,6 +1993,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountSignOutConfirm => 'Log out';
 
   @override
+  String get sleepHoursLabel => 'Hours';
+
+  @override
+  String get sleepMinutesLabel => 'Minutes';
+
+  @override
+  String get sleepTimerStart => 'Start';
+
+  @override
+  String sleepMinutesLeft(String count) {
+    return '$count min left';
+  }
+
+  @override
   String get sleepTimer => 'Sleep timer';
 
   @override

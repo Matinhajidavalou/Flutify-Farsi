@@ -36,6 +36,8 @@ class MD3ETypography {
     TextTheme? base,
     String family = fontFamily,
   ]) {
+    final persian = family == persianFamily;
+    final heading = persian ? FontWeight.w800 : FontWeight.w600;
     final t = base ?? Typography.material2021().englishLike;
 
     /// Applies the font family, line height, and leading distribution
@@ -48,10 +50,10 @@ class MD3ETypography {
     ]) {
       return s?.copyWith(
         fontFamily: family,
-        fontFamilyFallback: family == persianFamily ? const [fontFamily] : null,
+        fontFamilyFallback: persian ? const [fontFamily] : null,
         fontWeight: weight,
         height: height,
-        letterSpacing: family == persianFamily ? 0 : spacing,
+        letterSpacing: persian ? 0 : spacing,
         leadingDistribution: TextLeadingDistribution.even,
       );
     }
@@ -63,11 +65,11 @@ class MD3ETypography {
       displayMedium: style(t.displayMedium, FontWeight.w600, 1.18, -0.4),
       displaySmall: style(t.displaySmall, FontWeight.w600, 1.2, -0.2),
       // Headline: large page titles, greetings
-      headlineLarge: style(t.headlineLarge, FontWeight.w600, 1.25),
-      headlineMedium: style(t.headlineMedium, FontWeight.w600, 1.28),
-      headlineSmall: style(t.headlineSmall, FontWeight.w600, 1.3),
+      headlineLarge: style(t.headlineLarge, heading, 1.25),
+      headlineMedium: style(t.headlineMedium, heading, 1.28),
+      headlineSmall: style(t.headlineSmall, heading, 1.3),
       // Title: primary text of cards / sections / lists
-      titleLarge: style(t.titleLarge, FontWeight.w600, 1.32),
+      titleLarge: style(t.titleLarge, heading, 1.32),
       titleMedium: style(t.titleMedium, FontWeight.w600, 1.4),
       titleSmall: style(t.titleSmall, FontWeight.w600, 1.4),
       // Body: comfortable line height for reading Chinese

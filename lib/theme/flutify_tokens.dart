@@ -29,6 +29,9 @@ class FlutifyTokens extends ThemeExtension<FlutifyTokens> {
   /// Accent fill (big play button, selected pill, hover play button).
   final Color accent;
 
+  /// A light accent for dark artwork and player surfaces.
+  Color get playerAccent => Color.lerp(accent, const Color(0xFFE2FFF4), .56)!;
+
   /// Foreground (icons / text) on the accent fill.
   final Color onAccent;
 

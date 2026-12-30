@@ -1890,6 +1890,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountSignOutConfirm => '退出';
 
   @override
+  String get sleepHoursLabel => '小时';
+
+  @override
+  String get sleepMinutesLabel => '分钟';
+
+  @override
+  String get sleepTimerStart => '开始';
+
+  @override
+  String sleepMinutesLeft(String count) {
+    return '剩余 $count 分钟';
+  }
+
+  @override
   String get sleepTimer => '睡眠定时器';
 
   @override
@@ -5493,6 +5507,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get accountSignOutConfirm => '退出';
+
+  @override
+  String get sleepHoursLabel => '小時';
+
+  @override
+  String get sleepMinutesLabel => '分鐘';
+
+  @override
+  String get sleepTimerStart => '開始';
+
+  @override
+  String sleepMinutesLeft(String count) {
+    return '剩餘 $count 分鐘';
+  }
 
   @override
   String get sleepTimer => '睡眠定時器';

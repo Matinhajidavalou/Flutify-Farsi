@@ -176,7 +176,6 @@ class TrackMenu {
           timerOn ? Icons.bedtime_rounded : Icons.bedtime_outlined,
           l10n.sleepTimer,
           color: timerOn ? primary : null,
-          sub: true,
         ),
       DesktopMenu.divider,
       item(TrackAction.radio, Icons.sensors_rounded, l10n.trackGoToRadio),
@@ -313,11 +312,6 @@ class TrackMenu {
           timerOn ? Icons.bedtime_rounded : Icons.bedtime_outlined,
           l10n.sleepTimer,
           iconColor: timerOn ? primary : null,
-          submenu: true,
-          onTap: (c) => openSubmenu(c, (menuCtx, anchor, closeParent) async {
-            final picked = await SleepTimerMenu.show(menuCtx, position: anchor);
-            if (picked) closeParent();
-          }),
         ),
       MobileMenu.divider,
       if (has(TrackAction.album))
@@ -551,7 +545,7 @@ class TrackMenu {
         context.read<PlaybackProvider>().addToQueue(track);
         _toast(context, l10n.toastAddedToQueue, Icons.queue_music_rounded);
       case TrackAction.sleepTimer:
-        await SleepTimerMenu.show(context, position: anchor);
+        await SleepTimerMenu.show(context);
       case TrackAction.album:
         AppRoutes.openAlbum(context, track.album!);
       case TrackAction.artist:

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/utils/artwork_palette.dart';
 import '../../../core/utils/frame_stats.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/playback_context.dart';
@@ -349,6 +350,7 @@ class _PlayerSceneViewState extends State<PlayerSceneView> {
                 start: 0.04,
                 rise: 0.25,
                 child: PlayerSceneTopBar(
+                  remote: remote,
                   track: track,
                   playbackContext: widget.playbackContext!,
                   onConnect: () =>
@@ -441,8 +443,9 @@ class _PlayerSceneViewState extends State<PlayerSceneView> {
                       setState(() => _hoveringArtwork = false);
                     }
                   },
-                  child: ClipRRect(
-                    borderRadius: context.tokens.radius(28 - 18 * progress),
+                  child: _ArtworkFrame(
+                    url: track.coverUrl,
+                    progress: progress,
                     child: SizedBox.square(
                       dimension: size,
                       child: Stack(
@@ -532,6 +535,52 @@ class _PlayerSceneViewState extends State<PlayerSceneView> {
                 ),
           queue: const QueueList(horizontalPadding: 16),
         ),
+      ),
+    );
+  }
+}
+
+/// The glow reuses the mini player's cached palette. It is outside the clip,
+/// never animates on its own and is removed for the small lyrics thumbnail.
+class _ArtworkFrame extends StatelessWidget {
+  final String url;
+  final double progress;
+  final Widget child;
+  const _ArtworkFrame({
+    required this.url,
+    required this.progress,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    const corner = PlayerExpansionMotion.artworkRadius;
+    final radius = tokens.radius(corner + (10 - corner) * progress);
+    final cover = ClipRRect(borderRadius: radius, child: child);
+    // Keep the cover subtree mounted during the lyrics transition.
+    final glow = !tokens.powerSaving && progress < 1 && url.isNotEmpty;
+    return ArtworkColorBuilder(
+      imageUrl: glow ? url : '',
+      fallback: tokens.accent,
+      builder: (_, color) => DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: glow
+              ? [
+                  BoxShadow(
+                    color: Color.lerp(
+                      color,
+                      Colors.white,
+                      .24,
+                    )!.withValues(alpha: .44 * (1 - progress).clamp(0, 1)),
+                    blurRadius: 30,
+                    offset: const Offset(0, 6),
+                  ),
+                ]
+              : null,
+        ),
+        child: cover,
       ),
     );
   }

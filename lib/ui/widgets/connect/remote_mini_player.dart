@@ -36,7 +36,7 @@ class RemoteMiniPlayer extends StatelessWidget {
     final imageUrl = track?.coverUrl ?? player.imageUrl;
 
     final tokens = context.tokens;
-    final ShapeBorder shape = tokens.squareCorners
+    final OutlinedBorder shape = tokens.squareCorners
         ? RoundedRectangleBorder(borderRadius: tokens.radius(16))
         : const StadiumBorder();
 
@@ -44,7 +44,7 @@ class RemoteMiniPlayer extends StatelessWidget {
       imageUrl: imageUrl,
       fallback: const Color(0xFF3A3A42),
       builder: (context, artColor) {
-        final background = Color.lerp(artColor, Colors.black, 0.35)!;
+        final background = Color.lerp(artColor, const Color(0xFF09171B), 0.44)!;
         final title = track?.name ?? player.title;
         _RemoteMiniFace face({required bool onSurface}) => _RemoteMiniFace(
           imageUrl: imageUrl,
@@ -142,16 +142,20 @@ class _RemoteMiniFace extends StatelessWidget {
           child: MiniPlayerFoldAway(
             fold: MiniPlayerDock.maybeOf(context),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(1),
+              borderRadius: BorderRadius.circular(2),
               child: RemoteProgressBuilder(
                 builder: (context, positionMs, durationMs) =>
                     LinearProgressIndicator(
                       value: durationMs <= 0
                           ? 0
                           : (positionMs / durationMs).clamp(0.0, 1.0),
-                      minHeight: 2,
-                      backgroundColor: foreground.withAlpha(40),
-                      valueColor: AlwaysStoppedAnimation<Color>(foreground),
+                      minHeight: 3,
+                      backgroundColor: foreground.withAlpha(62),
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        context.tokens.translucentBar && onSurface
+                            ? Theme.of(context).colorScheme.primary
+                            : context.tokens.playerAccent,
+                      ),
                     ),
               ),
             ),
@@ -210,7 +214,7 @@ class _RemoteMiniRow extends StatelessWidget {
               text: title,
               edgeFadeInset: 4,
               style: theme.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
                 color: foreground,
               ),
             ),

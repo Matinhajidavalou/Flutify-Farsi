@@ -21,6 +21,7 @@ import '../../widgets/menu/apple_more_menu_route.dart';
 import '../../widgets/menu/desktop_menu.dart';
 import '../../widgets/playback_scrubber.dart';
 import '../../widgets/player_controls.dart';
+import '../../widgets/sleep_timer/sleep_timer_indicator.dart';
 import '../../widgets/text_metrics.dart';
 import '../../widgets/track_menu.dart';
 import 'device_picker_sheet.dart';
@@ -54,6 +55,7 @@ class PlayerSceneControlsGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     // Keep previous on the left and next on the right, even in RTL.
     final rtl = Directionality.of(context) == TextDirection.rtl;
+    final accent = context.tokens.playerAccent;
     final compactness = lyricsProgress ?? 0.0;
     final content = Column(
       mainAxisSize: MainAxisSize.min,
@@ -67,13 +69,13 @@ class PlayerSceneControlsGroup extends StatelessWidget {
               ? RemoteScrubber(
                   compact: false,
                   compactProgress: lyricsProgress,
-                  activeColor: Colors.white,
+                  activeColor: accent,
                   inactiveColor: Colors.white24,
                   labelColor: Colors.white60,
                 )
               : PlaybackScrubber(
                   compactProgress: lyricsProgress,
-                  activeColor: Colors.white,
+                  activeColor: accent,
                   inactiveColor: Colors.white24,
                   labelColor: Colors.white60,
                 ),
@@ -96,9 +98,7 @@ class PlayerSceneControlsGroup extends StatelessWidget {
                     PlayPauseButton(
                       size: lerpDouble(60, 52, compactness)!,
                       iconSize: lerpDouble(34, 44, compactness)!,
-                      background: Colors.white.withValues(
-                        alpha: 1 - compactness,
-                      ),
+                      background: accent.withValues(alpha: 1 - compactness),
                       foreground: Color.lerp(
                         Colors.black,
                         Colors.white,
@@ -253,12 +253,14 @@ class PlayerContextHeader extends StatelessWidget {
 
 class PlayerSceneTopBar extends StatelessWidget {
   final SpotifyTrack track;
+  final bool remote;
   final PlaybackContext playbackContext;
   final VoidCallback onConnect;
 
   const PlayerSceneTopBar({
     super.key,
     required this.track,
+    required this.remote,
     required this.playbackContext,
     required this.onConnect,
   });
@@ -283,6 +285,7 @@ class PlayerSceneTopBar extends StatelessWidget {
               track: track,
             ),
           ),
+          if (!remote) const SleepTimerIndicator(alwaysVisible: true),
           // The ⋯ button itself turns into a glass blob while the menu is open
           // (AppleMoreMenu)
           AppleMoreMenuSource(
@@ -339,6 +342,9 @@ class PlayerSceneTitleRow extends StatelessWidget {
       final theme = Theme.of(context);
       final titleStyle =
           theme.textTheme.titleLarge ?? const TextStyle(fontSize: 22);
+      final titleWeight = Directionality.of(context) == TextDirection.rtl
+          ? FontWeight.w800
+          : FontWeight.w600;
       final baseSize = titleStyle.fontSize ?? 22;
       final titleSize = baseSize * (1 - 0.35 * lyricsProgress);
       // With several artists each name is tappable on its own (#113); when the
@@ -361,11 +367,11 @@ class PlayerSceneTitleRow extends StatelessWidget {
             height: compact
                 ? TextMetrics.lineHeight(
                     context,
-                    titleStyle.copyWith(fontWeight: FontWeight.w600),
+                    titleStyle.copyWith(fontWeight: titleWeight),
                   )
                 : null,
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               heightFactor: 1,
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 220),
@@ -380,7 +386,7 @@ class PlayerSceneTitleRow extends StatelessWidget {
                   key: ValueKey(track.id),
                   style: titleStyle.copyWith(
                     fontSize: compact ? titleSize : null,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: titleWeight,
                     color: Colors.white,
                   ),
                 ),

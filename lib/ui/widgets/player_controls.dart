@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:hyper_glass/hyper_ui.dart' show Pressable;
 import 'package:provider/provider.dart';
 
@@ -231,12 +232,20 @@ class LikeButton extends StatelessWidget {
       (l) => l.isLiked(track.id),
     );
     final colorScheme = Theme.of(context).colorScheme;
-    final primary = colorScheme.primary;
+    final primary = colorScheme.brightness == Brightness.dark
+        ? context.tokens.playerAccent
+        : colorScheme.primary;
+    final animate = !context.reduceMotion && !context.tokens.powerSaving;
     final inactive = inactiveColor ?? colorScheme.onSurfaceVariant;
     return IconButton(
       tooltip: liked ? context.l10n.likeRemove : context.l10n.likeAdd,
       icon: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 200),
+        duration: animate ? const Duration(milliseconds: 280) : Duration.zero,
+        reverseDuration: animate
+            ? const Duration(milliseconds: 120)
+            : Duration.zero,
+        switchInCurve: Curves.easeOutBack,
+        switchOutCurve: Curves.easeIn,
         transitionBuilder: (child, anim) =>
             ScaleTransition(scale: anim, child: child),
         child: Icon(
@@ -246,7 +255,10 @@ class LikeButton extends StatelessWidget {
           color: liked ? primary : inactive,
         ),
       ),
-      onPressed: () => context.read<LibraryProvider>().toggleLike(track),
+      onPressed: () {
+        if (!liked && animate) HapticFeedback.selectionClick();
+        context.read<LibraryProvider>().toggleLike(track);
+      },
     );
   }
 }

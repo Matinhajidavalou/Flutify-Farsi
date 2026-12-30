@@ -241,7 +241,7 @@ class MiniPlayerFoldAway extends StatelessWidget {
 /// The capsule surface.
 class MiniPlayerSurface extends StatelessWidget {
   final Color background;
-  final ShapeBorder shape;
+  final OutlinedBorder shape;
   final Widget child;
 
   const MiniPlayerSurface({
@@ -262,18 +262,32 @@ class MiniPlayerSurface extends StatelessWidget {
       );
     }
     return AnimatedContainer(
-      duration: context.motion(const Duration(milliseconds: 400)),
+      duration: tokens.powerSaving
+          ? Duration.zero
+          : context.motion(const Duration(milliseconds: 320)),
       curve: PlayerExpansionMotion.curve,
       decoration: ShapeDecoration(
-        color: background,
-        shape: shape,
-        shadows: [
-          BoxShadow(
-            color: Colors.black.withAlpha(90),
-            blurRadius: 20,
-            offset: const Offset(0, 6),
-          ),
-        ],
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color.lerp(background, Colors.white, .10)!,
+            background,
+            Color.lerp(background, Colors.black, .17)!,
+          ],
+        ),
+        shape: shape.copyWith(
+          side: const BorderSide(width: 0, color: Color(0x60FFFFFF)),
+        ),
+        shadows: tokens.powerSaving
+            ? null
+            : [
+                BoxShadow(
+                  color: Colors.black.withAlpha(90),
+                  blurRadius: 20,
+                  offset: const Offset(0, 6),
+                ),
+              ],
       ),
       clipBehavior: Clip.antiAlias,
       child: child,

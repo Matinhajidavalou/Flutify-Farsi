@@ -41,6 +41,19 @@ abstract final class AppleMusicMotion {
   static const double activeScale = 1.0;
   static const double inactiveScale = 0.98;
 
+  // Strengthen focus for Persian text using the existing animation values.
+  // Shrink the surrounding lines instead of enlarging the active line beyond
+  // its measured bounds. No extra layout, filter, or ticker.
+  static double persianScale(double scale) => 1 - (1 - scale) * 4;
+
+  static double persianAlpha(double alpha) =>
+      .34 +
+      .66 *
+          ((alpha - inactiveAlpha) / (activeAlpha - inactiveAlpha)).clamp(
+            0.0,
+            1.0,
+          );
+
   /// Karaoke horizontal feather width (`30dp`).
   static const double featherWidthDp = 30.0;
 

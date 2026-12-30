@@ -3571,6 +3571,30 @@ abstract class AppLocalizations {
   /// **'退出'**
   String get accountSignOutConfirm;
 
+  /// Sleep timer wheel or countdown: sleepHoursLabel
+  ///
+  /// In zh, this message translates to:
+  /// **'小时'**
+  String get sleepHoursLabel;
+
+  /// Sleep timer wheel or countdown: sleepMinutesLabel
+  ///
+  /// In zh, this message translates to:
+  /// **'分钟'**
+  String get sleepMinutesLabel;
+
+  /// Sleep timer wheel or countdown: sleepTimerStart
+  ///
+  /// In zh, this message translates to:
+  /// **'开始'**
+  String get sleepTimerStart;
+
+  /// Sleep timer wheel or countdown: sleepMinutesLeft
+  ///
+  /// In zh, this message translates to:
+  /// **'剩余 {count} 分钟'**
+  String sleepMinutesLeft(String count);
+
   /// No description provided for @sleepTimer.
   ///
   /// In zh, this message translates to:

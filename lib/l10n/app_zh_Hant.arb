@@ -861,6 +861,10 @@
   "accountSignOutTitle": "登出？",
   "accountSignOutMessage": "將清除本機的登入資訊和音樂庫快取，登出後需重新登入。",
   "accountSignOutConfirm": "退出",
+  "sleepHoursLabel": "小時",
+  "sleepMinutesLabel": "分鐘",
+  "sleepTimerStart": "開始",
+  "sleepMinutesLeft": "剩餘 {count} 分鐘",
   "sleepTimer": "睡眠定時器",
   "sleepTimerMinutes": "{count} 分鐘",
   "@sleepTimerMinutes": {

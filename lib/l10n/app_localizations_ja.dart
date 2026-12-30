@@ -1906,6 +1906,20 @@ class AppLocalizationsJa extends AppLocalizations {
   String get accountSignOutConfirm => 'ログアウト';
 
   @override
+  String get sleepHoursLabel => '時間';
+
+  @override
+  String get sleepMinutesLabel => '分';
+
+  @override
+  String get sleepTimerStart => '開始';
+
+  @override
+  String sleepMinutesLeft(String count) {
+    return '残り$count分';
+  }
+
+  @override
   String get sleepTimer => 'スリープタイマー';
 
   @override

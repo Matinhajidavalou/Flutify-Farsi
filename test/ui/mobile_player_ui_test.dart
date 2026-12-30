@@ -12,6 +12,7 @@ import 'package:flutify_app/models/playback_context.dart';
 import 'package:flutify_app/models/track.dart';
 import 'package:flutify_app/providers/appearance_provider.dart';
 import 'package:flutify_app/providers/playback_provider.dart';
+import 'package:flutify_app/providers/sleep_timer_provider.dart';
 import 'package:flutify_app/services/eme/eme_player.dart';
 import 'package:flutify_app/services/spotify_api_service.dart';
 import 'package:flutify_app/services/storage_service.dart';
@@ -25,6 +26,7 @@ import 'package:flutify_app/ui/screens/player/widgets/swipeable_artwork.dart';
 import 'package:flutify_app/ui/shell/mobile/mobile_bottom_bar.dart';
 import 'package:flutify_app/ui/widgets/marquee_text.dart';
 import 'package:flutify_app/ui/widgets/mini_player.dart';
+import 'package:flutter/cupertino.dart' show CupertinoPicker;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -89,6 +91,50 @@ void main() {
     await settle(tester);
     return playback;
   }
+
+  testWidgets(
+    'sleep wheels, fixed Ravi countdown and cancel on a narrow phone',
+    (tester) async {
+      await pumpPlaying(tester, persian: true, size: const Size(320, 700));
+      final timer = tester
+          .element(find.byType(MainShell))
+          .read<SleepTimerProvider>();
+      final bubble = find.byKey(const ValueKey('sleep-bubble'));
+      expect(bubble, findsNothing);
+      await tester.tap(find.byType(MiniPlayer));
+      await settle(tester);
+      await tester.tap(find.byIcon(Icons.bedtime_outlined));
+      await settle(tester);
+      final wheels = find.byType(CupertinoPicker);
+      expect(wheels, findsNWidgets(2));
+      expect(find.byType(EditableText), findsNothing);
+      final start = find.byKey(const ValueKey('sleep-start'));
+      expect(tester.widget<FilledButton>(start).onPressed, isNull);
+      await tester.drag(wheels.last, const Offset(0, -90));
+      await settle(tester);
+      expect(timer.active, isFalse);
+      await tester.tap(start);
+      await settle(tester);
+      expect(timer.remaining, isNotNull);
+      expect(bubble, findsOneWidget);
+      final label = tester.widget<Text>(
+        find.descendant(of: bubble, matching: find.byType(Text)),
+      );
+      expect(label.data, matches(RegExp(r'^[۰-۹]+$')));
+      expect(label.style?.fontFamily, 'Ravi');
+      final origin = tester.getCenter(bubble);
+      await tester.drag(bubble, const Offset(70, 80));
+      await settle(tester);
+      expect(tester.getCenter(bubble), origin);
+      await tester.tap(bubble);
+      await settle(tester);
+      expect(bubble, findsNothing);
+      await tester.tap(find.byKey(const ValueKey('sleep-off')));
+      await settle(tester);
+      expect(timer.active, isFalse);
+      expect(bubble, findsNothing);
+    },
+  );
 
   testWidgets(
     'Persian player keeps previous left and next right with matching actions',

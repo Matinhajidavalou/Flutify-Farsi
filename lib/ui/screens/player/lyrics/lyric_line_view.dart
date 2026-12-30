@@ -338,8 +338,12 @@ class _LyricLineViewState extends State<LyricLineView>
           child: AnimatedBuilder(
             animation: Listenable.merge([_focusAnim, _browseAnim, _pressAnim]),
             builder: (context, _) {
-              final scale = _appleScale;
-              final opacity = _appleAlpha;
+              final scale = rtl
+                  ? AppleMusicMotion.persianScale(_appleScale)
+                  : _appleScale;
+              final opacity = rtl
+                  ? AppleMusicMotion.persianAlpha(_appleAlpha)
+                  : _appleAlpha;
               Widget body = _AppleLineText(
                 text: widget.text,
                 pronunciation: widget.pronunciation,
@@ -387,9 +391,11 @@ class _LyricLineViewState extends State<LyricLineView>
   }
 
   Widget _buildLegacyLine(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final d = widget.distance.abs();
     final isActive = _isActive;
-    final blur = widget.focusAll || isActive || context.tokens.powerSaving
+    final blur =
+        rtl || widget.focusAll || isActive || context.tokens.powerSaving
         ? 0.0
         : d.toDouble().clamp(0.0, _maxBlur);
     final opacity = widget.focusAll
@@ -397,7 +403,11 @@ class _LyricLineViewState extends State<LyricLineView>
         : isActive
         ? 1.0
         : (0.52 - d * 0.06).clamp(0.2, 0.46);
-    final scale = isActive ? 1.0 : .965;
+    final scale = isActive
+        ? 1.0
+        : rtl
+        ? .92
+        : .965;
 
     return MouseRegion(
       cursor: widget.onTap == null ? MouseCursor.defer : widget.cursor,
@@ -431,7 +441,7 @@ class _LyricLineViewState extends State<LyricLineView>
                   scale: v.scale,
                   alignment: widget.centered
                       ? Alignment.center
-                      : Alignment.centerLeft,
+                      : AlignmentDirectional.centerStart,
                   child: result,
                 ),
               );
@@ -559,7 +569,11 @@ class _AppleLineText extends StatelessWidget {
             fontSize: fontSize,
             fontWeight: FontWeight.w700,
             color: Colors.white.withValues(alpha: opacity),
-            letterSpacing: fontSize >= 28 ? -0.35 : -0.2,
+            letterSpacing: Directionality.of(context) == TextDirection.rtl
+                ? 0
+                : fontSize >= 28
+                ? -0.35
+                : -0.2,
             height: 1.24,
             leadingDistribution: TextLeadingDistribution.even,
           ),

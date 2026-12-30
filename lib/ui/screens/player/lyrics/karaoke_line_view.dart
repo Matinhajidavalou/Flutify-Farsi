@@ -483,7 +483,11 @@ class _KaraokeLineViewState extends State<KaraokeLineView>
       fontSize: widget.fontSize,
       fontWeight: FontWeight.w700,
       color: Colors.white,
-      letterSpacing: widget.fontSize >= 28 ? -0.35 : -0.2,
+      letterSpacing: rtl
+          ? 0
+          : widget.fontSize >= 28
+          ? -0.35
+          : -0.2,
       height: 1.24,
       leadingDistribution: TextLeadingDistribution.even,
     );
@@ -511,14 +515,16 @@ class _KaraokeLineViewState extends State<KaraokeLineView>
         ? widget.translationProgress.clamp(0.0, 1.0)
         : 0.0;
 
-    final lineAlpha = _currentLineAlpha;
+    final lineAlpha = rtl
+        ? AppleMusicMotion.persianAlpha(_currentLineAlpha)
+        : _currentLineAlpha;
     final inactiveAlpha = ui.lerpDouble(
       AppleMusicMotion.inactiveAlpha,
       AppleMusicMotion.browsingInactiveAlpha,
       AppleMusicMotion.focusCurve.transform(_browseAnim.value),
     )!;
     final activePeakAlpha = widget.isActive
-        ? AppleMusicMotion.activeAlpha
+        ? (rtl ? 1.0 : AppleMusicMotion.activeAlpha)
         : lineAlpha;
     final bgPeakAlpha = widget.isActive
         ? AppleMusicMotion.bgVocalActiveAlpha
@@ -793,7 +799,9 @@ class _KaraokeLineViewState extends State<KaraokeLineView>
                 child: child,
               ),
               child: Transform.scale(
-                scale: _currentScale,
+                scale: rtl
+                    ? AppleMusicMotion.persianScale(_currentScale)
+                    : _currentScale,
                 alignment: scalePivot,
                 child: content,
               ),

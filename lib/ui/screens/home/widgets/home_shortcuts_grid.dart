@@ -46,13 +46,13 @@ class HomeShortcutsGrid extends StatelessWidget {
 
   static const double _wideWidth = 720;
   static const double _largeWidth = 1141;
-  static const double _spacing = 8;
+  static const double _spacing = 10;
 
   @override
   Widget build(BuildContext context) {
     final titleStyle = Theme.of(
       context,
-    ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600, height: 1.25);
+    ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700, height: 1.32);
     final twoLines = TextMetrics.lineHeight(context, titleStyle) * 2 + 8;
 
     return SliverPadding(
@@ -145,13 +145,23 @@ class _ShortcutTileState extends State<_ShortcutTile> {
     final showPlay = widget.showPlay;
     final colorScheme = Theme.of(context).colorScheme;
     final tokens = context.tokens;
-    final radius = tokens.radius(MD3EShapes.radiusSmall);
+    final radius = tokens.radius(MD3EShapes.radiusMedium);
     final liked = item.kind == HomeItemKind.likedSongs;
 
     return HoverBuilder(
       cursor: SystemMouseCursors.click,
       onHoverChanged: _onHoverChanged,
       builder: (context, hovered) {
+        final tint = Color.alphaBlend(
+          colorScheme.primary.withValues(alpha: hovered ? .12 : .035),
+          hovered
+              ? colorScheme.surfaceContainerHighest
+              : colorScheme.surfaceContainerHigh,
+        );
+        final edge = BorderSide(
+          width: 0,
+          color: colorScheme.onSurface.withValues(alpha: .09),
+        );
         final content = Row(
           children: [
             // The cover hugs the left at row height; the card's corner
@@ -184,7 +194,7 @@ class _ShortcutTileState extends State<_ShortcutTile> {
                 child: IgnorePointer(
                   ignoring: !hovered,
                   child: Padding(
-                    padding: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsetsDirectional.only(end: 8),
                     child: _PlayButton(
                       onPressed: () => HomeItemActions.play(context, item),
                     ),
@@ -202,9 +212,8 @@ class _ShortcutTileState extends State<_ShortcutTile> {
             child: AnimatedContainer(
               duration: context.motion(const Duration(milliseconds: 200)),
               decoration: BoxDecoration(
-                color: hovered
-                    ? colorScheme.surfaceContainerHighest
-                    : colorScheme.surfaceContainerHigh,
+                color: tint,
+                border: Border.fromBorderSide(edge),
                 borderRadius: radius,
               ),
               clipBehavior: Clip.antiAlias,
@@ -214,10 +223,8 @@ class _ShortcutTileState extends State<_ShortcutTile> {
         }
 
         return Material(
-          color: hovered
-              ? colorScheme.surfaceContainerHighest
-              : colorScheme.surfaceContainerHigh,
-          borderRadius: radius,
+          color: tint,
+          shape: RoundedRectangleBorder(borderRadius: radius, side: edge),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             mouseCursor: SystemMouseCursors.click,

@@ -55,7 +55,7 @@ class ExpressiveCard extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final title = TextMetrics.lineHeight(
       context,
-      textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+      textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
     );
     final subtitle = TextMetrics.lineHeight(context, textTheme.bodySmall);
     // 4px slack at the end absorbs baseline rounding differences between fonts.
@@ -102,10 +102,8 @@ class ExpressiveCard extends StatelessWidget {
                           shape: isCircular
                               ? BoxShape.circle
                               : BoxShape.rectangle,
-                          borderRadius: isCircular
-                              ? null
-                              : tokens.radius(MD3EShapes.radiusMedium),
-                          boxShadow: tokens.hyperMaterial
+                          borderRadius: isCircular ? null : tokens.radius(20),
+                          boxShadow: tokens.hyperMaterial || tokens.powerSaving
                               ? null
                               : [
                                   BoxShadow(
@@ -140,7 +138,7 @@ class ExpressiveCard extends StatelessWidget {
                 Text(
                   title,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                     color: colorScheme.onSurface,
                   ),
                   maxLines: 1,

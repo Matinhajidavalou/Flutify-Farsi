@@ -33,6 +33,7 @@ import 'widgets/hyper_surface.dart';
 import 'widgets/lyric_bridge_binding.dart';
 import 'widgets/platform_features_binding.dart';
 import 'widgets/playlist_sync_prompt.dart';
+import 'widgets/sleep_timer/sleep_timer_bubble.dart';
 import 'widgets/super_screen/super_screen_display_prompt.dart';
 import 'widgets/super_screen_binding.dart';
 import 'widgets/taskbar_lyrics_binding.dart';
@@ -72,6 +73,8 @@ class FlutifyMaterialApp extends StatefulWidget {
 }
 
 class _FlutifyMaterialAppState extends State<FlutifyMaterialApp> {
+  final _rootNavigator = GlobalKey<NavigatorState>();
+
   /// Watches pop transitions on the root navigator: pages frozen while covered
   /// by a modal ([FreezeWhenCovered]) stay frozen only during the modal's exit
   /// animation and resume live painting as soon as it ends.
@@ -125,13 +128,24 @@ class _FlutifyMaterialAppState extends State<FlutifyMaterialApp> {
       darkTheme: appearance.theme(Brightness.dark),
       theme: appearance.theme(Brightness.light),
       themeAnimationDuration: Duration.zero,
+      navigatorKey: _rootNavigator,
       navigatorObservers: _navigatorObservers,
       builder: (context, child) {
         if (AppLocale.resolved(Localizations.localeOf(context))) {
           RustBackendBridge.syncLanguage();
         }
         final media = MediaQuery.of(context);
-        final content = WindowFrame(child: HyperGlassWarmup(child: child!));
+        final content = WindowFrame(
+          child: HyperGlassWarmup(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                child!,
+                SleepTimerBubble(navigator: _rootNavigator),
+              ],
+            ),
+          ),
+        );
         final base = Theme.of(context);
         final theme = Localizations.localeOf(context).languageCode == 'fa'
             ? appearance.theme(base.brightness, persian: true)

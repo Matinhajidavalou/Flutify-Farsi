@@ -1962,6 +1962,20 @@ class AppLocalizationsFa extends AppLocalizations {
   String get accountSignOutConfirm => 'خروج از حساب';
 
   @override
+  String get sleepHoursLabel => 'ساعت';
+
+  @override
+  String get sleepMinutesLabel => 'دقیقه';
+
+  @override
+  String get sleepTimerStart => 'شروع';
+
+  @override
+  String sleepMinutesLeft(String count) {
+    return '$count دقیقه مانده';
+  }
+
+  @override
   String get sleepTimer => 'زمان‌سنج خواب';
 
   @override

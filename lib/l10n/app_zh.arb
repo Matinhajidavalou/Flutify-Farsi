@@ -996,6 +996,27 @@
   "accountSignOutTitle": "退出登录？",
   "accountSignOutMessage": "将清除本机的登录信息和音乐库缓存，退出后需重新登录。",
   "accountSignOutConfirm": "退出",
+  "sleepHoursLabel": "小时",
+  "@sleepHoursLabel": {
+    "description": "Sleep timer wheel or countdown: sleepHoursLabel"
+  },
+  "sleepMinutesLabel": "分钟",
+  "@sleepMinutesLabel": {
+    "description": "Sleep timer wheel or countdown: sleepMinutesLabel"
+  },
+  "sleepTimerStart": "开始",
+  "@sleepTimerStart": {
+    "description": "Sleep timer wheel or countdown: sleepTimerStart"
+  },
+  "sleepMinutesLeft": "剩余 {count} 分钟",
+  "@sleepMinutesLeft": {
+    "description": "Sleep timer wheel or countdown: sleepMinutesLeft",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "sleepTimer": "睡眠定时器",
   "sleepTimerMinutes": "{count} 分钟",
   "@sleepTimerMinutes": {

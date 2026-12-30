@@ -6,7 +6,6 @@ import 'package:flutter/physics.dart';
 
 import '../../../core/platform/flutify_platform.dart';
 import '../../../theme/flutify_tokens.dart';
-import '../../../theme/md3e_shapes.dart';
 import '../../widgets/cover_image.dart';
 
 /// Motion model for mini bar ↔ player screen (based on Apple Music; see
@@ -40,6 +39,8 @@ import '../../widgets/cover_image.dart';
 /// here collapsing retraces the expansion path, so the shape doesn't jump while
 /// dragging or when reversing midway.
 class PlayerExpansionMotion {
+  static const double artworkRadius = 32;
+
   PlayerExpansionMotion._();
 
   /// Used as the route duration only when animations are turned off (once the
@@ -645,7 +646,9 @@ class _PlayerExpansionTransitionState extends State<PlayerExpansionTransition> {
   @override
   Widget build(BuildContext context) {
     final reduceMotion = context.reduceMotion;
-    final targetCorner = context.tokens.corner(MD3EShapes.radiusExtraLarge);
+    final targetCorner = context.tokens.corner(
+      PlayerExpansionMotion.artworkRadius,
+    );
     return LayoutBuilder(
       builder: (context, constraints) => AnimatedBuilder(
         animation: widget.animation,
