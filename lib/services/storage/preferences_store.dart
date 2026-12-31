@@ -19,6 +19,11 @@ class PreferencesStore {
 
   PreferencesStore(this._prefs);
 
+  String homeLayout(String facet) =>
+      _prefs.getString('home_layout_v1_$facet') ?? '{}';
+  Future<bool> setHomeLayout(String facet, String value) =>
+      _prefs.setString('home_layout_v1_$facet', value);
+
   String get networkOptionsJson => _prefs.getString('network_options') ?? '{}';
   Future<bool> setNetworkOptionsJson(String value) =>
       _prefs.setString('network_options', value);

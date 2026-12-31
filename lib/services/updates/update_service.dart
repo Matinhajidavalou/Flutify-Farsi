@@ -201,6 +201,7 @@ class UpdateService extends ChangeNotifier {
       final file = File(p.normalize(p.join(root.path, json['file'] as String)));
       final digest = json['checksum'] as String;
       if (saved == null ||
+          releaseRepo(saved.tag) != releaseRepo(currentTag) ||
           !_accepts(saved.version) ||
           saved.tag == _skipped ||
           !p.isWithin(root.path, file.path) ||
@@ -316,7 +317,7 @@ class UpdateService extends ChangeNotifier {
           .get(
             Uri.https(
               'api.github.com',
-              '/repos/is-hp-is-mad/Flutify/releases',
+              '/repos/${releaseRepo(currentTag)}/releases',
               {'per_page': '100'},
             ),
             headers: {
@@ -338,7 +339,13 @@ class UpdateService extends ChangeNotifier {
             for (final item in decoded)
               if (item is Map<String, dynamic>)
                 if (UpdateRelease.fromJson(item) case final r?)
-                  if (_accepts(r.version)) r,
+                  if (releaseRepo(r.tag) == releaseRepo(currentTag) &&
+                      _accepts(r.version) &&
+                      (!r.tag.startsWith('fa-') ||
+                          (item['prerelease'] != true &&
+                              r.assetFor(target!) != null &&
+                              r.checksums != null)))
+                    r,
           ]..sort((a, b) {
             // Highest effective version number first; older tags (no
             // effective version number) are compared by version.
@@ -394,7 +401,7 @@ class UpdateService extends ChangeNotifier {
       }
       final matches = RegExp(r'^([a-fA-F0-9]{64}) [ *](.+)$', multiLine: true)
           .allMatches(sums.body.replaceAll('\r', ''))
-          .where((m) => m[2] == asset.name)
+          .where((m) => m[2] == asset.name || m[2] == './${asset.name}')
           .toList();
       if (matches.length != 1) {
         throw const FormatException('Missing or duplicate update checksum');

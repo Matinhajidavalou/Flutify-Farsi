@@ -4,6 +4,7 @@ import 'package:flutify_app/models/home_feed.dart';
 import 'package:flutify_app/services/eme/eme_player.dart';
 import 'package:flutify_app/services/storage_service.dart';
 import 'package:flutify_app/ui/screens/home/home_screen.dart';
+import 'package:flutify_app/ui/screens/home/widgets/home_shortcuts_grid.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,6 +15,34 @@ import '../fakes/fake_track_audio_source.dart';
 import '../fixtures/sample_home.dart';
 
 void main() {
+  testWidgets('home editor hides shortcuts, remembers and resets', (
+    tester,
+  ) async {
+    await pumpHome(tester, 360, SampleHome.feed);
+    Future<void> tap(Finder target) async {
+      await tester.tap(target);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 700));
+      await tester.pump();
+    }
+
+    final edit = find.descendant(
+      of: find.byType(HomeScreen),
+      matching: find.byIcon(Icons.tune_rounded),
+    );
+    expect(find.byType(HomeShortcutsGrid), findsOneWidget);
+    await tap(edit);
+    await tap(find.byType(Switch).first);
+    await tap(find.byIcon(Icons.check_rounded).first);
+    expect(find.byType(HomeShortcutsGrid), findsNothing);
+    await tap(edit);
+    expect(tester.widget<Switch>(find.byType(Switch).first).value, isFalse);
+    await tap(find.byIcon(Icons.restore_rounded));
+    expect(find.byType(HomeShortcutsGrid), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 11));
+  });
+
   testWidgets('home opens lyric finder without loading feed content', (
     tester,
   ) async {

@@ -1918,6 +1918,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String get finderHomeHint => 'うろ覚えの歌詞でも検索できます';
 
   @override
+  String get driveMode => 'ドライブモード';
+
+  @override
+  String get lyricStory => '歌詞カード';
+
+  @override
+  String get storyColor => 'カードの色を変更';
+
+  @override
+  String get storyHint => '最大4行まで選択';
+
+  @override
+  String get storyError => 'カードを共有できませんでした';
+
+  @override
+  String get editHome => 'ホームを編集';
+
+  @override
+  String get homeShortcutsLabel => 'ショートカット';
+
+  @override
+  String get homeFeedLabel => 'おすすめ';
+
+  @override
   String get finderTitle => '歌詞で検索';
 
   @override

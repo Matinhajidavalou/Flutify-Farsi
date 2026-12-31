@@ -92,6 +92,28 @@ void main() {
     return playback;
   }
 
+  testWidgets('Persian player opens driving mode and skips in landscape', (
+    tester,
+  ) async {
+    final playback = await pumpPlaying(tester, persian: true);
+    await tester.tap(find.byType(MiniPlayer));
+    await settle(tester);
+    await tester.tap(find.byIcon(Icons.more_vert_rounded).first);
+    await settle(tester);
+    expect(find.text('کارت متن آهنگ'), findsOneWidget);
+    final drive = find.text('حالت رانندگی');
+    await tester.ensureVisible(drive);
+    await settle(tester);
+    await tester.tap(drive);
+    await settle(tester);
+    tester.view.physicalSize = const Size(700, 320);
+    await settle(tester);
+    expect(find.byType(CloseButton), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.skip_next_rounded).last);
+    await settle(tester);
+    expect(playback.currentTrack?.id, tracks[1].id);
+  });
+
   testWidgets(
     'sleep wheels, fixed Ravi countdown and cancel on a narrow phone',
     (tester) async {

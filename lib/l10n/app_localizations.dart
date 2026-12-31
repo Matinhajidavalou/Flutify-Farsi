@@ -3595,6 +3595,54 @@ abstract class AppLocalizations {
   /// **'输入几句歌词，记不清也可以试试'**
   String get finderHomeHint;
 
+  /// Player and home: driveMode
+  ///
+  /// In zh, this message translates to:
+  /// **'驾驶模式'**
+  String get driveMode;
+
+  /// Player and home: lyricStory
+  ///
+  /// In zh, this message translates to:
+  /// **'歌词卡片'**
+  String get lyricStory;
+
+  /// Player and home: storyColor
+  ///
+  /// In zh, this message translates to:
+  /// **'更换颜色'**
+  String get storyColor;
+
+  /// Player and home: storyHint
+  ///
+  /// In zh, this message translates to:
+  /// **'最多选择四行歌词'**
+  String get storyHint;
+
+  /// Player and home: storyError
+  ///
+  /// In zh, this message translates to:
+  /// **'分享卡片失败'**
+  String get storyError;
+
+  /// Player and home: editHome
+  ///
+  /// In zh, this message translates to:
+  /// **'自定义首页'**
+  String get editHome;
+
+  /// Player and home: homeShortcutsLabel
+  ///
+  /// In zh, this message translates to:
+  /// **'快捷方式'**
+  String get homeShortcutsLabel;
+
+  /// Player and home: homeFeedLabel
+  ///
+  /// In zh, this message translates to:
+  /// **'推荐'**
+  String get homeFeedLabel;
+
   /// Lyrics search: finderTitle
   ///
   /// In zh, this message translates to:

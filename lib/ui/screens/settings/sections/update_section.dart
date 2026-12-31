@@ -75,32 +75,33 @@ class UpdateSection extends StatelessWidget {
                 : (mode) => service.setMode(mode),
           ),
         ),
-        SettingsTile(
-          title: l.updatesChannel,
-          subtitle: l.updatesChannelHint,
-          below: SettingsMenuField<UpdateChannel>(
-            semanticLabel: l.updatesChannel,
-            icon: Icons.alt_route_rounded,
-            value: service.channel,
-            options: [
-              SettingsMenuOption(
-                value: UpdateChannel.release,
-                label: l.updatesChannelRelease,
-              ),
-              SettingsMenuOption(
-                value: UpdateChannel.beta,
-                label: l.updatesChannelBeta,
-              ),
-              SettingsMenuOption(
-                value: UpdateChannel.selfTest,
-                label: l.updatesChannelSelfTest,
-              ),
-            ],
-            onChanged: service.status == UpdateStatus.installing
-                ? null
-                : (channel) => _changeChannel(context, service, channel),
+        if (!service.currentTag.startsWith('fa-'))
+          SettingsTile(
+            title: l.updatesChannel,
+            subtitle: l.updatesChannelHint,
+            below: SettingsMenuField<UpdateChannel>(
+              semanticLabel: l.updatesChannel,
+              icon: Icons.alt_route_rounded,
+              value: service.channel,
+              options: [
+                SettingsMenuOption(
+                  value: UpdateChannel.release,
+                  label: l.updatesChannelRelease,
+                ),
+                SettingsMenuOption(
+                  value: UpdateChannel.beta,
+                  label: l.updatesChannelBeta,
+                ),
+                SettingsMenuOption(
+                  value: UpdateChannel.selfTest,
+                  label: l.updatesChannelSelfTest,
+                ),
+              ],
+              onChanged: service.status == UpdateStatus.installing
+                  ? null
+                  : (channel) => _changeChannel(context, service, channel),
+            ),
           ),
-        ),
         SettingsTile(
           title:
               '${l.updatesCurrent} · ${AppInfo.releaseTag}'

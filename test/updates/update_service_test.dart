@@ -18,11 +18,14 @@ class _Installer implements UpdateInstaller {
   _Installer(this.root);
   final Directory root;
   int installs = 0;
+  UpdateTarget platform = const UpdateTarget(
+    UpdatePlatform.windowsPortable,
+    'x64',
+  );
   @override
   Future<Directory> downloadDirectory() async => root;
   @override
-  Future<UpdateTarget> target() async =>
-      const UpdateTarget(UpdatePlatform.windowsPortable, 'x64');
+  Future<UpdateTarget> target() async => platform;
   @override
   Future<bool> install(File package, String checksum) async {
     installs++;
@@ -99,6 +102,77 @@ void main() {
     addTearDown(result.dispose);
     return result;
   }
+
+  test(
+    'Persian channel selects ABI, rejects foreign links and verifies ./ sums',
+    () async {
+      const repo = 'Matinhajidavalou/Flutify-Farsi';
+      const tag = 'fa-1.0.10';
+      const apk = 'Flutify-Farsi-1.0.10-arm64.apk';
+      const universal = 'Flutify-Farsi-1.0.10-universal.apk';
+      final data = {
+        'tag_name': tag,
+        'assets': [
+          for (final file in [apk, universal, 'SHA256SUMS.txt'])
+            {
+              'name': file,
+              'size': bytes.length,
+              'browser_download_url':
+                  'https://github.com/$repo/releases/download/$tag/$file',
+            },
+          {
+            'name': 'fake.apk',
+            'size': 5,
+            'browser_download_url': '$base/fake.apk',
+          },
+        ],
+      };
+      final parsed = UpdateRelease.fromJson(data)!;
+      expect(parsed.assets, hasLength(3));
+      expect(
+        parsed
+            .assetFor(const UpdateTarget(UpdatePlatform.android, 'x86_64'))
+            ?.name,
+        universal,
+      );
+      installer.platform = const UpdateTarget(
+        UpdatePlatform.android,
+        'arm64-v8a',
+      );
+      Future<http.Response> serve(http.Request request) async {
+        if (request.url.host == 'api.github.com') {
+          expect(request.url.path, '/repos/$repo/releases');
+          return http.Response(
+            jsonEncode([
+              {...data, 'tag_name': 'v9.9.99'},
+              data,
+            ]),
+            200,
+          );
+        }
+        if (request.url.path.endsWith('SHA256SUMS.txt')) {
+          return http.Response('$digest  ./$apk\n', 200);
+        }
+        expect(request.url.path.endsWith(apk), isTrue);
+        return http.Response.bytes(bytes, 200);
+      }
+
+      final updates = UpdateService(
+        storage: storage.updates,
+        installer: installer,
+        currentTag: 'fa-1.0.9',
+        client: MockClient(serve),
+        downloaderFactory: () =>
+            UpdateDownloader(clientFactory: () => MockClient(serve)),
+      );
+      addTearDown(updates.dispose);
+      await updates.check(manual: true);
+      expect(updates.release?.tag, tag);
+      await updates.download();
+      expect(updates.status, UpdateStatus.ready);
+      expect(installer.installs, 0);
+    },
+  );
 
   test(
     'first download creates absent cache and waits for explicit installation',

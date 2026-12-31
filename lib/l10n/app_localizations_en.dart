@@ -2008,6 +2008,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'Type a few lyrics, even if you only remember part of them';
 
   @override
+  String get driveMode => 'Driving mode';
+
+  @override
+  String get lyricStory => 'Lyrics card';
+
+  @override
+  String get storyColor => 'Change card color';
+
+  @override
+  String get storyHint => 'Select up to four lines';
+
+  @override
+  String get storyError => 'Could not share the card';
+
+  @override
+  String get editHome => 'Customize home';
+
+  @override
+  String get homeShortcutsLabel => 'Shortcuts';
+
+  @override
+  String get homeFeedLabel => 'Recommendations';
+
+  @override
   String get finderTitle => 'Find by lyrics';
 
   @override

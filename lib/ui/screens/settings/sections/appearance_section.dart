@@ -24,38 +24,54 @@ class AppearanceSection extends StatelessWidget {
       children: [
         SettingsTile(
           title: l10n.settingsThemeMode,
-          below: SettingsMenuField<ThemeMode>(
+          below: SettingsMenuField<String>(
             buttonKey: const ValueKey('theme-mode'),
             semanticLabel: l10n.settingsThemeMode,
             icon: Icons.brightness_6_rounded,
-            value: settings.themeMode,
+            value: settings.themeMode == ThemeMode.dark && settings.pureBlack
+                ? 'amoled'
+                : settings.themeMode.name,
             options: [
               SettingsMenuOption(
-                value: ThemeMode.system,
+                value: ThemeMode.system.name,
                 label: l10n.settingsThemeSystem,
                 icon: Icons.brightness_auto_rounded,
               ),
               SettingsMenuOption(
-                value: ThemeMode.light,
+                value: ThemeMode.light.name,
                 label: l10n.settingsThemeLight,
                 icon: Icons.light_mode_rounded,
               ),
               SettingsMenuOption(
-                value: ThemeMode.dark,
+                value: ThemeMode.dark.name,
                 label: l10n.settingsThemeDark,
                 icon: Icons.dark_mode_rounded,
               ),
+              const SettingsMenuOption(
+                value: 'amoled',
+                label: 'AMOLED',
+                icon: Icons.brightness_1_rounded,
+              ),
             ],
-            onChanged: (mode) =>
-                provider.update(settings.copyWith(themeMode: mode)),
+            onChanged: (mode) => provider.update(
+              settings.copyWith(
+                themeMode: mode == 'amoled'
+                    ? ThemeMode.dark
+                    : ThemeMode.values.byName(mode),
+                pureBlack:
+                    mode == 'amoled' ||
+                    (mode == 'system' && settings.pureBlack),
+              ),
+            ),
           ),
         ),
-        SettingsSwitchTile(
-          title: l10n.settingsPureBlack,
-          subtitle: l10n.settingsPureBlackSubtitle,
-          value: settings.pureBlack,
-          onChanged: (v) => provider.update(settings.copyWith(pureBlack: v)),
-        ),
+        if (settings.themeMode != ThemeMode.light)
+          SettingsSwitchTile(
+            title: l10n.settingsPureBlack,
+            subtitle: l10n.settingsPureBlackSubtitle,
+            value: settings.pureBlack,
+            onChanged: (v) => provider.update(settings.copyWith(pureBlack: v)),
+          ),
       ],
     );
   }

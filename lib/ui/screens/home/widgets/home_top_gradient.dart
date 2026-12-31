@@ -30,6 +30,9 @@ class HomeTopGradient extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    if (colorScheme.surface == Colors.black) {
+      return ColoredBox(color: background ?? Colors.black);
+    }
     return ValueListenableBuilder<Color?>(
       valueListenable: tint,
       builder: (context, color, _) {

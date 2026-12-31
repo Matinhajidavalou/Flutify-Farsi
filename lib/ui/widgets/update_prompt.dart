@@ -127,7 +127,9 @@ Future<void> openUpdatePage(BuildContext context, UpdateService service) async {
   try {
     final opened = await launchUrl(
       service.release?.page ??
-          Uri.parse('https://github.com/is-hp-is-mad/Flutify/releases'),
+          Uri.parse(
+            'https://github.com/${releaseRepo(service.currentTag)}/releases',
+          ),
       mode: LaunchMode.externalApplication,
     );
     if (opened) return;

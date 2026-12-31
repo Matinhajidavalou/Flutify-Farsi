@@ -1902,6 +1902,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get finderHomeHint => '输入几句歌词，记不清也可以试试';
 
   @override
+  String get driveMode => '驾驶模式';
+
+  @override
+  String get lyricStory => '歌词卡片';
+
+  @override
+  String get storyColor => '更换颜色';
+
+  @override
+  String get storyHint => '最多选择四行歌词';
+
+  @override
+  String get storyError => '分享卡片失败';
+
+  @override
+  String get editHome => '自定义首页';
+
+  @override
+  String get homeShortcutsLabel => '快捷方式';
+
+  @override
+  String get homeFeedLabel => '推荐';
+
+  @override
   String get finderTitle => '歌词找歌';
 
   @override
@@ -5555,6 +5579,30 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get finderHomeHint => '輸入幾句歌詞，記不清也可以試試';
+
+  @override
+  String get driveMode => '駕駛模式';
+
+  @override
+  String get lyricStory => '歌詞卡片';
+
+  @override
+  String get storyColor => '更換顏色';
+
+  @override
+  String get storyHint => '最多選擇四行歌詞';
+
+  @override
+  String get storyError => '分享卡片失敗';
+
+  @override
+  String get editHome => '自訂首頁';
+
+  @override
+  String get homeShortcutsLabel => '捷徑';
+
+  @override
+  String get homeFeedLabel => '推薦';
 
   @override
   String get finderTitle => '歌詞找歌';

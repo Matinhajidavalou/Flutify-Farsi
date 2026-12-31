@@ -104,6 +104,7 @@ void main() {
     await settle(tester);
     await tester.tap(themeDropdown);
     await settle(tester);
+    expect(find.text('AMOLED'), findsOneWidget);
     await tester.tap(find.text('深色').last);
     await settle(tester);
     expect(Theme.of(settingsContext(tester)).brightness, Brightness.dark);

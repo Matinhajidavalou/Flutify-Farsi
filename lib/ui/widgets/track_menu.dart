@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -11,6 +13,8 @@ import '../../providers/playback_provider.dart';
 import '../../providers/sleep_timer_provider.dart';
 import '../../theme/flutify_tokens.dart';
 import '../navigation/app_routes.dart';
+import '../screens/player/driving_screen.dart';
+import '../screens/player/lyric_story.dart';
 import '../shell/shell_breakpoints.dart';
 import 'cover_image.dart';
 import 'create_playlist_dialog.dart';
@@ -58,7 +62,21 @@ enum TrackAction {
 ///   hotkeys on the right (press the key while hovering a track row, see
 ///   [TrackHotkeys]);
 /// - Mobile: the bottom action sheet [TrackOptionsSheet].
+enum _PlayerTool { drive, story }
+
 class TrackMenu {
+  static Future<void> _openTool(
+    BuildContext context,
+    _PlayerTool tool,
+    SpotifyTrack track,
+  ) => Navigator.of(context, rootNavigator: true).push<void>(
+    MaterialPageRoute(
+      builder: (_) => tool == _PlayerTool.drive
+          ? const DrivingScreen()
+          : LyricStory(track: track),
+    ),
+  );
+
   TrackMenu._();
 
   /// [position] is global; when null, opens at the bottom-left corner of the
@@ -195,6 +213,17 @@ class TrackMenu {
       if (onConnect != null) ...[
         DesktopMenu.divider,
         DesktopMenu.item<Object>(
+          _PlayerTool.drive,
+          Icons.directions_car_rounded,
+          l10n.driveMode,
+        ),
+        if (defaultTargetPlatform == TargetPlatform.android)
+          DesktopMenu.item<Object>(
+            _PlayerTool.story,
+            Icons.auto_awesome_rounded,
+            l10n.lyricStory,
+          ),
+        DesktopMenu.item<Object>(
           connectId,
           Icons.cast_connected_rounded,
           l10n.deviceConnectShort,
@@ -202,6 +231,7 @@ class TrackMenu {
       ],
     ]);
     if (action == null || !context.mounted) return;
+    if (action is _PlayerTool) return _openTool(context, action, track);
     if (action == connectId) {
       onConnect?.call();
       return;
@@ -349,6 +379,17 @@ class TrackMenu {
       if (onConnect != null) ...[
         MobileMenu.divider,
         MobileMenu.item<Object>(
+          _PlayerTool.drive,
+          Icons.directions_car_rounded,
+          l10n.driveMode,
+        ),
+        if (defaultTargetPlatform == TargetPlatform.android)
+          MobileMenu.item<Object>(
+            _PlayerTool.story,
+            Icons.auto_awesome_rounded,
+            l10n.lyricStory,
+          ),
+        MobileMenu.item<Object>(
           connectId,
           Icons.cast_connected_rounded,
           l10n.deviceConnectShort,
@@ -356,6 +397,7 @@ class TrackMenu {
       ],
     ]);
     if (action == null || !context.mounted) return;
+    if (action is _PlayerTool) return _openTool(context, action, track);
     if (action == connectId) {
       onConnect?.call();
       return;
@@ -454,6 +496,17 @@ class TrackMenu {
         if (onConnect != null) ...[
           MobileMenu.divider,
           MobileMenu.item<Object>(
+            _PlayerTool.drive,
+            Icons.directions_car_rounded,
+            l10n.driveMode,
+          ),
+          if (defaultTargetPlatform == TargetPlatform.android)
+            MobileMenu.item<Object>(
+              _PlayerTool.story,
+              Icons.auto_awesome_rounded,
+              l10n.lyricStory,
+            ),
+          MobileMenu.item<Object>(
             connectId,
             Icons.cast_connected_rounded,
             l10n.deviceConnectShort,
@@ -509,6 +562,8 @@ class TrackMenu {
     );
     if (action == null || !context.mounted) return;
     switch (action) {
+      case _PlayerTool():
+        await _openTool(context, action, track);
       case connectId:
         onConnect?.call();
       case _ArtistPick(:final index):

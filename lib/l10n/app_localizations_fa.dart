@@ -1977,6 +1977,30 @@ class AppLocalizationsFa extends AppLocalizations {
       'چند کلمه از آهنگ رو بنویس، حتی اگه دقیق یادت نیست';
 
   @override
+  String get driveMode => 'حالت رانندگی';
+
+  @override
+  String get lyricStory => 'کارت متن آهنگ';
+
+  @override
+  String get storyColor => 'تغییر رنگ کارت';
+
+  @override
+  String get storyHint => 'یک تا چهار خط انتخاب کن';
+
+  @override
+  String get storyError => 'اشتراک‌گذاری کارت انجام نشد';
+
+  @override
+  String get editHome => 'چیدمان خانه';
+
+  @override
+  String get homeShortcutsLabel => 'میان‌برها';
+
+  @override
+  String get homeFeedLabel => 'پیشنهادها';
+
+  @override
   String get finderTitle => 'آهنگ‌یاب';
 
   @override

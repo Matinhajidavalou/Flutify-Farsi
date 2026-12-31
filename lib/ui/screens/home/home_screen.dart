@@ -6,6 +6,7 @@ import '../../../models/home_feed.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/spotify_provider.dart';
 import '../../../services/spotify_api_service.dart';
+import '../../../services/storage/preferences_store.dart';
 import '../../../theme/flutify_tokens.dart';
 import '../../navigation/app_routes.dart';
 import '../../shell/shell_breakpoints.dart';
@@ -16,6 +17,7 @@ import '../../widgets/toast/app_toast.dart';
 import '../../widgets/user_avatar.dart';
 import '../auth/login_screen.dart';
 import '../search/song_finder_sheet.dart';
+import 'home_layout.dart';
 import 'widgets/home_chip_bar.dart';
 import 'widgets/home_feed_grid.dart';
 import 'widgets/home_shelf.dart';
@@ -134,16 +136,52 @@ class _HomeScreenState extends State<HomeScreen> {
                       selected: facet,
                       onSelected: provider.selectHomeFacet,
                       pinned: false,
-                      trailing: IconButton(
-                        tooltip: context.l10n.homeRefresh,
-                        onPressed:
-                            loading ||
-                                !context.read<SpotifyApiService>().isConfigured
-                            ? null
-                            : _refresh,
-                        icon: const Icon(Icons.refresh_rounded),
-                        iconSize: 20,
-                        visualDensity: VisualDensity.compact,
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (!home.isEmpty && !loading)
+                            IconButton(
+                              tooltip: context.l10n.editHome,
+                              icon: const Icon(Icons.tune_rounded, size: 21),
+                              visualDensity: VisualDensity.compact,
+                              onPressed: () async {
+                                final store = context.read<PreferencesStore>();
+                                final entries = homeEntries(home);
+                                final layout = HomeLayout.read(
+                                  store.homeLayout(facet),
+                                  entries.keys,
+                                );
+                                final value =
+                                    await Navigator.of(
+                                      context,
+                                      rootNavigator: true,
+                                    ).push<String>(
+                                      MaterialPageRoute(
+                                        builder: (_) => HomeEditor(
+                                          entries: entries,
+                                          layout: layout,
+                                        ),
+                                      ),
+                                    );
+                                if (value == null) return;
+                                await store.setHomeLayout(facet, value);
+                                if (mounted) setState(() {});
+                              },
+                            ),
+                          IconButton(
+                            tooltip: context.l10n.homeRefresh,
+                            onPressed:
+                                loading ||
+                                    !context
+                                        .read<SpotifyApiService>()
+                                        .isConfigured
+                                ? null
+                                : _refresh,
+                            icon: const Icon(Icons.refresh_rounded),
+                            iconSize: 20,
+                            visualDensity: VisualDensity.compact,
+                          ),
+                        ],
                       ),
                       leading: desktop
                           ? null
@@ -292,14 +330,12 @@ class _HomeScreenState extends State<HomeScreen> {
     required String facet,
     required bool desktop,
   }) {
-    final slivers = <Widget>[
-      if (home.shortcuts.isNotEmpty)
-        HomeShortcutsGrid(
-          items: home.shortcuts,
-          desktop: desktop,
-          onHoverTint: _setHoverTint,
-        ),
-    ];
+    final slivers = <Widget>[];
+    final entries = homeEntries(home);
+    final layout = HomeLayout.read(
+      context.read<PreferencesStore?>()?.homeLayout(facet) ?? '{}',
+      entries.keys,
+    );
     var shelves = <HomeSection>[];
 
     void flushShelves() {
@@ -319,7 +355,20 @@ class _HomeScreenState extends State<HomeScreen> {
       shelves = [];
     }
 
-    for (final section in home.sections) {
+    for (final id in layout.order) {
+      if (layout.hidden.contains(id)) continue;
+      final section = entries[id];
+      if (section == null) {
+        flushShelves();
+        slivers.add(
+          HomeShortcutsGrid(
+            items: home.shortcuts,
+            desktop: desktop,
+            onHoverTint: _setHoverTint,
+          ),
+        );
+        continue;
+      }
       if (section.kind == HomeSectionKind.feed) {
         flushShelves();
         slivers.add(HomeFeedGrid(section: section, desktop: desktop));

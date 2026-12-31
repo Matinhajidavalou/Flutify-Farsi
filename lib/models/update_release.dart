@@ -46,7 +46,7 @@ class UpdateVersion implements Comparable<UpdateVersion> {
 
   static UpdateVersion? parse(String tag) {
     final match = RegExp(
-      r'^v?(\d+)\.(\d+)(?:\.(\d+))?(?:-(alpha|beta|rc|selftest)(?:[.-]?(\d+))?)?(?:\+[\w.-]+)?$',
+      r'^(?:fa-|v)?(\d+)\.(\d+)(?:\.(\d+))?(?:-(alpha|beta|rc|selftest)(?:[.-]?(\d+))?)?(?:\+[\w.-]+)?$',
     ).firstMatch(tag);
     if (match == null) return null;
     // v0.15 = 0.15.0, v0.16.1 = 0.16.1: two- and three-segment versions are
@@ -91,13 +91,17 @@ class UpdateTarget {
   };
 }
 
+String releaseRepo(String tag) => tag.startsWith('fa-')
+    ? 'Matinhajidavalou/Flutify-Farsi'
+    : 'is-hp-is-mad/Flutify';
+
 class UpdateAsset {
   final String name;
   final Uri url;
   final int size;
   const UpdateAsset(this.name, this.url, this.size);
 
-  static UpdateAsset? fromJson(Map<String, dynamic> json) {
+  static UpdateAsset? fromJson(Map<String, dynamic> json, String tag) {
     final name = json['name'];
     final size = json['size'];
     final url = Uri.tryParse(json['browser_download_url'] as String? ?? '');
@@ -107,7 +111,11 @@ class UpdateAsset {
         url == null ||
         url.scheme != 'https' ||
         url.host != 'github.com' ||
-        !url.path.startsWith('/is-hp-is-mad/Flutify/releases/download/') ||
+        url !=
+            Uri.https(
+              'github.com',
+              '/${releaseRepo(tag)}/releases/download/$tag/$name',
+            ) ||
         !RegExp(r'^[a-zA-Z0-9._-]+$').hasMatch(name)) {
       return null;
     }
@@ -137,16 +145,29 @@ class UpdateRelease {
     return UpdateRelease(
       tag: tag,
       notes: json['body'] as String? ?? '',
-      page: Uri.https('github.com', '/is-hp-is-mad/Flutify/releases/tag/$tag'),
+      page: Uri.https('github.com', '/${releaseRepo(tag)}/releases/tag/$tag'),
       version: version,
       assets: [
         for (final item in json['assets'] as List? ?? [])
-          if (item is Map<String, dynamic>) ?UpdateAsset.fromJson(item),
+          if (item is Map<String, dynamic>) ?UpdateAsset.fromJson(item, tag),
       ],
     );
   }
 
   UpdateAsset? assetFor(UpdateTarget target) {
+    if (tag.startsWith('fa-')) {
+      if (target.platform != UpdatePlatform.android) return null;
+      for (final abi in [
+        if (target.architecture == 'arm64-v8a') 'arm64',
+        'universal',
+      ]) {
+        final name = 'Flutify-Farsi-${tag.substring(3)}-$abi.apk';
+        for (final asset in assets) {
+          if (asset.name == name) return asset;
+        }
+      }
+      return null;
+    }
     for (final suffix in target.suffixes) {
       for (final asset in assets) {
         if (asset.name == 'Flutify-$tag-$suffix') return asset;
