@@ -215,45 +215,74 @@ class SpotifyProvider extends ChangeNotifier {
   List<SpotifyPlaylist> get searchPlaylists => _searchPlaylists;
   List<String> get recentSearches => _recentSearches;
 
-  // Only scan the small, already decoded memory cache on explicit submit.
   Future<List<SongMatch>> findByLyrics(String text) async {
-    final needle = normalizeLyricQuery(text);
-    if (needle.length < 3) return [];
-    final ids = _lyricsCache.entries
-        .where(
-          (entry) => normalizeLyricQuery(
-            entry.value.lines.map((line) => line.words).join(' '),
-          ).contains(needle),
-        )
-        .map((e) => e.key)
-        .take(3)
-        .toList();
-    final results = <String, SpotifyTrack>{};
-    await Future.wait(
+    final query = normalizeLyricQuery(text);
+    if (query.replaceAll(' ', '').length < 3) return [];
+    final memory = {
+      for (final e in _lyricsCache.entries)
+        e.key: e.value.lines.map((l) => l.words).join(' '),
+    };
+    final files = <String, String>{};
+    final cache = _smartLyricsCache;
+    if (cache != null) {
+      await smartCacheReady;
+      final recent =
+          cache.cachedTrackIds
+              .map(cache.entrySync)
+              .whereType<SmartLyricsIndexEntry>()
+              .where((e) => !e.isEmpty && !memory.containsKey(e.trackId))
+              .toList()
+            ..sort((a, b) => b.lastPlayedAtMs.compareTo(a.lastPlayedAtMs));
+      for (final e in recent.take(60)) {
+        files[e.trackId] = cache.directory.uri
+            .resolve(SmartLyricsCache.resolvedFileName(e.trackId))
+            .toFilePath();
+      }
+    }
+    final local = recentLyricMatches(query, memory, files);
+    final catalog = <String, SpotifyTrack>{};
+    var failed = false;
+    Future<void> search(String q) async {
+      try {
+        final page = await _api
+            .searchPage(q, type: 'tracks', limit: 8)
+            .timeout(const Duration(seconds: 7));
+        for (final track in page.tracks.items) {
+          catalog[track.id] = track;
+        }
+      } catch (_) {
+        failed = true;
+      }
+    }
+
+    final online = search(text.trim());
+    final ids = await local;
+    await online;
+    final tracks = await Future.wait(
       ids.map((id) async {
+        if (catalog.containsKey(id)) return catalog[id];
         try {
-          final track = await resolveTrackByUri(
+          return await resolveTrackByUri(
             'spotify:track:$id',
-          ).timeout(const Duration(seconds: 6));
-          if (track != null) results[track.id] = track;
+          ).timeout(const Duration(seconds: 5));
         } catch (_) {
-          // The catalog search below can still succeed.
+          return null;
         }
       }),
     );
-    try {
-      final page = await _api
-          .searchPage(text, type: 'tracks', limit: 8)
-          .timeout(const Duration(seconds: 10));
-      for (final t in page.tracks.items) {
-        results[t.id] = t;
-      }
-    } catch (_) {
-      if (results.isEmpty) rethrow;
+    final matches = tracks.whereType<SpotifyTrack>().toList();
+    final words = query.split(' ');
+    if (matches.isEmpty && catalog.isEmpty && !failed && words.length >= 4) {
+      // One narrower fallback, never a request per keystroke or per word.
+      await search(words.take(3).join(' '));
+    }
+    if (failed && matches.isEmpty && catalog.isEmpty) {
+      throw StateError('Search unavailable');
     }
     return [
-      for (final t in results.values)
-        (title: t.name, artist: t.artistNames, id: t.id),
+      for (final track in matches) (track: track, lyricMatch: true),
+      for (final track in catalog.values)
+        if (!ids.contains(track.id)) (track: track, lyricMatch: false),
     ];
   }
 

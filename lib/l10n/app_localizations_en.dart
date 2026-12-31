@@ -2004,33 +2004,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'Audio fades out during the last 30 seconds of the timer.';
 
   @override
-  String get finderTitle => 'Song finder';
+  String get finderHomeHint =>
+      'Type a few lyrics, even if you only remember part of them';
 
   @override
-  String get finderPrivacy =>
-      'Listen sends 8 seconds of audio to ACRCloud through Flutify. Search text in recent lyrics and Spotify.';
+  String get finderTitle => 'Find by lyrics';
 
   @override
-  String get finderListen => 'Listen';
+  String get finderHint =>
+      'Try a few words, even if you only remember part of a line. Recent lyric matches appear before Spotify suggestions.';
 
   @override
-  String get finderListening => 'Listening…';
+  String get finderHit => 'Recent lyric matches';
+
+  @override
+  String get finderSuggest => 'Spotify suggestions';
 
   @override
   String get finderLyrics => 'Enter part of the lyrics';
 
   @override
-  String get finderOffline => 'The song finder server is not configured yet.';
-
-  @override
   String get finderError => 'Could not reach the song finder. Try again.';
-
-  @override
-  String get finderMicError =>
-      'Microphone unavailable. Check recording permission.';
-
-  @override
-  String get finderLimit => 'Please wait and try again.';
 
   @override
   String get finderEmpty => 'No matches. Try another part.';

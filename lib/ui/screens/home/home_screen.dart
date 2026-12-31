@@ -15,6 +15,7 @@ import '../../widgets/hyper_surface.dart';
 import '../../widgets/toast/app_toast.dart';
 import '../../widgets/user_avatar.dart';
 import '../auth/login_screen.dart';
+import '../search/song_finder_sheet.dart';
 import 'widgets/home_chip_bar.dart';
 import 'widgets/home_feed_grid.dart';
 import 'widgets/home_shelf.dart';
@@ -158,6 +159,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ),
                     ),
+                    const SliverToBoxAdapter(child: _HomeSongFinder()),
                     ..._content(
                       context,
                       home: home,
@@ -351,6 +353,60 @@ class _StatusBarTint extends StatelessWidget {
             color.withValues(alpha: 0),
           ],
           stops: const [0, .48, .72, 1],
+        ),
+      ),
+    );
+  }
+}
+
+class _HomeSongFinder extends StatelessWidget {
+  const _HomeSongFinder();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+      child: Material(
+        color: Color.alphaBlend(
+          colors.primary.withValues(alpha: .10),
+          colors.surface,
+        ),
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () => openSongFinder(context),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Row(
+              children: [
+                Icon(Icons.lyrics_outlined, color: colors.primary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.l10n.finderTitle,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        context.l10n.finderHomeHint,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+              ],
+            ),
+          ),
         ),
       ),
     );

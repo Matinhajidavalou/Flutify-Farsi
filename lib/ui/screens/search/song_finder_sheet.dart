@@ -1,14 +1,40 @@
-import 'dart:async';
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 
 import '../../../l10n/l10n.dart';
+import '../../../models/playback_context.dart';
+import '../../../providers/playback_provider.dart';
 import '../../../providers/spotify_provider.dart';
 import '../../../services/song_finder.dart';
+import '../../widgets/app_modal.dart';
+import '../../widgets/cover_image.dart';
+import '../../widgets/toast/app_toast.dart';
+
+Future<void> openSongFinder(
+  BuildContext context, {
+  ValueChanged<String>? onUnavailable,
+}) async {
+  final match = await showAppBottomSheet<SongMatch>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: true,
+    builder: (_) => const SongFinderSheet(),
+  );
+  if (!context.mounted || match == null) return;
+  final track = match.track;
+  final playback = context.read<PlaybackProvider?>();
+  if (track.isPlayable && playback != null) {
+    await playback.playTrack(
+      track,
+      context: PlaybackContext.track(track.name, uri: track.uri),
+    );
+  } else if (onUnavailable != null) {
+    onUnavailable('${track.name} ${track.artistNames}'.trim());
+  } else {
+    AppToast.show(context, context.l10n.playbackErrorUnavailable(track.name));
+  }
+}
 
 class SongFinderSheet extends StatefulWidget {
   const SongFinderSheet({super.key});
@@ -17,98 +43,37 @@ class SongFinderSheet extends StatefulWidget {
   State<SongFinderSheet> createState() => _SongFinderSheetState();
 }
 
-class _SongFinderSheetState extends State<SongFinderSheet>
-    with WidgetsBindingObserver {
-  static const mic = MethodChannel('flutify/song_finder');
+class _SongFinderSheetState extends State<SongFinderSheet> {
   final query = TextEditingController();
-  final finder = SongFinder(http.Client());
-  bool listening = false, busy = false;
+  bool busy = false;
   String? message;
   List<SongMatch> results = const [];
 
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused && listening) unawaited(_cancel());
-  }
-
-  Future<void> _cancel() async {
-    if (!listening) return;
-    listening = false;
-    try {
-      await mic.invokeMethod<void>('cancel');
-    } on PlatformException {
-      /* Activity stopped. */
-    }
-  }
-
-  @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    unawaited(_cancel());
-    finder.client.close();
     query.dispose();
     super.dispose();
   }
 
-  Future<void> _find(bool audio) async {
-    final text = query.text.trim();
-    if (busy || (!audio && text.length < 3)) return;
+  bool get valid =>
+      normalizeLyricQuery(query.text).replaceAll(' ', '').length >= 3;
+
+  Future<void> _find() async {
+    if (busy || !valid) return;
     final l = context.l10n;
     FocusScope.of(context).unfocus();
     setState(() {
       busy = true;
-      listening = false;
       results = const [];
       message = null;
     });
     try {
-      final List<SongMatch> matches;
-      if (audio) {
-        await finder.checkReady();
-        if (!mounted ||
-            ModalRoute.of(context)?.isCurrent != true ||
-            WidgetsBinding.instance.lifecycleState !=
-                AppLifecycleState.resumed) {
-          return;
-        }
-        setState(() => listening = true);
-        final bytes = await mic.invokeMethod<Uint8List>('listen');
-        if (!mounted ||
-            !listening ||
-            ModalRoute.of(context)?.isCurrent != true) {
-          return;
-        }
-        if (bytes == null) throw PlatformException(code: 'microphone');
-        setState(() => listening = false);
-        matches = await finder.find(clip: bytes);
-      } else {
-        matches = await context.read<SpotifyProvider>().findByLyrics(text);
-      }
-      results = matches;
-      if (matches.isEmpty) message = l.finderEmpty;
-    } on PlatformException {
-      message = l.finderMicError;
-    } on FinderFailure catch (e) {
-      message = switch (e) {
-        FinderFailure.limited => l.finderLimit,
-        FinderFailure.unavailable => l.finderOffline,
-        FinderFailure.network => l.finderError,
-      };
+      results = await context.read<SpotifyProvider>().findByLyrics(query.text);
+      if (results.isEmpty) message = l.finderEmpty;
     } catch (_) {
       message = l.finderError;
     } finally {
-      if (mounted) {
-        setState(() {
-          busy = false;
-          listening = false;
-        });
-      }
+      if (mounted) setState(() => busy = false);
     }
   }
 
@@ -119,9 +84,9 @@ class _SongFinderSheetState extends State<SongFinderSheet>
     return SafeArea(
       child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(
-          22,
+          20,
           0,
-          22,
+          20,
           22 + MediaQuery.viewInsetsOf(context).bottom,
         ),
         child: Column(
@@ -130,6 +95,8 @@ class _SongFinderSheetState extends State<SongFinderSheet>
           children: [
             Row(
               children: [
+                Icon(Icons.lyrics_outlined, color: theme.colorScheme.primary),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Text(l.finderTitle, style: theme.textTheme.titleLarge),
                 ),
@@ -140,28 +107,23 @@ class _SongFinderSheetState extends State<SongFinderSheet>
                 ),
               ],
             ),
-
-            Text(l.finderPrivacy, style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 18),
-            if (Platform.isAndroid && finder.configured)
-              FilledButton.icon(
-                icon: Icon(
-                  listening ? Icons.stop_rounded : Icons.graphic_eq_rounded,
-                ),
-                label: Text(listening ? l.commonCancel : l.finderListen),
-                onPressed: listening
-                    ? _cancel
-                    : busy
-                    ? null
-                    : () => _find(true),
-              ),
-            const SizedBox(height: 12),
+            Text(l.finderHint, style: theme.textTheme.bodyMedium),
+            const SizedBox(height: 16),
             TextField(
+              autofocus: true,
               enabled: !busy,
               controller: query,
-              maxLength: 200,
+              maxLength: 96,
               textInputAction: TextInputAction.search,
-              onSubmitted: (_) => _find(false),
+              onSubmitted: (_) => _find(),
+              onChanged: (_) {
+                if (results.isNotEmpty || message != null) {
+                  setState(() {
+                    results = const [];
+                    message = null;
+                  });
+                }
+              },
               decoration: InputDecoration(
                 hintText: l.finderLyrics,
                 suffixIcon: ValueListenableBuilder(
@@ -169,9 +131,7 @@ class _SongFinderSheetState extends State<SongFinderSheet>
                   builder: (_, value, _) => IconButton(
                     icon: const Icon(Icons.search_rounded),
                     tooltip: l.navSearch,
-                    onPressed: busy || value.text.trim().length < 3
-                        ? null
-                        : () => _find(false),
+                    onPressed: busy || !valid ? null : _find,
                   ),
                 ),
               ),
@@ -179,24 +139,46 @@ class _SongFinderSheetState extends State<SongFinderSheet>
             if (busy) ...[
               const LinearProgressIndicator(),
               const SizedBox(height: 12),
-              Text(
-                listening ? l.finderListening : l.finderBusy,
-                textAlign: TextAlign.center,
-              ),
+              Text(l.finderBusy, textAlign: TextAlign.center),
             ],
             if (message != null) Text(message!, textAlign: TextAlign.center),
-            for (final match in results)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(
-                  match.id == null
-                      ? Icons.search_rounded
-                      : Icons.play_circle_fill_rounded,
+            for (final local in [true, false])
+              if (results.any((item) => item.lyricMatch == local)) ...[
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text(
+                    local ? l.finderHit : l.finderSuggest,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
                 ),
-                title: Text(match.title),
-                subtitle: Text(match.artist),
-                onTap: () => Navigator.pop(context, match),
-              ),
+                for (final match in results.where((r) => r.lyricMatch == local))
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: CoverImage(
+                      url: match.track.coverUrl,
+                      size: 44,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    title: Text(
+                      match.track.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    subtitle: Text(
+                      match.track.artistNames,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    trailing: Icon(
+                      match.track.isPlayable
+                          ? Icons.play_circle_fill_rounded
+                          : Icons.search_rounded,
+                    ),
+                    onTap: () => Navigator.pop(context, match),
+                  ),
+              ],
           ],
         ),
       ),

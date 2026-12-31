@@ -1915,32 +1915,25 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sleepFadeHint => 'タイマーの最後の30秒間で音量が下がります。';
 
   @override
-  String get finderTitle => '楽曲検索';
+  String get finderHomeHint => 'うろ覚えの歌詞でも検索できます';
 
   @override
-  String get finderPrivacy =>
-      '聴き取るボタンで8秒間の音声をFlutify経由でACRCloudに送ります。最近の歌詞とSpotifyからテキストを検索します。';
+  String get finderTitle => '歌詞で検索';
 
   @override
-  String get finderListen => '聴き取る';
+  String get finderHint => '覚えている言葉を入力してください。最近の歌詞とSpotifyの候補を表示します。';
 
   @override
-  String get finderListening => '聴き取り中…';
+  String get finderHit => '最近の歌詞に一致';
+
+  @override
+  String get finderSuggest => 'Spotifyの候補';
 
   @override
   String get finderLyrics => '歌詞の一部を入力';
 
   @override
-  String get finderOffline => 'サーバーが未設定です。';
-
-  @override
   String get finderError => '接続できません。もう一度お試しください。';
-
-  @override
-  String get finderMicError => 'マイクの権限を確認してください。';
-
-  @override
-  String get finderLimit => 'しばらくしてから再試行してください。';
 
   @override
   String get finderEmpty => '該当なし。別の部分を試してください。';

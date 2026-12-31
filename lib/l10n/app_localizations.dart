@@ -3589,67 +3589,55 @@ abstract class AppLocalizations {
   /// **'定时结束前 30 秒逐渐降低音量。'**
   String get sleepFadeHint;
 
-  /// finderTitle label or message
+  /// No description provided for @finderHomeHint.
   ///
   /// In zh, this message translates to:
-  /// **'识别歌曲'**
+  /// **'输入几句歌词，记不清也可以试试'**
+  String get finderHomeHint;
+
+  /// Lyrics search: finderTitle
+  ///
+  /// In zh, this message translates to:
+  /// **'歌词找歌'**
   String get finderTitle;
 
-  /// finderPrivacy label or message
+  /// Lyrics search: finderHint
   ///
   /// In zh, this message translates to:
-  /// **'点击听歌识曲后将通过 Flutify 向 ACRCloud 发送 8 秒录音。文字搜索范围为最近的歌词和 Spotify。'**
-  String get finderPrivacy;
+  /// **'输入记得的几个词，先显示近期歌词匹配，再显示 Spotify 推荐。'**
+  String get finderHint;
 
-  /// finderListen label or message
+  /// Lyrics search: finderHit
   ///
   /// In zh, this message translates to:
-  /// **'听歌识曲'**
-  String get finderListen;
+  /// **'近期歌词匹配'**
+  String get finderHit;
 
-  /// finderListening label or message
+  /// Lyrics search: finderSuggest
   ///
   /// In zh, this message translates to:
-  /// **'正在聆听…'**
-  String get finderListening;
+  /// **'Spotify 推荐'**
+  String get finderSuggest;
 
-  /// finderLyrics label or message
+  /// Lyrics search: finderLyrics
   ///
   /// In zh, this message translates to:
   /// **'输入部分歌词'**
   String get finderLyrics;
 
-  /// finderOffline label or message
-  ///
-  /// In zh, this message translates to:
-  /// **'尚未配置识曲服务器。'**
-  String get finderOffline;
-
-  /// finderError label or message
+  /// Lyrics search: finderError
   ///
   /// In zh, this message translates to:
   /// **'连接失败，请重试。'**
   String get finderError;
 
-  /// finderMicError label or message
-  ///
-  /// In zh, this message translates to:
-  /// **'请检查麦克风权限。'**
-  String get finderMicError;
-
-  /// finderLimit label or message
-  ///
-  /// In zh, this message translates to:
-  /// **'请稍后重试。'**
-  String get finderLimit;
-
-  /// finderEmpty label or message
+  /// Lyrics search: finderEmpty
   ///
   /// In zh, this message translates to:
   /// **'没有匹配，请换一段。'**
   String get finderEmpty;
 
-  /// finderBusy label or message
+  /// Lyrics search: finderBusy
   ///
   /// In zh, this message translates to:
   /// **'正在识别…'**

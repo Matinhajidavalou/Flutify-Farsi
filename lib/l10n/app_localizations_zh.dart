@@ -1899,32 +1899,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sleepFadeHint => '定时结束前 30 秒逐渐降低音量。';
 
   @override
-  String get finderTitle => '识别歌曲';
+  String get finderHomeHint => '输入几句歌词，记不清也可以试试';
 
   @override
-  String get finderPrivacy =>
-      '点击听歌识曲后将通过 Flutify 向 ACRCloud 发送 8 秒录音。文字搜索范围为最近的歌词和 Spotify。';
+  String get finderTitle => '歌词找歌';
 
   @override
-  String get finderListen => '听歌识曲';
+  String get finderHint => '输入记得的几个词，先显示近期歌词匹配，再显示 Spotify 推荐。';
 
   @override
-  String get finderListening => '正在聆听…';
+  String get finderHit => '近期歌词匹配';
+
+  @override
+  String get finderSuggest => 'Spotify 推荐';
 
   @override
   String get finderLyrics => '输入部分歌词';
 
   @override
-  String get finderOffline => '尚未配置识曲服务器。';
-
-  @override
   String get finderError => '连接失败，请重试。';
-
-  @override
-  String get finderMicError => '请检查麦克风权限。';
-
-  @override
-  String get finderLimit => '请稍后重试。';
 
   @override
   String get finderEmpty => '没有匹配，请换一段。';
@@ -5561,32 +5554,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get sleepFadeHint => '計時結束前 30 秒逐漸降低音量。';
 
   @override
-  String get finderTitle => '辨識歌曲';
+  String get finderHomeHint => '輸入幾句歌詞，記不清也可以試試';
 
   @override
-  String get finderPrivacy =>
-      '點擊聽歌辨識後將透過 Flutify 向 ACRCloud 傳送 8 秒錄音。文字搜尋範圍為最近的歌詞和 Spotify。';
+  String get finderTitle => '歌詞找歌';
 
   @override
-  String get finderListen => '聽歌辨識';
+  String get finderHint => '輸入記得的幾個詞，先顯示近期歌詞配對，再顯示 Spotify 推薦。';
 
   @override
-  String get finderListening => '正在聆聽…';
+  String get finderHit => '近期歌詞配對';
+
+  @override
+  String get finderSuggest => 'Spotify 推薦';
 
   @override
   String get finderLyrics => '輸入部分歌詞';
 
   @override
-  String get finderOffline => '尚未設定辨識伺服器。';
-
-  @override
   String get finderError => '連線失敗，請重試。';
-
-  @override
-  String get finderMicError => '請檢查麥克風權限。';
-
-  @override
-  String get finderLimit => '請稍後重試。';
 
   @override
   String get finderEmpty => '找不到歌曲，請換一段。';

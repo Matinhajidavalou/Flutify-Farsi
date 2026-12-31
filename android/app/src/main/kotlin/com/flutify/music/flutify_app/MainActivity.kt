@@ -81,34 +81,10 @@ class MainActivity : AudioServiceActivity() {
         return result
     }
 
-    private var finderMic: SongFinderMic? = null
-
-    override fun onRequestPermissionsResult(
-        requestCode: Int, permissions: Array<out String>, grantResults: IntArray
-    ) {
-        if (requestCode == SongFinderMic.REQUEST) {
-            finderMic?.permission(grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED)
-        } else {
-            super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        }
-    }
-
-    override fun onStop() {
-        finderMic?.cancel()
-        super.onStop()
-    }
-
-    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
-        finderMic?.detach()
-        finderMic = null
-        super.cleanUpFlutterEngine(flutterEngine)
-    }
-
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         // Native Android DRM playback engine (WebView EME is unusable on some
         // devices, so use ExoPlayer + MediaDrm)
-        finderMic = SongFinderMic(this, flutterEngine.dartExecutor.binaryMessenger)
         NativeDrmPlugin.register(flutterEngine, this)
         UpdatePlugin.register(flutterEngine, this)
         // Lyrics outside the app: Flyme status bar lyrics, Bluetooth (car)

@@ -1,70 +1,59 @@
-import 'dart:typed_data';
+import 'dart:io';
 
+import 'package:flutify_app/models/lyrics.dart';
+import 'package:flutify_app/models/lyrics_query.dart';
+import 'package:flutify_app/services/lyrics/smart_lyrics_cache.dart';
 import 'package:flutify_app/services/song_finder.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 
 void main() {
-  test(
-    'missing Worker secret blocks recording before any audio is sent',
-    () async {
-      final finder = SongFinder(
-        MockClient((request) async {
-          expect(request.method, 'GET');
-          expect(request.url.path, '/health');
-          expect(request.bodyBytes, isEmpty);
-          return http.Response('', 503);
-        }),
-      );
-      await expectLater(
-        finder.checkReady(),
-        throwsA(FinderFailure.unavailable),
-      );
-    },
-  );
-  test(
-    'normalize Persian lyric fragments across spaces, line breaks and letter variants',
-    () {
-      expect(normalizeLyricQuery(' نمونه‌ي، كوتاه! '), 'نمونه ی کوتاه');
-      expect(normalizeLyricQuery('واژه\nدوم'), 'واژه دوم');
-    },
-  );
-  test('recognition keeps the exact Spotify track id', () async {
-    final client = MockClient((request) async {
-      expect(request.url.path, '/listen');
-      expect(request.headers['content-type'], 'audio/wav');
-      expect(request.bodyBytes.length, 256044);
-      return http.Response(
-        '{"matches":[{"artist":"A","title":"B","id":"1234567890123456789012"}]}',
-        200,
-      );
-    });
-    final found = await SongFinder(client).find(clip: Uint8List(256044));
-    expect(found.single.id, '1234567890123456789012');
+  test('Persian glyphs, marks, punctuation, half-spaces and line breaks', () {
+    expect(lyricScore('كتاب‌ های من', 'این کِتابهای،\nمن است'), 1);
+    expect(lyricScore('يك نمونه', 'یِک نمونه'), 1);
+    expect(lyricScore('   ... ', 'متن دیگر'), 0);
+    expect(lyricScore('سفر', 'سحر'), 0);
+  });
+  test('rank exact, typo, omitted word and unrelated fragments', () {
+    const line = 'یک مداد آبی روی میز چوبی کنار دفتر است';
+    final exact = lyricScore('مداد آبی روی میز چوبی', line);
+    final typo = lyricScore('مداد آبی روی میز چوبب', line);
+    final missing = lyricScore('مداد آبی میز چوبی', line);
+    expect(exact, greaterThan(typo));
+    expect(typo, greaterThan(missing));
+    expect(missing, greaterThan(0));
+    expect(lyricScore('پیشنهادهای تازه', line), 0);
+    expect(
+      lyricScore('Oragne notebook', 'this ORANGE notebook is here'),
+      greaterThan(0),
+    );
   });
   test(
-    'reject insecure hosts, unavailable services and quota errors',
+    'rank persisted and memory matches together without touching cache',
     () async {
-      final client = MockClient(
-        (request) async =>
-            http.Response('', request.url.path == '/listen' ? 429 : 503),
+      final dir = await Directory.systemTemp.createTemp('finder-');
+      addTearDown(() => dir.delete(recursive: true));
+      final cache = SmartLyricsCache(dir);
+      await cache.write(
+        const LyricsQuery(trackId: 'saved', title: 'Sample'),
+        const SpotifyLyrics(
+          lines: [LyricLine(startTimeMs: 0, words: 'یک مداد آبی روی میز چوبی')],
+        ),
+        configSignature: 'test',
       );
-      await expectLater(
-        SongFinder(
-          client,
-          endpoint: 'http://example.org',
-        ).find(clip: Uint8List(256044)),
-        throwsA(FinderFailure.unavailable),
+      final before = cache.entrySync('saved')!.lastPlayedAtMs;
+      final ids = await recentLyricMatches(
+        'مداد آبی روی میز چوبی',
+        {'near': 'مداد آبی میز چوبی', 'other': 'عبارت دیگر'},
+        {
+          'saved': dir.uri
+              .resolve(SmartLyricsCache.resolvedFileName('saved'))
+              .toFilePath(),
+          'deleted': 'missing.json',
+        },
       );
-      await expectLater(
-        SongFinder(client).find(clip: Uint8List(256044)),
-        throwsA(FinderFailure.limited),
-      );
-      await expectLater(
-        SongFinder(client).checkReady(),
-        throwsA(FinderFailure.unavailable),
-      );
+      expect(ids, ['saved', 'near']);
+      expect(cache.entrySync('saved')!.lastPlayedAtMs, before);
+      await cache.flush();
     },
   );
 }

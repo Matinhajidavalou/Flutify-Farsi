@@ -1973,33 +1973,27 @@ class AppLocalizationsFa extends AppLocalizations {
       'در ۳۰ ثانیهٔ آخر تایمر، صدا آرام‌آرام کم می‌شود.';
 
   @override
-  String get finderTitle => 'موزیک‌یاب';
+  String get finderHomeHint =>
+      'چند کلمه از آهنگ رو بنویس، حتی اگه دقیق یادت نیست';
 
   @override
-  String get finderPrivacy =>
-      'با زدن «گوش بده»، ۸ ثانیه صدای اطراف از طریق سرور فلاتیفای برای ACRCloud ارسال می‌شود. متن را در شعرهای اخیر و اسپاتیفای جست‌وجو کنید.';
+  String get finderTitle => 'آهنگ‌یاب';
 
   @override
-  String get finderListen => 'گوش بده';
+  String get finderHint =>
+      'چند کلمه از آهنگ را بنویسید، حتی اگر دقیق یادتان نیست. ابتدا متن‌های اخیر و سپس پیشنهادهای اسپاتیفای را می‌بینید.';
 
   @override
-  String get finderListening => 'در حال گوش دادن…';
+  String get finderHit => 'تطبیق با متن‌های اخیر';
+
+  @override
+  String get finderSuggest => 'پیشنهادهای اسپاتیفای';
 
   @override
   String get finderLyrics => 'بخشی از شعر را بنویسید';
 
   @override
-  String get finderOffline => 'سرور موزیک‌یاب هنوز فعال نیست.';
-
-  @override
   String get finderError => 'ارتباط با موزیک‌یاب برقرار نشد. دوباره تلاش کنید.';
-
-  @override
-  String get finderMicError =>
-      'میکروفون در دسترس نیست. مجوز ضبط صدا را بررسی کنید.';
-
-  @override
-  String get finderLimit => 'کمی صبر کنید و دوباره امتحان کنید.';
 
   @override
   String get finderEmpty => 'آهنگی پیدا نشد. با بخش دیگری امتحان کنید.';

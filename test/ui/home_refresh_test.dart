@@ -14,6 +14,23 @@ import '../fakes/fake_track_audio_source.dart';
 import '../fixtures/sample_home.dart';
 
 void main() {
+  testWidgets('home opens lyric finder without loading feed content', (
+    tester,
+  ) async {
+    await pumpHome(tester, 360, HomeFeed.empty);
+    final entry = find.descendant(
+      of: find.byType(HomeScreen),
+      matching: find.byIcon(Icons.lyrics_outlined),
+    );
+    expect(entry.hitTestable(), findsOneWidget);
+    await tester.tap(entry);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(TextField), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 11));
+  });
+
   for (final width in [390.0, 1280.0]) {
     testWidgets('home refresh button works at width $width', (tester) async {
       final api = await pumpHome(tester, width, SampleHome.feed);
