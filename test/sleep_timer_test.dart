@@ -67,6 +67,29 @@ void main() {
     },
   );
 
+  test('sleep gain is temporary and follows the latest user volume', () {
+    fakeAsync((clock) {
+      final timer = SleepTimerProvider(playback);
+      playback.setVolume(.8);
+      timer.startDuration(const Duration(minutes: 1));
+      clock.elapse(const Duration(seconds: 30));
+      expect(audio.lastVolume, closeTo(.8, .005));
+      clock.elapse(const Duration(seconds: 15));
+      expect(audio.lastVolume, closeTo(.4, .005));
+      expect(playback.volume, .8);
+      playback.setVolume(.6);
+      timer.cancel();
+      expect(audio.lastVolume, closeTo(.6, .005));
+      timer.startDuration(const Duration(minutes: 1));
+      clock.elapse(const Duration(seconds: 59));
+      expect(audio.lastVolume, lessThan(.03));
+      clock.elapse(const Duration(seconds: 1));
+      expect(audio.isPlaying, isFalse);
+      expect(audio.lastVolume, closeTo(.6, .005));
+      timer.dispose();
+    });
+  });
+
   testWidgets('remaining minutes round up and refresh after resume', (
     tester,
   ) async {

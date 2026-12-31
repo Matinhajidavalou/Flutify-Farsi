@@ -627,6 +627,8 @@ class PlaybackProvider extends ChangeNotifier
     return target.uri != _context.uri;
   }
 
+  void setSleepGain(double gain) => _volumeCtrl.setSleepGain(gain);
+
   @override
   double get volume => _volumeCtrl.volume;
 

@@ -253,6 +253,8 @@ void main() {
     await revealLanguage();
     await selectLanguage(tester, '日本語');
     expect(savedPrefs().language, AppLanguage.ja);
+    // The localized Lite description changes the preceding section height.
+    await revealLanguage();
     expect(find.text('アプリの言語'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await selectLanguage(tester, 'فارسی');

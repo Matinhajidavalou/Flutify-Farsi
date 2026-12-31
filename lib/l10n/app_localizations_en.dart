@@ -1993,6 +1993,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountSignOutConfirm => 'Log out';
 
   @override
+  String get liteMode => 'Lite mode';
+
+  @override
+  String get liteModeHint =>
+      'Reduce effects and motion, cap at 60 fps and cache 24 MB of images. Turn off to restore your preferences.';
+
+  @override
+  String get sleepFadeHint =>
+      'Audio fades out during the last 30 seconds of the timer.';
+
+  @override
+  String get finderTitle => 'Song finder';
+
+  @override
+  String get finderPrivacy =>
+      'Listen sends 8 seconds of audio to ACRCloud through Flutify. Search text in recent lyrics and Spotify.';
+
+  @override
+  String get finderListen => 'Listen';
+
+  @override
+  String get finderListening => 'Listening…';
+
+  @override
+  String get finderLyrics => 'Enter part of the lyrics';
+
+  @override
+  String get finderOffline => 'The song finder server is not configured yet.';
+
+  @override
+  String get finderError => 'Could not reach the song finder. Try again.';
+
+  @override
+  String get finderMicError =>
+      'Microphone unavailable. Check recording permission.';
+
+  @override
+  String get finderLimit => 'Please wait and try again.';
+
+  @override
+  String get finderEmpty => 'No matches. Try another part.';
+
+  @override
+  String get finderBusy => 'Finding songs…';
+
+  @override
   String get sleepHoursLabel => 'Hours';
 
   @override

@@ -1,0 +1,11 @@
+{
+  "name": "flutify-finder",
+  "main": "index.mjs",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "observability": { "enabled": false },
+  "ratelimits": [
+    { "name": "REQUESTS", "namespace_id": "483291", "simple": { "limit": 6, "period": 60 } },
+    { "name": "TOTAL", "namespace_id": "483292", "simple": { "limit": 30, "period": 60 } }
+  ]
+}

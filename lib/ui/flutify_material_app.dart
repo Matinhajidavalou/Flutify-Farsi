@@ -28,6 +28,7 @@ import 'screens/onboarding/onboarding_prompt.dart';
 import 'shell/desktop/mac_menu_bar.dart';
 import 'shell/desktop/window_frame.dart';
 import 'shell/ohos/ohos_features_binding.dart';
+import 'visual_cache_policy.dart';
 import 'widgets/freeze_when_covered.dart';
 import 'widgets/hyper_surface.dart';
 import 'widgets/lyric_bridge_binding.dart';
@@ -106,7 +107,8 @@ class _FlutifyMaterialAppState extends State<FlutifyMaterialApp> {
   @override
   Widget build(BuildContext context) {
     final appearance = context.watch<AppearanceProvider>();
-    final settings = appearance.settings;
+    final settings = appearance.settings.effective;
+    VisualCachePolicy.active?.liteMode = settings.liteMode;
     FrameRateBinding.maybeInstance?.frameRateLimit = settings.frameRateLimit;
     if (settings.glassMaterial == GlassMaterial.hyper) warmUpHyperGlass();
     _syncImmersiveColorMode(settings);

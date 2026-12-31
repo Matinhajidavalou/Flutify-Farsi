@@ -1962,6 +1962,52 @@ class AppLocalizationsFa extends AppLocalizations {
   String get accountSignOutConfirm => 'خروج از حساب';
 
   @override
+  String get liteMode => 'حالت لایت';
+
+  @override
+  String get liteModeHint =>
+      'جلوه‌ها و حرکت کمتر، حداکثر ۶۰ فریم و ۲۴ مگابایت حافظهٔ موقت تصویر. با خاموش کردن، تنظیمات قبلی برمی‌گردند.';
+
+  @override
+  String get sleepFadeHint =>
+      'در ۳۰ ثانیهٔ آخر تایمر، صدا آرام‌آرام کم می‌شود.';
+
+  @override
+  String get finderTitle => 'موزیک‌یاب';
+
+  @override
+  String get finderPrivacy =>
+      'با زدن «گوش بده»، ۸ ثانیه صدای اطراف از طریق سرور فلاتیفای برای ACRCloud ارسال می‌شود. متن را در شعرهای اخیر و اسپاتیفای جست‌وجو کنید.';
+
+  @override
+  String get finderListen => 'گوش بده';
+
+  @override
+  String get finderListening => 'در حال گوش دادن…';
+
+  @override
+  String get finderLyrics => 'بخشی از شعر را بنویسید';
+
+  @override
+  String get finderOffline => 'سرور موزیک‌یاب هنوز فعال نیست.';
+
+  @override
+  String get finderError => 'ارتباط با موزیک‌یاب برقرار نشد. دوباره تلاش کنید.';
+
+  @override
+  String get finderMicError =>
+      'میکروفون در دسترس نیست. مجوز ضبط صدا را بررسی کنید.';
+
+  @override
+  String get finderLimit => 'کمی صبر کنید و دوباره امتحان کنید.';
+
+  @override
+  String get finderEmpty => 'آهنگی پیدا نشد. با بخش دیگری امتحان کنید.';
+
+  @override
+  String get finderBusy => 'در حال پیدا کردن آهنگ…';
+
+  @override
   String get sleepHoursLabel => 'ساعت';
 
   @override

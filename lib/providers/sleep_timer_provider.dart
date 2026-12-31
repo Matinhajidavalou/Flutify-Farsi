@@ -36,6 +36,21 @@ class SleepTimerProvider extends ChangeNotifier {
   SleepTimerPreset? _preset;
   DateTime? _deadline;
   Timer? _fire;
+  Timer? _fade;
+  bool _attenuated = false;
+
+  void _beginFade() {
+    _fade = Timer.periodic(const Duration(milliseconds: 250), (tick) {
+      _attenuated = true;
+      _playback.setSleepGain(1 - tick.tick / 120);
+    });
+  }
+
+  void _restore() {
+    if (!_attenuated) return;
+    _attenuated = false;
+    _playback.setSleepGain(1);
+  }
 
   SleepTimerProvider(this._playback, {DateTime Function()? now})
     : _now = now ?? DateTime.now {
@@ -72,6 +87,9 @@ class SleepTimerProvider extends ChangeNotifier {
     } else {
       _deadline = _now().add(duration);
       _fire = Timer(duration, _expire);
+      if (duration >= const Duration(seconds: 30)) {
+        _fade = Timer(duration - const Duration(seconds: 30), _beginFade);
+      }
     }
     notifyListeners();
   }
@@ -83,8 +101,8 @@ class SleepTimerProvider extends ChangeNotifier {
   }
 
   void _expire() {
-    _clear();
-    unawaited(_playback.pause());
+    _clear(restore: false);
+    unawaited(_playback.pause().whenComplete(_restore));
     notifyListeners();
   }
 
@@ -97,7 +115,10 @@ class SleepTimerProvider extends ChangeNotifier {
     }
   }
 
-  void _clear() {
+  void _clear({bool restore = true}) {
+    _fade?.cancel();
+    _fade = null;
+    if (restore) _restore();
     _fire?.cancel();
     _fire = null;
     _deadline = null;
@@ -111,7 +132,7 @@ class SleepTimerProvider extends ChangeNotifier {
   @override
   void dispose() {
     _playback.removeListener(_onPlayback);
-    _fire?.cancel();
+    _clear();
     super.dispose();
   }
 }

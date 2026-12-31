@@ -47,7 +47,12 @@ class AppearanceProvider extends ChangeNotifier {
       : _settings.accent;
 
   ThemeData theme(Brightness brightness, {bool persian = false}) =>
-      MD3ETheme.build(brightness, _settings, accent, persian: persian);
+      MD3ETheme.build(
+        brightness,
+        _settings.effective,
+        accent,
+        persian: persian,
+      );
 
   /// The app's actual brightness (the system's when "follow system"),
   /// unaffected by page-local [Theme] overrides.

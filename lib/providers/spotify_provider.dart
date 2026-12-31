@@ -22,6 +22,7 @@ import '../services/lyrics/community_lyrics.dart';
 import '../services/lyrics/lyrics_resolver.dart';
 import '../services/lyrics/lyrics_translation.dart';
 import '../services/lyrics/smart_lyrics_cache.dart';
+import '../services/song_finder.dart';
 import '../services/spotify_api_service.dart';
 import '../services/storage/library_cache_store.dart';
 
@@ -213,6 +214,48 @@ class SpotifyProvider extends ChangeNotifier {
   List<SpotifyArtist> get searchArtists => _searchArtists;
   List<SpotifyPlaylist> get searchPlaylists => _searchPlaylists;
   List<String> get recentSearches => _recentSearches;
+
+  // Only scan the small, already decoded memory cache on explicit submit.
+  Future<List<SongMatch>> findByLyrics(String text) async {
+    final needle = normalizeLyricQuery(text);
+    if (needle.length < 3) return [];
+    final ids = _lyricsCache.entries
+        .where(
+          (entry) => normalizeLyricQuery(
+            entry.value.lines.map((line) => line.words).join(' '),
+          ).contains(needle),
+        )
+        .map((e) => e.key)
+        .take(3)
+        .toList();
+    final results = <String, SpotifyTrack>{};
+    await Future.wait(
+      ids.map((id) async {
+        try {
+          final track = await resolveTrackByUri(
+            'spotify:track:$id',
+          ).timeout(const Duration(seconds: 6));
+          if (track != null) results[track.id] = track;
+        } catch (_) {
+          // The catalog search below can still succeed.
+        }
+      }),
+    );
+    try {
+      final page = await _api
+          .searchPage(text, type: 'tracks', limit: 8)
+          .timeout(const Duration(seconds: 10));
+      for (final t in page.tracks.items) {
+        results[t.id] = t;
+      }
+    } catch (_) {
+      if (results.isEmpty) rethrow;
+    }
+    return [
+      for (final t in results.values)
+        (title: t.name, artist: t.artistNames, id: t.id),
+    ];
+  }
 
   /// Fetches a single track directly by `spotify:track:` URI or share link.
   Future<SpotifyTrack?> resolveTrackByUri(String uri) =>

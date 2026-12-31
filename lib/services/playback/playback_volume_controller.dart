@@ -25,6 +25,14 @@ class PlaybackVolumeController {
   int _gainDb;
   AudioNormalization? _normalization;
   double _fadeFactor = 1.0;
+  double _sleepGain = 1;
+
+  // Independent of the user's volume, track fades, and normalization.
+  void setSleepGain(double gain) {
+    _sleepGain = gain.clamp(0.0, 1.0);
+    apply();
+  }
+
   double _appliedVolume = -1.0;
 
   PlaybackVolumeController(this._audio, this._storage)
@@ -107,7 +115,8 @@ class PlaybackVolumeController {
   void apply() {
     final gain = _normalize ? (_normalization?.volumeFactor ?? 1.0) : 1.0;
     final overall = gainFactor;
-    final effective = (_volume * gain * overall * _fadeFactor).clamp(0.0, 1.0);
+    final effective = (_volume * gain * overall * _fadeFactor * _sleepGain)
+        .clamp(0.0, 1.0);
     if (effective == _appliedVolume) return;
     // Skip inaudible steps. The threshold shrinks with the gain, and silence
     // is always sent: with a low gain the whole range is only a few hundredths

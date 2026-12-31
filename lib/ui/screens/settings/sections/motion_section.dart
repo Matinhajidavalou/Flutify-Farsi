@@ -26,6 +26,12 @@ class MotionSection extends StatelessWidget {
     return SettingsSection(
       title: l10n.settingsMotionSection,
       children: [
+        SettingsSwitchTile(
+          title: l10n.liteMode,
+          subtitle: l10n.liteModeHint,
+          value: settings.liteMode,
+          onChanged: (v) => provider.update(settings.copyWith(liteMode: v)),
+        ),
         if (FlutifyPlatform.isIOS)
           SettingsSwitchTile(
             title: l10n.settingsCollapseMiniPlayer,
@@ -34,12 +40,14 @@ class MotionSection extends StatelessWidget {
             onChanged: (v) =>
                 provider.update(settings.copyWith(collapseMiniPlayer: v)),
           ),
-        SettingsSwitchTile(
-          title: l10n.settingsReduceMotion,
-          subtitle: l10n.settingsReduceMotionSubtitle,
-          value: settings.reduceMotion,
-          onChanged: (v) => provider.update(settings.copyWith(reduceMotion: v)),
-        ),
+        if (!settings.liteMode)
+          SettingsSwitchTile(
+            title: l10n.settingsReduceMotion,
+            subtitle: l10n.settingsReduceMotionSubtitle,
+            value: settings.reduceMotion,
+            onChanged: (v) =>
+                provider.update(settings.copyWith(reduceMotion: v)),
+          ),
         SettingsSwitchTile(
           title: l10n.settingsIncreaseContrast,
           subtitle: l10n.settingsIncreaseContrastSubtitle,
@@ -47,17 +55,20 @@ class MotionSection extends StatelessWidget {
           onChanged: (v) =>
               provider.update(settings.copyWith(increaseContrast: v)),
         ),
-        SettingsSwitchTile(
-          title: l10n.settingsPowerSaving,
-          subtitle: l10n.settingsPowerSavingSubtitle,
-          value: settings.powerSaving,
-          onChanged: (v) => provider.update(settings.copyWith(powerSaving: v)),
-        ),
-        FrameRateTile(
-          value: settings.frameRateLimit,
-          onChanged: (v) =>
-              provider.update(settings.copyWith(frameRateLimit: v)),
-        ),
+        if (!settings.liteMode)
+          SettingsSwitchTile(
+            title: l10n.settingsPowerSaving,
+            subtitle: l10n.settingsPowerSavingSubtitle,
+            value: settings.powerSaving,
+            onChanged: (v) =>
+                provider.update(settings.copyWith(powerSaving: v)),
+          ),
+        if (!settings.liteMode)
+          FrameRateTile(
+            value: settings.frameRateLimit,
+            onChanged: (v) =>
+                provider.update(settings.copyWith(frameRateLimit: v)),
+          ),
         // Greyed out and not tappable when the appearance is already the
         // default
         Opacity(

@@ -105,6 +105,18 @@ class AppearanceSettings {
   /// background stands still.
   /// Lyrics scrolling, blur and current-line effects are all kept.
   final bool powerSaving;
+  final bool liteMode;
+
+  // Keep the user's choices intact while the lighter profile is active.
+  AppearanceSettings get effective => liteMode
+      ? copyWith(
+          powerSaving: true,
+          reduceMotion: true,
+          frameRateLimit: frameRateLimit == 0 || frameRateLimit > 60
+              ? 60
+              : frameRateLimit,
+        )
+      : this;
 
   /// Window-wide frame rate cap (fps); 0 = follow the display refresh rate.
   /// Animations still advance in real time, just with fewer frames.
@@ -132,6 +144,7 @@ class AppearanceSettings {
     this.cornerStyle = CornerStyle.standard,
     this.reduceMotion = false,
     this.collapseMiniPlayer = true,
+    this.liteMode = false,
     this.powerSaving = false,
     this.frameRateLimit = 0,
     this.increaseContrast = false,
@@ -151,6 +164,7 @@ class AppearanceSettings {
     CornerStyle? cornerStyle,
     bool? reduceMotion,
     bool? collapseMiniPlayer,
+    bool? liteMode,
     bool? powerSaving,
     int? frameRateLimit,
     bool? increaseContrast,
@@ -167,6 +181,7 @@ class AppearanceSettings {
       cornerStyle: cornerStyle ?? this.cornerStyle,
       reduceMotion: reduceMotion ?? this.reduceMotion,
       collapseMiniPlayer: collapseMiniPlayer ?? this.collapseMiniPlayer,
+      liteMode: liteMode ?? this.liteMode,
       powerSaving: powerSaving ?? this.powerSaving,
       frameRateLimit: frameRateLimit ?? this.frameRateLimit,
       increaseContrast: increaseContrast ?? this.increaseContrast,
@@ -185,6 +200,7 @@ class AppearanceSettings {
     'cornerStyle': cornerStyle.name,
     'reduceMotion': reduceMotion,
     'collapseMiniPlayer': collapseMiniPlayer,
+    'liteMode': liteMode,
     'powerSaving': powerSaving,
     'frameRateLimit': frameRateLimit,
     'increaseContrast': increaseContrast,
@@ -228,6 +244,7 @@ class AppearanceSettings {
       collapseMiniPlayer: json['collapseMiniPlayer'] is bool
           ? json['collapseMiniPlayer'] as bool
           : d.collapseMiniPlayer,
+      liteMode: json['liteMode'] == true,
       powerSaving: json['powerSaving'] is bool
           ? json['powerSaving'] as bool
           : d.powerSaving,
@@ -259,6 +276,7 @@ class AppearanceSettings {
       other.cornerStyle == cornerStyle &&
       other.reduceMotion == reduceMotion &&
       other.collapseMiniPlayer == collapseMiniPlayer &&
+      other.liteMode == liteMode &&
       other.powerSaving == powerSaving &&
       other.frameRateLimit == frameRateLimit &&
       other.increaseContrast == increaseContrast;
@@ -276,6 +294,7 @@ class AppearanceSettings {
     cornerStyle,
     reduceMotion,
     collapseMiniPlayer,
+    liteMode,
     powerSaving,
     frameRateLimit,
     increaseContrast,

@@ -16,9 +16,11 @@ import '../../../models/track.dart';
 import '../../../models/watch_feed.dart';
 import '../../../providers/playback_provider.dart';
 import '../../../providers/spotify_provider.dart';
+import '../../../services/song_finder.dart';
 import '../../../theme/flutify_tokens.dart';
 import '../../navigation/app_routes.dart';
 import '../../widgets/app_button.dart';
+import '../../widgets/app_modal.dart';
 import '../../widgets/category_card.dart';
 import '../../widgets/content_bottom_spacer.dart';
 import '../../widgets/cover_image.dart';
@@ -30,6 +32,8 @@ import '../../widgets/skeleton.dart';
 import '../../widgets/track_tile.dart';
 import '../detail/widgets/collection_widgets.dart';
 import '../watchfeed/widgets/watch_feed_shelf_row.dart';
+
+import 'song_finder_sheet.dart';
 
 /// Search page: browse categories / recent searches / multi-type search
 /// results.
@@ -105,6 +109,39 @@ class _SearchScreenState extends State<SearchScreen> {
   void _dismissKeyboard() {
     _focusNode.unfocus();
     FocusManager.instance.primaryFocus?.unfocus();
+  }
+
+  Future<void> _openFinder() async {
+    _dismissKeyboard();
+    final match = await showAppBottomSheet<SongMatch>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (_) => const SongFinderSheet(),
+    );
+    if (!mounted || match == null) return;
+    final id = match.id;
+    if (id != null) {
+      final spotify = context.read<SpotifyProvider>();
+      final playback = context.read<PlaybackProvider?>();
+      SpotifyTrack? track;
+      try {
+        track = await spotify.resolveTrackByUri('spotify:track:$id');
+      } catch (_) {
+        // The recording may be unavailable in this market. Search by name.
+      }
+      if (!mounted) return;
+      if (track != null && playback != null && track.isPlayable) {
+        await playback.playTrack(
+          track,
+          context: PlaybackContext.track(track.name, uri: track.uri),
+        );
+        return;
+      }
+    }
+    _searchFilterIndex = 1;
+    _setQuery('${match.title} ${match.artist}'.trim());
   }
 
   void _submitSearch() {
@@ -191,11 +228,22 @@ class _SearchScreenState extends State<SearchScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      l10n.navSearch,
-                      style: theme.textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            l10n.navSearch,
+                            style: theme.textTheme.headlineMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: l10n.finderTitle,
+                          icon: const Icon(Icons.graphic_eq_rounded),
+                          onPressed: _openFinder,
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 14),
                     _glassField(

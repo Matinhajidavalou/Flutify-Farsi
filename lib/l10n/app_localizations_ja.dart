@@ -1906,6 +1906,49 @@ class AppLocalizationsJa extends AppLocalizations {
   String get accountSignOutConfirm => 'ログアウト';
 
   @override
+  String get liteMode => '軽量モード';
+
+  @override
+  String get liteModeHint => '演出を減らし、最大60 fps、画像キャッシュ24 MBに制限します。オフで設定を復元します。';
+
+  @override
+  String get sleepFadeHint => 'タイマーの最後の30秒間で音量が下がります。';
+
+  @override
+  String get finderTitle => '楽曲検索';
+
+  @override
+  String get finderPrivacy =>
+      '聴き取るボタンで8秒間の音声をFlutify経由でACRCloudに送ります。最近の歌詞とSpotifyからテキストを検索します。';
+
+  @override
+  String get finderListen => '聴き取る';
+
+  @override
+  String get finderListening => '聴き取り中…';
+
+  @override
+  String get finderLyrics => '歌詞の一部を入力';
+
+  @override
+  String get finderOffline => 'サーバーが未設定です。';
+
+  @override
+  String get finderError => '接続できません。もう一度お試しください。';
+
+  @override
+  String get finderMicError => 'マイクの権限を確認してください。';
+
+  @override
+  String get finderLimit => 'しばらくしてから再試行してください。';
+
+  @override
+  String get finderEmpty => '該当なし。別の部分を試してください。';
+
+  @override
+  String get finderBusy => '検索中…';
+
+  @override
   String get sleepHoursLabel => '時間';
 
   @override

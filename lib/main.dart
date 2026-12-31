@@ -30,6 +30,7 @@ Future<void> main(List<String> args) async {
     binding.imageCache,
     mobile: FlutifyPlatform.isMobile,
   );
+  VisualCachePolicy.active = policy;
   binding.addObserver(policy);
   if (binding.lifecycleState == AppLifecycleState.paused) {
     policy.didChangeAppLifecycleState(AppLifecycleState.paused);

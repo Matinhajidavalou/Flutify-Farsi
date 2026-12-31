@@ -1890,6 +1890,49 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountSignOutConfirm => '退出';
 
   @override
+  String get liteMode => '精简模式';
+
+  @override
+  String get liteModeHint => '减少动效，最高 60 帧，图片缓存 24 MB。关闭时恢复原设置。';
+
+  @override
+  String get sleepFadeHint => '定时结束前 30 秒逐渐降低音量。';
+
+  @override
+  String get finderTitle => '识别歌曲';
+
+  @override
+  String get finderPrivacy =>
+      '点击听歌识曲后将通过 Flutify 向 ACRCloud 发送 8 秒录音。文字搜索范围为最近的歌词和 Spotify。';
+
+  @override
+  String get finderListen => '听歌识曲';
+
+  @override
+  String get finderListening => '正在聆听…';
+
+  @override
+  String get finderLyrics => '输入部分歌词';
+
+  @override
+  String get finderOffline => '尚未配置识曲服务器。';
+
+  @override
+  String get finderError => '连接失败，请重试。';
+
+  @override
+  String get finderMicError => '请检查麦克风权限。';
+
+  @override
+  String get finderLimit => '请稍后重试。';
+
+  @override
+  String get finderEmpty => '没有匹配，请换一段。';
+
+  @override
+  String get finderBusy => '正在识别…';
+
+  @override
   String get sleepHoursLabel => '小时';
 
   @override
@@ -5507,6 +5550,49 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get accountSignOutConfirm => '退出';
+
+  @override
+  String get liteMode => '精簡模式';
+
+  @override
+  String get liteModeHint => '減少動效，最高 60 幀，圖片快取 24 MB。關閉時恢復原設定。';
+
+  @override
+  String get sleepFadeHint => '計時結束前 30 秒逐漸降低音量。';
+
+  @override
+  String get finderTitle => '辨識歌曲';
+
+  @override
+  String get finderPrivacy =>
+      '點擊聽歌辨識後將透過 Flutify 向 ACRCloud 傳送 8 秒錄音。文字搜尋範圍為最近的歌詞和 Spotify。';
+
+  @override
+  String get finderListen => '聽歌辨識';
+
+  @override
+  String get finderListening => '正在聆聽…';
+
+  @override
+  String get finderLyrics => '輸入部分歌詞';
+
+  @override
+  String get finderOffline => '尚未設定辨識伺服器。';
+
+  @override
+  String get finderError => '連線失敗，請重試。';
+
+  @override
+  String get finderMicError => '請檢查麥克風權限。';
+
+  @override
+  String get finderLimit => '請稍後重試。';
+
+  @override
+  String get finderEmpty => '找不到歌曲，請換一段。';
+
+  @override
+  String get finderBusy => '正在辨識…';
 
   @override
   String get sleepHoursLabel => '小時';

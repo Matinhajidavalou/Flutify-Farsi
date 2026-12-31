@@ -207,6 +207,11 @@ class _SleepTimerSheetState extends State<_SleepTimerSheet> {
                     ),
               child: Text(l10n.sleepTimerStart),
             ),
+            Text(
+              l10n.sleepFadeHint,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall,
+            ),
             TextButton(
               onPressed: () => Navigator.pop(context, _Action.end),
               child: Text(l10n.sleepTimerEndOfTrack),

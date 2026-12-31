@@ -3571,6 +3571,90 @@ abstract class AppLocalizations {
   /// **'退出'**
   String get accountSignOutConfirm;
 
+  /// liteMode label or message
+  ///
+  /// In zh, this message translates to:
+  /// **'精简模式'**
+  String get liteMode;
+
+  /// liteModeHint label or message
+  ///
+  /// In zh, this message translates to:
+  /// **'减少动效，最高 60 帧，图片缓存 24 MB。关闭时恢复原设置。'**
+  String get liteModeHint;
+
+  /// sleepFadeHint label or message
+  ///
+  /// In zh, this message translates to:
+  /// **'定时结束前 30 秒逐渐降低音量。'**
+  String get sleepFadeHint;
+
+  /// finderTitle label or message
+  ///
+  /// In zh, this message translates to:
+  /// **'识别歌曲'**
+  String get finderTitle;
+
+  /// finderPrivacy label or message
+  ///
+  /// In zh, this message translates to:
+  /// **'点击听歌识曲后将通过 Flutify 向 ACRCloud 发送 8 秒录音。文字搜索范围为最近的歌词和 Spotify。'**
+  String get finderPrivacy;
+
+  /// finderListen label or message
+  ///
+  /// In zh, this message translates to:
+  /// **'听歌识曲'**
+  String get finderListen;
+
+  /// finderListening label or message
+  ///
+  /// In zh, this message translates to:
+  /// **'正在聆听…'**
+  String get finderListening;
+
+  /// finderLyrics label or message
+  ///
+  /// In zh, this message translates to:
+  /// **'输入部分歌词'**
+  String get finderLyrics;
+
+  /// finderOffline label or message
+  ///
+  /// In zh, this message translates to:
+  /// **'尚未配置识曲服务器。'**
+  String get finderOffline;
+
+  /// finderError label or message
+  ///
+  /// In zh, this message translates to:
+  /// **'连接失败，请重试。'**
+  String get finderError;
+
+  /// finderMicError label or message
+  ///
+  /// In zh, this message translates to:
+  /// **'请检查麦克风权限。'**
+  String get finderMicError;
+
+  /// finderLimit label or message
+  ///
+  /// In zh, this message translates to:
+  /// **'请稍后重试。'**
+  String get finderLimit;
+
+  /// finderEmpty label or message
+  ///
+  /// In zh, this message translates to:
+  /// **'没有匹配，请换一段。'**
+  String get finderEmpty;
+
+  /// finderBusy label or message
+  ///
+  /// In zh, this message translates to:
+  /// **'正在识别…'**
+  String get finderBusy;
+
   /// Sleep timer wheel or countdown: sleepHoursLabel
   ///
   /// In zh, this message translates to:
