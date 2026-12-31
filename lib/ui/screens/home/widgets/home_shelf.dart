@@ -61,6 +61,8 @@ class HomeShelf extends StatelessWidget {
             // Cards have 6px of built-in padding: pad the left to align with
             // the title
             padding: const EdgeInsets.symmetric(horizontal: 10),
+            // Fixed width plus the card margin lets a fling skip offscreen cards.
+            itemExtent: cardWidth + 4,
             itemCount: section.items.length,
             itemBuilder: (context, index) => HomeItemCard(
               item: section.items[index],

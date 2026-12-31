@@ -55,6 +55,7 @@ class HomeItemCard extends StatelessWidget {
         ? context.select<LibraryProvider, int>((l) => l.likedTracks.length)
         : 0;
     return ExpressiveCard(
+      thumbnail: true,
       title: titleOf(l10n, item),
       subtitle: subtitleOf(l10n, item, likedCount: likedCount),
       imageUrl: liked ? likedSongsCover : item.imageUrl,

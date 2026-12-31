@@ -20,6 +20,7 @@ class ExpressiveCard extends StatelessWidget {
   final String title;
   final String? subtitle;
   final String imageUrl;
+  final bool thumbnail;
   final bool isCircular;
   final VoidCallback onTap;
   final VoidCallback? onPlayTap;
@@ -34,6 +35,7 @@ class ExpressiveCard extends StatelessWidget {
     required this.title,
     this.subtitle,
     required this.imageUrl,
+    this.thumbnail = false,
     this.isCircular = false,
     required this.onTap,
     this.onPlayTap,
@@ -117,6 +119,7 @@ class ExpressiveCard extends StatelessWidget {
                         child: CoverImage(
                           url: imageUrl,
                           size: width - 12,
+                          thumbnail: thumbnail && !hoverCapable,
                           placeholderIcon: isCircular
                               ? Icons.person_rounded
                               : Icons.music_note_rounded,

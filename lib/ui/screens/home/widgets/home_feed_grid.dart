@@ -6,6 +6,7 @@ import '../../../../models/home_feed.dart';
 import '../../../widgets/cover_image.dart';
 import '../../../widgets/expressive_card.dart';
 import '../../../widgets/text_metrics.dart';
+import 'home_grid_layout.dart';
 import 'home_item_card.dart';
 
 /// Recommendation feed grid (the official desktop
@@ -38,44 +39,40 @@ class HomeFeedGrid extends StatelessWidget {
       TextMetrics.lineHeight(context, reasonStyle),
     );
 
+    // Only the square cover depends on the grid width.
+    final cardChrome = ExpressiveCard.heightFor(context, 0);
     return SliverPadding(
       padding: const EdgeInsets.fromLTRB(10, 24, 10, 0),
-      sliver: SliverLayoutBuilder(
-        builder: (context, constraints) {
-          final width = constraints.crossAxisExtent;
-          final minCell = desktop ? _minCellDesktop : _minCellMobile;
-          final columns = math.max(
-            2,
-            ((width + _spacing) / (minCell + _spacing)).floor(),
-          );
-          final cellWidth = (width - _spacing * (columns - 1)) / columns;
-          final items = section.items;
-          final count = items.length >= columns
-              ? items.length - items.length % columns
-              : items.length;
+      sliver: homeGridLayout((width) {
+        final minCell = desktop ? _minCellDesktop : _minCellMobile;
+        final columns = math.max(
+          2,
+          ((width + _spacing) / (minCell + _spacing)).floor(),
+        );
+        final cellWidth = (width - _spacing * (columns - 1)) / columns;
+        final items = section.items;
+        final count = items.length >= columns
+            ? items.length - items.length % columns
+            : items.length;
 
-          return SliverGrid(
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: columns,
-              crossAxisSpacing: _spacing,
-              mainAxisSpacing: 12,
-              mainAxisExtent:
-                  reasonRow +
-                  _reasonGap +
-                  ExpressiveCard.heightFor(context, cellWidth),
+        return SliverGrid(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            crossAxisSpacing: _spacing,
+            mainAxisSpacing: 12,
+            mainAxisExtent: reasonRow + _reasonGap + cardChrome + cellWidth,
+          ),
+          delegate: SliverChildBuilderDelegate(
+            (context, index) => _FeedCell(
+              item: items[index],
+              width: cellWidth,
+              reasonStyle: reasonStyle,
+              reasonRow: reasonRow,
             ),
-            delegate: SliverChildBuilderDelegate(
-              (context, index) => _FeedCell(
-                item: items[index],
-                width: cellWidth,
-                reasonStyle: reasonStyle,
-                reasonRow: reasonRow,
-              ),
-              childCount: count,
-            ),
-          );
-        },
-      ),
+            childCount: count,
+          ),
+        );
+      }),
     );
   }
 

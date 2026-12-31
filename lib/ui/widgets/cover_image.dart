@@ -23,6 +23,10 @@ class CoverImage extends StatelessWidget {
   final IconData placeholderIcon;
   final FilterQuality? filterQuality;
 
+  /// Dense scrolling lists can decode at display resolution without the
+  /// oversampling used for artwork that scales up in the player.
+  final bool thumbnail;
+
   const CoverImage({
     super.key,
     required this.url,
@@ -32,6 +36,7 @@ class CoverImage extends StatelessWidget {
     this.circular = false,
     this.placeholderIcon = Icons.music_note_rounded,
     this.filterQuality,
+    this.thumbnail = false,
   });
 
   @override
@@ -83,7 +88,7 @@ class CoverImage extends StatelessWidget {
     // medium with hardware mipmaps to avoid jaggies and blur.
     final effectiveQuality =
         filterQuality ??
-        ((logicalWidth == null || logicalWidth >= 160)
+        (!thumbnail && (logicalWidth == null || logicalWidth >= 160)
             ? FilterQuality.high
             : FilterQuality.medium);
 
@@ -105,6 +110,10 @@ class CoverImage extends StatelessWidget {
   /// keeping all the detail and letting the album page, cover flights and the
   /// player screen hit the same memory cache without decoding again.
   int? _cacheWidth(BuildContext context, double? logicalWidth) {
+    if (thumbnail && logicalWidth != null && logicalWidth > 0) {
+      final pixels = logicalWidth * MediaQuery.devicePixelRatioOf(context);
+      return ((pixels / 64).ceil() * 64).clamp(64, 640);
+    }
     if (logicalWidth == null || logicalWidth <= 0 || logicalWidth >= 240) {
       return null;
     }

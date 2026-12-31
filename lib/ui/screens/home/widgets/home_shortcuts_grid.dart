@@ -12,6 +12,7 @@ import '../../../widgets/cover_image.dart';
 import '../../../widgets/hover_builder.dart';
 import '../../../widgets/text_metrics.dart';
 import '../home_item_actions.dart';
+import 'home_grid_layout.dart';
 import 'home_item_card.dart';
 
 /// Top shortcuts (official HomeShortcutsGrid): square cover on the left +
@@ -57,42 +58,37 @@ class HomeShortcutsGrid extends StatelessWidget {
 
     return SliverPadding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-      sliver: SliverLayoutBuilder(
-        builder: (context, constraints) {
-          final width = constraints.crossAxisExtent;
-          final wide = desktop && width >= _wideWidth;
-          final columns = wide ? (items.length % 4 == 0 ? 4 : 3) : 2;
-          final minCover = desktop
-              ? (width >= _largeWidth ? 64.0 : 48.0)
-              : 56.0;
-          final extent = math.max(minCover, twoLines);
-          final tileWidth = (width - _spacing * (columns - 1)) / columns;
+      sliver: homeGridLayout((width) {
+        final wide = desktop && width >= _wideWidth;
+        final columns = wide ? (items.length % 4 == 0 ? 4 : 3) : 2;
+        final minCover = desktop ? (width >= _largeWidth ? 64.0 : 48.0) : 56.0;
+        final extent = math.max(minCover, twoLines);
+        final tileWidth = (width - _spacing * (columns - 1)) / columns;
 
-          return SliverGrid(
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: columns,
-              mainAxisSpacing: _spacing,
-              crossAxisSpacing: _spacing,
-              mainAxisExtent: extent,
+        return SliverGrid(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            mainAxisSpacing: _spacing,
+            crossAxisSpacing: _spacing,
+            mainAxisExtent: extent,
+          ),
+          delegate: SliverChildBuilderDelegate(
+            (context, index) => _ShortcutTile(
+              item: items[index],
+              cover: extent,
+              titleStyle: titleStyle,
+              // When too narrow, skip the play button and leave the space
+              // to the title
+              showPlay:
+                  desktop &&
+                  tileWidth >= 200 &&
+                  HomeItemActions.canPlay(items[index]),
+              onHoverTint: onHoverTint,
             ),
-            delegate: SliverChildBuilderDelegate(
-              (context, index) => _ShortcutTile(
-                item: items[index],
-                cover: extent,
-                titleStyle: titleStyle,
-                // When too narrow, skip the play button and leave the space
-                // to the title
-                showPlay:
-                    desktop &&
-                    tileWidth >= 200 &&
-                    HomeItemActions.canPlay(items[index]),
-                onHoverTint: onHoverTint,
-              ),
-              childCount: items.length,
-            ),
-          );
-        },
-      ),
+            childCount: items.length,
+          ),
+        );
+      }),
     );
   }
 }
